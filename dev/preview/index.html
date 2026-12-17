@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clash Verge Rev · Liquid Glass preview harness</title>
+    <!-- App base styles (MUI defaults + layout.scss/page.scss) and sx stand-ins.
+         theme.css is injected at runtime by app.js, exactly like the app does. -->
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="harness.css" />
+    <script src="assets/mui-icons.js"></script>
+    <script src="assets/app-icons.js"></script>
+  </head>
+  <body data-page="home" data-titlebar="native">
+    <!-- ====================================================================
+         OS window chrome (Windows native title bar shown in preview/*.png).
+         Not part of the app DOM; sits above the webview like the real OS
+         title bar. ?titlebar=custom hides it and shows .the_titlebar instead.
+         ==================================================================== -->
+    <div class="hv-os-titlebar" aria-hidden="true">
+      <span class="hv-os-icon" data-app-svg="iconDarkMini"></span>
+      <span class="hv-os-title">Clash Verge</span>
+      <div class="hv-win-controls">
+        <button class="hv-win-btn" tabindex="-1" aria-label="Minimize">
+          <svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+        <button class="hv-win-btn" tabindex="-1" aria-label="Maximize">
+          <svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+        <button class="hv-win-btn hv-win-btn--close" tabindex="-1" aria-label="Close">
+          <svg viewBox="0 0 10 10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hv-app">
+      <!-- ==================================================================
+           App shell: src/pages/_layout.tsx — <Paper className="windows layout">
+           ================================================================== -->
+      <div
+        class="windows layout MuiPaper-root MuiPaper-elevation MuiPaper-elevation0"
+        style="border-top-left-radius: 0px; border-top-right-radius: 0px"
+      >
+        <!-- Custom titlebar: only rendered by the app when decorated === false.
+             Hidden in native-titlebar mode; visible with ?titlebar=custom. -->
+        <div class="the_titlebar">
+          <div class="the_titlebar-drag-region" data-tauri-drag-region="true"></div>
+          <div class="MuiBox-root sx-action-group">
+            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" aria-label="Minimize">
+              <span data-mui="Minimize" data-size="inherit"></span>
+            </button>
+            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" aria-label="Maximize">
+              <span data-mui="CropSquare" data-size="inherit"></span>
+            </button>
+            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" aria-label="Close">
+              <span data-mui="Close" data-size="inherit"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="layout-content">
+          <!-- ============================================================
+               Sidebar: src/components/layout/layout-sidebar.tsx
+               ============================================================ -->
+          <div class="layout-content__left">
+            <div class="the-logo" data-tauri-drag-region="false">
+              <div data-tauri-drag-region="true" class="the-logo__row">
+                <span data-app-svg="iconDark"></span>
+                <span data-app-svg="logo"></span>
+              </div>
+            </div>
+
+            <ul class="MuiList-root MuiList-padding the-menu" role="menu">
+              <!-- LayoutItem: ListItem > ListItemButton > ListItemIcon + ListItemText -->
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters Mui-selected sx-nav-btn" tabindex="0" role="button" aria-current="page">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="home"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">首页</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="proxies"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">代理</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="profiles"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">订阅</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="connections"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">连接</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="rules"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">规则</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="logs"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">日志</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="unlock"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">测试</span>
+                  </div>
+                </div>
+              </li>
+              <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-nav-item">
+                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-nav-btn" tabindex="0" role="button">
+                  <div class="MuiListItemIcon-root sx-sidebar-icon"><span data-app-svg="settings"></span></div>
+                  <div class="MuiListItemText-root sx-sidebar-label">
+                    <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">设置</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <!-- LayoutTraffic: src/components/layout/layout-traffic.tsx -->
+            <div class="the-traffic">
+              <div class="MuiBox-root sx-sidebar-traffic">
+                <div style="width: 100%; height: 60px; margin-bottom: 6px">
+                  <canvas id="sidebar-traffic-canvas" style="width: 100%; height: 100%"></canvas>
+                </div>
+                <div class="MuiBox-root sx-traffic-rows">
+                  <div class="MuiBox-root sx-traffic-row sx-traffic-row--up" title="上传速度">
+                    <span data-mui="ArrowUpwardRounded" data-color="disabled" data-class="sx-traffic-icon"></span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiTypography-colorSecondary sx-traffic-val">0.00</span>
+                    <span class="MuiTypography-root MuiTypography-body1 sx-traffic-unit">B/s</span>
+                  </div>
+                  <div class="MuiBox-root sx-traffic-row sx-traffic-row--down" title="下载速度">
+                    <span data-mui="ArrowDownwardRounded" data-color="disabled" data-class="sx-traffic-icon"></span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiTypography-colorPrimary sx-traffic-val">0.00</span>
+                    <span class="MuiTypography-root MuiTypography-body1 sx-traffic-unit">B/s</span>
+                  </div>
+                  <div class="MuiBox-root sx-traffic-row" title="内核占用 " color="disabled">
+                    <span data-mui="MemoryRounded" data-class="sx-traffic-icon"></span>
+                    <span class="MuiTypography-root MuiTypography-body1 sx-traffic-val">62.3</span>
+                    <span class="MuiTypography-root MuiTypography-body1 sx-traffic-unit">MB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               Right column: .the-bar + .the-content
+               ============================================================ -->
+          <div class="layout-content__right">
+            <div class="the-bar"></div>
+            <div class="the-content">
+              <!-- ========================================================
+                   PAGE: 首页 — src/pages/home.tsx
+                   ======================================================== -->
+              <div class="hv-page hv-page--active" data-page="home">
+                <div class="base-page">
+                  <header data-tauri-drag-region="true" style="user-select: none">
+                    <p class="MuiTypography-root MuiTypography-body1 sx-page-title" data-tauri-drag-region="true">首页</p>
+                    <div class="MuiBox-root sx-row">
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="轻量模式">
+                        <span data-mui="HistoryEduOutlined"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="使用手册">
+                        <span data-mui="HelpOutlineRounded"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="首页设置">
+                        <span data-mui="SettingsOutlined"></span>
+                      </button>
+                    </div>
+                  </header>
+                  <div class="base-container" style="background-color: rgb(30, 31, 39)">
+                    <section style="background-color: rgb(30, 31, 39)">
+                      <div class="base-content" style="padding: 2px">
+                        <div class="MuiGrid-root MuiGrid-container sx-home-grid">
+                          <!-- HomeProfileCard -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 sx-col-6">
+                            <div class="MuiBox-root sx-card">
+                              <div class="MuiBox-root sx-card-head">
+                                <div class="MuiBox-root sx-card-head-left">
+                                  <div class="MuiBox-root sx-card-icon sx-card-icon--info">
+                                    <span data-mui="CloudUploadOutlined"></span>
+                                  </div>
+                                  <div class="MuiBox-root sx-card-title-wrap">
+                                    <h6 class="MuiTypography-root MuiTypography-h6 sx-card-title" title="CyberGuard">CyberGuard</h6>
+                                  </div>
+                                </div>
+                                <div class="MuiBox-root sx-card-action">
+                                  <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall sx-radius-12" tabindex="0" type="button">
+                                    订阅
+                                    <span class="MuiButton-endIcon MuiButton-iconSizeSmall"><span data-mui="StorageOutlined" data-size="small"></span></span>
+                                  </button>
+                                </div>
+                              </div>
+                              <div class="MuiBox-root sx-card-body">
+                                <div class="MuiBox-root">
+                                  <div class="MuiStack-root sx-stack-2">
+                                    <div class="MuiStack-root sx-detail-row">
+                                      <span data-mui="DnsOutlined" data-size="small" data-color="action"></span>
+                                      <p class="MuiTypography-root MuiTypography-body2 MuiTypography-colorTextSecondary MuiTypography-noWrap sx-detail-text">
+                                        <span style="flex-shrink: 0">来自: </span>
+                                        <button class="MuiButtonBase-root MuiLink-root MuiLink-underlineHover sx-link-btn" tabindex="0" type="button" title="cyberguard.cfd">
+                                          <span class="MuiTypography-root MuiTypography-body2 sx-link-text">cyberguard.cfd</span>
+                                          <span data-mui="LaunchOutlined" data-size="inherit" data-class="sx-link-ext"></span>
+                                        </button>
+                                      </p>
+                                    </div>
+                                    <div class="MuiStack-root sx-detail-row">
+                                      <span data-mui="UpdateOutlined" data-size="small" data-color="action"></span>
+                                      <p class="MuiTypography-root MuiTypography-body2 MuiTypography-colorTextSecondary">更新时间: <span class="MuiBox-root sx-detail-strong">2026-08-31 11:22</span></p>
+                                    </div>
+                                    <div class="MuiStack-root sx-detail-row">
+                                      <span data-mui="SpeedOutlined" data-size="small" data-color="action"></span>
+                                      <p class="MuiTypography-root MuiTypography-body2 MuiTypography-colorTextSecondary">已使用 / 总量: <span class="MuiBox-root sx-detail-strong">33.6GB / 220GB</span></p>
+                                    </div>
+                                    <div class="MuiBox-root sx-mt-1">
+                                      <p class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary sx-progress-caption">15%</p>
+                                      <div class="MuiLinearProgress-root MuiLinearProgress-determinate sx-progress-lg" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="MuiLinearProgress-bar MuiLinearProgress-bar1Determinate" style="transform: translateX(-85%)"></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- CurrentProxyCard -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 sx-col-6">
+                            <div class="MuiBox-root sx-card">
+                              <div class="MuiBox-root sx-card-head">
+                                <div class="MuiBox-root sx-card-head-left">
+                                  <div class="MuiBox-root sx-card-icon sx-card-icon--primary">
+                                    <span class="MuiBox-root" style="color: var(--mui-info)"><span data-mui="SignalWifi4Bar"></span></span>
+                                  </div>
+                                  <div class="MuiBox-root sx-card-title-wrap">
+                                    <h6 class="MuiTypography-root MuiTypography-h6 sx-card-title">当前节点</h6>
+                                  </div>
+                                </div>
+                                <div class="MuiBox-root sx-card-action">
+                                  <div class="MuiBox-root sx-action-group">
+                                    <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="延迟测试">
+                                      <span data-mui="NetworkCheckRounded"></span>
+                                    </button>
+                                    <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="按延迟排序">
+                                      <span data-mui="AccessTimeRounded"></span>
+                                    </button>
+                                    <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall sx-radius-12" tabindex="0" type="button">
+                                      代理
+                                      <span class="MuiButton-endIcon MuiButton-iconSizeSmall"><span data-mui="ChevronRight" data-size="small"></span></span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="MuiBox-root sx-card-body">
+                                <div class="MuiBox-root">
+                                  <div class="MuiBox-root sx-current-node">
+                                    <div class="MuiBox-root">
+                                      <p class="MuiTypography-root MuiTypography-body1 sx-node-name">🇭🇰 香港 03 | IEPL + UDP 3.1X | CM</p>
+                                      <div class="MuiBox-root sx-node-tags">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary sx-node-type">Vless</span>
+                                        <div class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall"><span class="MuiChip-label">UDP</span></div>
+                                        <div class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall"><span class="MuiChip-label">XUDP</span></div>
+                                      </div>
+                                    </div>
+                                    <div class="MuiChip-root MuiChip-filled MuiChip-colorSuccess MuiChip-sizeSmall"><span class="MuiChip-label">208</span></div>
+                                  </div>
+
+                                  <!-- PersistentSelect: 代理组 -->
+                                  <div class="MuiBox-root sx-select-wrap">
+                                    <div class="MuiBox-root">
+                                      <div class="MuiBox-root sx-select-field">
+                                        <button class="MuiButtonBase-root sx-select-combo" tabindex="0" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+                                          <div class="MuiBox-root sx-select-value">
+                                            <p class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap">CyberGuard</p>
+                                          </div>
+                                          <span data-mui="ArrowDropDown" data-class="sx-select-arrow"></span>
+                                        </button>
+                                        <fieldset class="MuiBox-root sx-select-fieldset">
+                                          <legend class="MuiBox-root sx-select-legend">代理组</legend>
+                                        </fieldset>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <!-- PersistentProxySelect: 节点 -->
+                                  <div class="MuiBox-root">
+                                    <div class="MuiBox-root">
+                                      <div class="MuiBox-root sx-select-field">
+                                        <button class="MuiButtonBase-root sx-select-combo" tabindex="0" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+                                          <div class="MuiBox-root sx-select-value">
+                                            <div class="MuiBox-root sx-value-row">
+                                              <p class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap">🇭🇰 香港 03 | IEPL + UDP 3.1X | CM</p>
+                                              <div class="MuiChip-root MuiChip-filled MuiChip-colorSuccess MuiChip-sizeSmall"><span class="MuiChip-label">208</span></div>
+                                            </div>
+                                          </div>
+                                          <span data-mui="ArrowDropDown" data-class="sx-select-arrow"></span>
+                                        </button>
+                                        <fieldset class="MuiBox-root sx-select-fieldset">
+                                          <legend class="MuiBox-root sx-select-legend">节点</legend>
+                                        </fieldset>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- NetworkSettingsCard: EnhancedCard > ProxyTunCard -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 sx-col-6">
+                            <div class="MuiBox-root sx-card">
+                              <div class="MuiBox-root sx-card-head">
+                                <div class="MuiBox-root sx-card-head-left">
+                                  <div class="MuiBox-root sx-card-icon sx-card-icon--primary">
+                                    <span data-mui="DnsOutlined"></span>
+                                  </div>
+                                  <div class="MuiBox-root sx-card-title-wrap">
+                                    <h6 class="MuiTypography-root MuiTypography-h6 sx-card-title">网络设置</h6>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="MuiBox-root sx-card-body">
+                                <div class="MuiBox-root sx-flex-col sx-w-full">
+                                  <div class="MuiStack-root sx-tabs-row">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation2 sx-tab-btn sx-tab-btn--active">
+                                      <span data-mui="ComputerRounded" data-size="small"></span>
+                                      <span class="MuiTypography-root MuiTypography-body2 sx-tab-label">系统代理</span>
+                                      <div class="MuiBox-root sx-tab-dot"></div>
+                                    </div>
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-tab-btn">
+                                      <span data-mui="TroubleshootRounded" data-size="small"></span>
+                                      <span class="MuiTypography-root MuiTypography-body2 sx-tab-label">虚拟网卡模式</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-desc-row">
+                                    <div class="MuiTypography-root MuiTypography-caption sx-desc-box">
+                                      系统代理已启用，您的应用将通过代理访问网络
+                                      <span data-mui="HelpOutlineRounded" data-class="sx-desc-icon"></span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-switch-panel">
+                                    <div class="MuiBox-root sx-proxy-switch-panel" style="padding-right: 8px">
+                                      <div class="MuiBox-root sx-switch-row sx-switch-row--on">
+                                        <div class="MuiBox-root sx-switch-row-label">
+                                          <span data-mui="PlayCircleOutlineRounded" data-class="sx-play-icon"></span>
+                                          <p class="MuiTypography-root MuiTypography-subtitle1 sx-switch-label">系统代理</p>
+                                          <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="修改操作系统的代理设置，如果开启失败，可手动修改操作系统的代理设置">
+                                            <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                          </button>
+                                        </div>
+                                        <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                          <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary Mui-checked">
+                                            <input class="MuiSwitch-input" type="checkbox" checked />
+                                            <span class="MuiSwitch-thumb"></span>
+                                          </span>
+                                          <span class="MuiSwitch-track"></span>
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- ClashModeEnhancedCard -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 sx-col-6">
+                            <div class="MuiBox-root sx-card">
+                              <div class="MuiBox-root sx-card-head">
+                                <div class="MuiBox-root sx-card-head-left">
+                                  <div class="MuiBox-root sx-card-icon sx-card-icon--info">
+                                    <span data-mui="RouterOutlined"></span>
+                                  </div>
+                                  <div class="MuiBox-root sx-card-title-wrap">
+                                    <h6 class="MuiTypography-root MuiTypography-h6 sx-card-title">代理模式</h6>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="MuiBox-root sx-card-body">
+                                <div class="MuiBox-root sx-flex-col sx-w-full">
+                                  <div class="MuiStack-root sx-mode-row">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation2 sx-mode-btn sx-mode-btn--active">
+                                      <span data-mui="MultipleStopRounded" data-size="small"></span>
+                                      <span class="MuiTypography-root MuiTypography-body2 sx-mode-label">规则</span>
+                                    </div>
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-mode-btn">
+                                      <span data-mui="LanguageRounded" data-size="small"></span>
+                                      <span class="MuiTypography-root MuiTypography-body2 sx-mode-label">全局</span>
+                                    </div>
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-mode-btn">
+                                      <span data-mui="DirectionsRounded" data-size="small"></span>
+                                      <span class="MuiTypography-root MuiTypography-body2 sx-mode-label">直连</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-desc-row">
+                                    <div class="MuiTypography-root MuiTypography-caption sx-desc-box sx-desc-box--plain">基于预设规则智能判断流量走向，提供灵活的代理策略</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- EnhancedCard(流量统计) > EnhancedTrafficStats -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-12 sx-col-12">
+                            <div class="MuiBox-root sx-card">
+                              <div class="MuiBox-root sx-card-head">
+                                <div class="MuiBox-root sx-card-head-left">
+                                  <div class="MuiBox-root sx-card-icon sx-card-icon--secondary">
+                                    <span data-mui="SpeedOutlined"></span>
+                                  </div>
+                                  <div class="MuiBox-root sx-card-title-wrap">
+                                    <h6 class="MuiTypography-root MuiTypography-h6 sx-card-title">流量统计</h6>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="MuiBox-root sx-card-body">
+                                <div class="MuiGrid-root MuiGrid-container sx-inner-grid">
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-12 sx-inner-col-12">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-traffic-chart">
+                                      <div style="height: 100%; position: relative">
+                                        <canvas id="home-traffic-canvas"></canvas>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--secondary">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="ArrowUpwardRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">上传速度</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">0.00</span>
+                                          <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary">B/s</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--primary">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="ArrowDownwardRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">下载速度</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">0.00</span>
+                                          <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary">B/s</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--success">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="LinkRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">活跃连接</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">7</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--secondary">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="CloudUploadRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">上传量</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">33.6</span>
+                                          <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary">GB</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--primary">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="CloudDownloadRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">下载量</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">1.9</span>
+                                          <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary">MB</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-4 MuiGrid-grid-md-4 sx-inner-col-4">
+                                    <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 sx-stat-card sx-stat--error">
+                                      <div class="MuiGrid-root sx-stat-icon"><span data-mui="MemoryRounded" data-size="small"></span></div>
+                                      <div class="MuiGrid-root sx-stat-text">
+                                        <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary MuiTypography-noWrap">内核占用</span>
+                                        <div class="MuiGrid-root sx-stat-value-row">
+                                          <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-stat-value">62.3</span>
+                                          <span class="MuiTypography-root MuiTypography-caption MuiTypography-colorTextSecondary">MB</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========================================================
+                   PAGE: 代理 — src/pages/proxies.tsx + proxy-*
+                   ======================================================== -->
+              <div class="hv-page" data-page="proxies">
+                <div class="base-page">
+                  <header data-tauri-drag-region="true" style="user-select: none">
+                    <p class="MuiTypography-root MuiTypography-body1 sx-page-title" data-tauri-drag-region="true">代理组</p>
+                    <div class="MuiBox-root sx-header-actions">
+                      <div class="MuiButtonGroup-root MuiButtonGroup-outlined MuiButtonGroup-sizeSmall" role="group">
+                        <button class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">规则</button>
+                        <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">全局</button>
+                        <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">直连</button>
+                      </div>
+                      <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall sx-ml-1" tabindex="0" type="button">
+                        <span class="MuiButton-startIcon MuiButton-iconSizeSmall"><span data-mui="LanOutlined" data-size="small"></span></span>
+                        链式代理
+                      </button>
+                    </div>
+                  </header>
+                  <div class="base-container no-padding" style="background-color: rgb(30, 31, 39)">
+                    <section style="background-color: rgb(30, 31, 39)">
+                      <div class="base-content" style="height: 100%">
+                        <!-- ProxyGroups > StickyVirtualList -->
+                        <div id="hv-proxy-root" style="position: relative; height: 100%">
+                          <div style="overflow-y: auto; contain: strict; width: 100%; height: 100%; overflow-anchor: none">
+                            <div class="sx-proxy-inner">
+                              <!-- sticky group header (position: sticky is a real inline style in StickyVirtualList) -->
+                              <div class="sx-proxy-sticky" style="pointer-events: auto; position: sticky; top: 0px; z-index: 2">
+                                <!-- ProxyRender type 0: group header -->
+                                <div style="padding: 4px 8px">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters" tabindex="0" role="button" style="background: rgb(40, 42, 54); height: 100%; border-radius: 8px">
+                                    <div class="MuiBox-root sx-w-full">
+                                      <div class="MuiBox-root sx-row sx-w-full">
+                                        <div class="MuiBox-root sx-group-name-block">
+                                          <div class="MuiListItemText-root MuiListItemText-multiline sx-group-name-text">
+                                            <span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                              <span class="sx-group-primary">CyberGuard</span>
+                                            </span>
+                                            <div class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary sx-group-secondary">
+                                              <div class="MuiBox-root sx-group-sub">
+                                                <span class="MuiBox-root sx-group-sub-inner">
+                                                  <div class="MuiBox-root sx-group-typebox">Selector</div>
+                                                  <span class="MuiBox-root sx-group-subtitle">自动选择</span>
+                                                </span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <div class="MuiBox-root sx-group-tools-block">
+                                          <div class="MuiBox-root sx-group-tools">
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="当前节点"><span data-mui="MyLocationRounded" data-size="inherit"></span></button>
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="延迟测试"><span data-mui="NetworkCheckRounded" data-size="inherit"></span></button>
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="默认排序"><span data-mui="SortRounded" data-size="inherit"></span></button>
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="延迟测试链接"><span data-mui="WifiTetheringOffRounded" data-size="inherit"></span></button>
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="隐藏节点细节"><span data-mui="VisibilityRounded" data-size="inherit"></span></button>
+                                            <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="过滤节点"><span data-mui="SearchRounded" data-size="inherit"></span></button>
+                                          </div>
+                                          <div style="min-width: 50px; display: flex; justify-content: end; align-items: center">
+                                            <div class="MuiChip-root MuiChip-filled MuiChip-sizeSmall sx-count-chip"><span class="MuiChip-label">34</span></div>
+                                          </div>
+                                        </div>
+                                        <span data-mui="ExpandLessRounded"></span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Member columns: Box(display:grid, 2 columns) > 2 x ProxyItemMini -->
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters Mui-selected sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="自动选择&#10;🇸🇬 新加坡 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">自动选择</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-now">🇸🇬 新加坡 01 | 1X</div>
+                                      <span class="MuiBox-root sx-typebox">URLTest</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <span data-mui="CheckCircleOutlineRounded" data-class="the-icon"></span>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="故障转移&#10;剩余流量：186.4 GB">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">故障转移</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-now">剩余流量：186.4 GB</div>
+                                      <span class="MuiBox-root sx-typebox">Fallback</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget"></div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="剩余流量：186.4 GB">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">剩余流量：186.4 GB</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">112</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="套餐到期：长期有效">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">套餐到期：长期有效</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">116</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇭🇰 香港 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇭🇰 香港 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">118</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇭🇰 香港 02 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇭🇰 香港 02 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">115</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇺🇸 美国 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇺🇸 美国 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--primary">283</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇦🇺 澳大利亚 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇦🇺 澳大利亚 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇰🇷 韩国 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇰🇷 韩国 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">203</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇰🇷 韩国 02 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇰🇷 韩国 02 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">213</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇩🇪 德国 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇩🇪 德国 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇦🇪 迪拜 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇦🇪 迪拜 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇬🇧 英国 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇬🇧 英国 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇮🇳 印度 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇮🇳 印度 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇸🇬 新加坡 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇸🇬 新加坡 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--success">81</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇯🇵 日本 01 | 1X">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇯🇵 日本 01 | 1X</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="sx-proxy-cols">
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇺🇸 美国 01 | IEPL 1.7X | CM">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇺🇸 美国 01 | IEPL 1.7X | CM</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                                <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-dense MuiListItemButton-gutters sx-proxy-item" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-proxy-item-info" title="🇦🇺 澳大利亚 01 | IEPL 1.7X | CM">
+                                    <div class="MuiTypography-root MuiTypography-body2 sx-proxy-item-name">🇦🇺 澳大利亚 01 | IEPL 1.7X | CM</div>
+                                    <div class="MuiBox-root sx-proxy-item-types">
+                                      <span class="MuiBox-root sx-typebox">Vless</span>
+                                      <span class="MuiBox-root sx-typebox">UDP</span>
+                                      <span class="MuiBox-root sx-typebox">XUDP</span>
+                                    </div>
+                                  </div>
+                                  <div class="MuiBox-root sx-proxy-item-widget">
+                                    <div class="MuiBox-root the-delay sx-delay sx-delay--error">Error</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========================================================
+                   PAGE: 订阅 — src/pages/profiles.tsx + profile-*
+                   ======================================================== -->
+              <div class="hv-page" data-page="profiles">
+                <div class="base-page">
+                  <header data-tauri-drag-region="true" style="user-select: none">
+                    <p class="MuiTypography-root MuiTypography-body1 sx-page-title" data-tauri-drag-region="true">订阅</p>
+                    <div class="MuiBox-root sx-header-actions">
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="批量操作">
+                        <span data-mui="CheckBoxOutlineBlankRounded"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="更新所有订阅">
+                        <span data-mui="RefreshRounded"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit" tabindex="0" type="button" title="查看运行时订阅">
+                        <span data-mui="TextSnippetOutlined"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorPrimary" tabindex="0" type="button" title="重新激活订阅">
+                        <span data-mui="LocalFireDepartmentRounded"></span>
+                      </button>
+                    </div>
+                  </header>
+                  <div class="base-container no-padding" style="background-color: rgb(30, 31, 39)">
+                    <section style="background-color: rgb(30, 31, 39)">
+                      <div class="base-content" style="height: 100%">
+                        <!-- import toolbar -->
+                        <div class="MuiStack-root sx-profile-toolbar">
+                          <div class="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth sx-url-field">
+                            <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-sizeSmall MuiInputBase-adornedEnd MuiOutlinedInput-adornedEnd sx-url-input">
+                              <input aria-invalid="false" autocomplete="new-password" placeholder="订阅文件链接" type="text" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd" value="" />
+                              <div class="MuiInputAdornment-root MuiInputAdornment-positionEnd MuiInputAdornment-outlined MuiInputAdornment-sizeSmall">
+                                <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall" tabindex="-1" type="button" title="粘贴">
+                                  <span data-mui="ContentPasteRounded" data-size="inherit"></span>
+                                </button>
+                              </div>
+                              <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline">
+                                <legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend>
+                              </fieldset>
+                            </div>
+                          </div>
+                          <button class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall Mui-disabled sx-radius-6" tabindex="-1" type="button" disabled>导入</button>
+                          <button class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall sx-radius-6" tabindex="0" type="button">新建</button>
+                        </div>
+
+                        <!-- scroll area -->
+                        <div class="MuiBox-root sx-profile-scroll">
+                          <div class="MuiBox-root sx-profile-grid">
+                            <!-- ProfileItem -->
+                            <div class="MuiBox-root sx-profile-item">
+                              <div class="MuiBox-root sx-profile-box" aria-selected="true" tabindex="0" role="button">
+                                <div class="MuiBox-root sx-pbox-head">
+                                  <div class="MuiBox-root sx-pbox-title-row">
+                                    <span data-mui="DragIndicatorRounded" data-class="sx-pbox-drag"></span>
+                                    <h2 class="MuiTypography-root MuiTypography-h6 sx-pbox-title" title="CyberGuard">CyberGuard</h2>
+                                  </div>
+                                  <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-pbox-refresh" tabindex="0" type="button" title="刷新">
+                                    <span data-mui="RefreshRounded" data-size="inherit"></span>
+                                  </button>
+                                </div>
+                                <div class="MuiBox-root sx-pbox-row">
+                                  <p class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-pbox-desc" title="来自 cyberguard.cfd">cyberguard.cfd</p>
+                                  <div class="MuiBox-root sx-flex sx-justify-end sx-ml-auto">
+                                    <span class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap sx-pbox-updated" title="更新时间: 2026-08-31 11:22">1 天前</span>
+                                  </div>
+                                </div>
+                                <div class="MuiBox-root sx-pbox-row sx-pbox-row--meta">
+                                  <span title="已使用 / 总量">33.6GB / 220GB</span>
+                                  <span title="到期时间">-</span>
+                                </div>
+                                <div class="MuiLinearProgress-root MuiLinearProgress-determinate sx-progress" role="progressbar" aria-valuenow="16" aria-valuemin="0" aria-valuemax="100">
+                                  <div class="MuiLinearProgress-bar MuiLinearProgress-bar1Determinate" style="transform: translateX(-84%)"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <hr class="MuiDivider-root MuiDivider-middle sx-divider-profile" />
+
+                          <div class="MuiBox-root sx-profile-more">
+                            <div class="MuiGrid-root MuiGrid-container sx-profile-more-grid">
+                              <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 MuiGrid-grid-lg-6">
+                                <div class="MuiBox-root sx-profile-box" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-row sx-between sx-mb-05">
+                                    <h2 class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap sx-more-title" title="全局扩展覆写配置">全局扩展覆写配置</h2>
+                                    <div class="MuiChip-root MuiChip-outlined MuiChip-outlinedPrimary MuiChip-colorPrimary MuiChip-sizeSmall"><span class="MuiChip-label">Merge</span></div>
+                                  </div>
+                                  <div class="MuiBox-root sx-pbox-more-row"></div>
+                                </div>
+                              </div>
+                              <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-sm-6 MuiGrid-grid-md-6 MuiGrid-grid-lg-6">
+                                <div class="MuiBox-root sx-profile-box" tabindex="0" role="button">
+                                  <div class="MuiBox-root sx-row sx-between sx-mb-05">
+                                    <h2 class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap sx-more-title" title="全局扩展脚本">全局扩展脚本</h2>
+                                    <div class="MuiChip-root MuiChip-outlined MuiChip-outlinedPrimary MuiChip-colorPrimary MuiChip-sizeSmall sx-more-chip"><span class="MuiChip-label">Script</span></div>
+                                  </div>
+                                  <div class="MuiBox-root sx-pbox-more-row">
+                                    <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-edgeStart MuiIconButton-colorInherit" tabindex="0" type="button" title="日志">
+                                      <span data-mui="FeaturedPlayListRounded" data-size="inherit"></span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========================================================
+                   PAGE: 设置 — src/pages/settings.tsx + setting-*
+                   ======================================================== -->
+              <div class="hv-page" data-page="settings">
+                <div class="base-page">
+                  <header data-tauri-drag-region="true" style="user-select: none">
+                    <p class="MuiTypography-root MuiTypography-body1 sx-page-title" data-tauri-drag-region="true">设置</p>
+                    <div class="MuiButtonGroup-root MuiButtonGroup-contained MuiButtonGroup-sizeMedium sx-github-group" role="group">
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiIconButton-colorInherit MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button" title="使用手册">
+                        <span data-mui="HelpOutlineRounded" data-size="inherit"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiIconButton-colorInherit MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button" title="Telegram 频道">
+                        <span data-mui="Telegram" data-size="inherit"></span>
+                      </button>
+                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium MuiIconButton-colorInherit MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button" title="GitHub 项目地址">
+                        <span data-mui="GitHub" data-size="inherit"></span>
+                      </button>
+                    </div>
+                  </header>
+                  <div class="base-container" style="background-color: rgb(30, 31, 39)">
+                    <section style="background-color: rgb(30, 31, 39)">
+                      <div class="base-content">
+                        <div class="MuiGrid-root MuiGrid-container sx-settings-grid">
+                          <!-- left column -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-md-6">
+                            <!-- SettingSystem -->
+                            <div class="MuiBox-root sx-settings-card">
+                              <ul class="MuiList-root MuiList-padding sx-setting-list">
+                                <li class="MuiListSubheader-root MuiListSubheader-gutters sx-setting-subheader">系统设置</li>
+
+                                <!-- ProxyControlSwitches: tun mode -->
+                                <div class="MuiBox-root sx-proxy-switch-panel">
+                                  <div class="MuiBox-root sx-switch-row sx-switch-row--dim">
+                                    <div class="MuiBox-root sx-switch-row-label">
+                                      <span data-mui="PauseCircleOutlineRounded" data-class="sx-pause-icon"></span>
+                                      <p class="MuiTypography-root MuiTypography-subtitle1 sx-switch-label">虚拟网卡模式</p>
+                                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="TUN（虚拟网卡）模式接管系统所有流量，启用时无须打开系统代理">
+                                        <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                      </button>
+                                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--warning" tabindex="0" type="button" title="TUN 模式需要安装服务模式或管理员模式">
+                                        <span data-mui="WarningRounded" data-size="inherit"></span>
+                                      </button>
+                                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--secondary" tabindex="0" type="button" title="卸载服务并切换回 Sidecar 模式">
+                                        <span data-mui="DeleteForeverRounded" data-size="inherit"></span>
+                                      </button>
+                                    </div>
+                                    <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                      <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                      <span class="MuiSwitch-track"></span>
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <!-- ProxyControlSwitches: system proxy -->
+                                <div class="MuiBox-root sx-proxy-switch-panel">
+                                  <div class="MuiBox-root sx-switch-row sx-switch-row--on">
+                                    <div class="MuiBox-root sx-switch-row-label">
+                                      <span data-mui="PlayCircleOutlineRounded" data-class="sx-play-icon"></span>
+                                      <p class="MuiTypography-root MuiTypography-subtitle1 sx-switch-label">系统代理</p>
+                                      <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="修改操作系统的代理设置，如果开启失败，可手动修改操作系统的代理设置">
+                                        <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                      </button>
+                                    </div>
+                                    <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                      <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary Mui-checked"><input class="MuiSwitch-input" type="checkbox" checked /><span class="MuiSwitch-thumb"></span></span>
+                                      <span class="MuiSwitch-track"></span>
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>开机自启</span></div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>静默启动</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="程序启动时以后台模式运行，不显示程序面板">
+                                          <span data-mui="InfoRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+                              </ul>
+                            </div>
+
+                            <!-- SettingClash -->
+                            <div class="MuiBox-root sx-settings-card sx-settings-card--last">
+                              <ul class="MuiList-root MuiList-padding sx-setting-list">
+                                <li class="MuiListSubheader-root MuiListSubheader-gutters sx-setting-subheader">Clash 设置</li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>局域网连接</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="网络接口">
+                                          <span data-mui="LanRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>DNS 覆写</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="DNS 覆写设置">
+                                          <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                        </button>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="DNS 覆写仅对当前订阅生效">
+                                          <span data-mui="InfoRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>IPv6</span></div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary"><input class="MuiSwitch-input" type="checkbox" /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>统一延迟</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="统一延迟">
+                                          <span data-mui="InfoRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <span class="MuiSwitch-root MuiSwitch-sizeMedium">
+                                    <span class="MuiSwitch-switchBase MuiSwitch-colorPrimary Mui-checked"><input class="MuiSwitch-input" type="checkbox" checked /><span class="MuiSwitch-thumb"></span></span>
+                                    <span class="MuiSwitch-track"></span>
+                                  </span>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>日志等级</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="日志等级">
+                                          <span data-mui="InfoRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root MuiSelect-outlined sx-settings-select sx-log-select">
+                                    <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall">Info</div>
+                                    <input aria-hidden="true" tabindex="-1" class="MuiSelect-nativeInput" value="info" />
+                                    <span data-mui="ArrowDropDown" data-class="MuiSelect-icon MuiSelect-iconOutlined"></span>
+                                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>端口设置</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiFormControl-root MuiTextField-root sx-port-field">
+                                    <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall">
+                                      <input aria-invalid="false" autocomplete="new-password" type="text" class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall sx-input-pad-75" value="7897" />
+                                      <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                    </div>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label">
+                                          <span>外部控制</span>
+                                          <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="外部控制设置">
+                                            <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                          </button>
+                                        </div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>网页界面</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>Clash 内核</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="Clash 内核">
+                                          <span data-mui="SettingsRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <p class="MuiTypography-root MuiTypography-body1 sx-version-text">v1.19.15</p>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+
+                          <!-- right column -->
+                          <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-sm-6 MuiGrid-grid-md-6">
+                            <!-- SettingVergeBasic -->
+                            <div class="MuiBox-root sx-settings-card">
+                              <ul class="MuiList-root MuiList-padding sx-setting-list">
+                                <li class="MuiListSubheader-root MuiListSubheader-gutters sx-setting-subheader">Verge 基础设置</li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>语言设置</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root MuiSelect-outlined sx-settings-select">
+                                    <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall">中文</div>
+                                    <input aria-hidden="true" tabindex="-1" class="MuiSelect-nativeInput" value="zh" />
+                                    <span data-mui="ArrowDropDown" data-class="MuiSelect-icon MuiSelect-iconOutlined"></span>
+                                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>主题模式</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiButtonGroup-root MuiButtonGroup-outlined MuiButtonGroup-sizeSmall sx-theme-toggle" role="group">
+                                    <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">浅色</button>
+                                    <button class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">深色</button>
+                                    <button class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButtonGroup-grouped MuiButtonGroup-groupedHorizontal" tabindex="0" type="button">系统</button>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>托盘点击事件</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root MuiSelect-outlined sx-settings-select sx-settings-select--140">
+                                    <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall">显示主窗口</div>
+                                    <input aria-hidden="true" tabindex="-1" class="MuiSelect-nativeInput" value="main_window" />
+                                    <span data-mui="ArrowDropDown" data-class="MuiSelect-icon MuiSelect-iconOutlined"></span>
+                                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>复制环境变量类型</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="复制环境变量">
+                                          <span data-mui="ContentCopyRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root MuiSelect-outlined sx-settings-select sx-settings-select--140">
+                                    <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall">PowerShell</div>
+                                    <input aria-hidden="true" tabindex="-1" class="MuiSelect-nativeInput" value="powershell" />
+                                    <span data-mui="ArrowDropDown" data-class="MuiSelect-icon MuiSelect-iconOutlined"></span>
+                                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>启动页面</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root MuiSelect-outlined sx-settings-select sx-settings-select--140">
+                                    <div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall">首页</div>
+                                    <input aria-hidden="true" tabindex="-1" class="MuiSelect-nativeInput" value="/" />
+                                    <span data-mui="ArrowDropDown" data-class="MuiSelect-icon MuiSelect-iconOutlined"></span>
+                                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline"><legend class="MuiOutlinedInput-notchedOutline"><span>​</span></legend></fieldset>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label"><span>启动脚本</span></div>
+                                    </p>
+                                  </div>
+                                  <div class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-adornedEnd MuiInputBase-sizeSmall Mui-disabled sx-startup-input">
+                                    <input aria-invalid="false" autocomplete="new-password" type="text" class="MuiInputBase-input MuiInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedEnd Mui-disabled" value="" disabled />
+                                    <div class="MuiInputAdornment-root MuiInputAdornment-positionEnd MuiInputAdornment-standard MuiInputAdornment-sizeSmall">
+                                      <button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary" tabindex="0" type="button">浏览</button>
+                                    </div>
+                                  </div>
+                                </li>
+
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>主题设置</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>界面设置</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>杂项设置</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>热键设置</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+
+                            <!-- SettingVergeAdvanced -->
+                            <div class="MuiBox-root sx-settings-card sx-settings-card--last">
+                              <ul class="MuiList-root MuiList-padding sx-setting-list">
+                                <li class="MuiListSubheader-root MuiListSubheader-gutters sx-setting-subheader">Verge 高级设置</li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label">
+                                          <span>备份设置</span>
+                                          <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="备份设置">
+                                            <span data-mui="InfoRounded" data-size="inherit"></span>
+                                          </button>
+                                        </div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>当前配置</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label">
+                                          <span>配置目录</span>
+                                          <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="配置目录">
+                                            <span data-mui="InfoRounded" data-size="inherit"></span>
+                                          </button>
+                                        </div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>内核目录</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>日志目录</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>检查更新</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>开发者工具</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label">
+                                          <span>轻量模式设置</span>
+                                          <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn sx-tooltip-icon-btn--faded" tabindex="0" type="button" title="轻量模式设置">
+                                            <span data-mui="InfoRounded" data-size="inherit"></span>
+                                          </button>
+                                        </div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root sx-setting-li">
+                                  <div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters sx-setting-btn" tabindex="0" role="button">
+                                    <div class="MuiListItemText-root MuiListItemText-multiline">
+                                      <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                        <div class="MuiBox-root sx-setting-label"><span>退出</span></div>
+                                      </p>
+                                    </div>
+                                    <span data-mui="ChevronRightRounded" data-class="sx-trailing-icon"></span>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>导出诊断信息</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="导出诊断信息">
+                                          <span data-mui="ContentCopyRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                </li>
+                                <li class="MuiListItem-root MuiListItem-gutters MuiListItem-padding sx-setting-row">
+                                  <div class="MuiListItemText-root MuiListItemText-multiline">
+                                    <p class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary">
+                                      <div class="MuiBox-root sx-setting-label">
+                                        <span>Verge 版本</span>
+                                        <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall MuiIconButton-colorInherit sx-tooltip-icon-btn" tabindex="0" type="button" title="复制版本号">
+                                          <span data-mui="ContentCopyRounded" data-size="inherit"></span>
+                                        </button>
+                                      </div>
+                                    </p>
+                                  </div>
+                                  <p class="MuiTypography-root MuiTypography-body1 sx-version-text">v2.5.6</p>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           Overlay state (?page=overlays): MUI Dialog + Menu + Tooltip +
+           Alert/Snackbar, layered over the 首页 page like the real app's
+           portals (Menu at body level, NoticeManager fixed top-right).
+           ================================================================== -->
+      <div class="hv-overlay-layer" id="hv-overlays">
+        <!-- HomeSettingsDialog (src/pages/home.tsx) -->
+        <div class="MuiDialog-root MuiModal-root" role="presentation">
+          <div class="MuiBackdrop-root MuiBackdrop-invisible MuiModal-backdrop" aria-hidden="true"></div>
+          <div class="MuiDialog-container MuiDialog-scrollPaper" role="presentation" tabindex="-1">
+            <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperScrollPaper MuiDialog-paperWidthXs MuiDialog-paperFullWidth" role="dialog" aria-modal="true" tabindex="-1" style="max-width: 444px">
+              <h2 class="MuiTypography-root MuiTypography-h6 MuiDialogTitle-root" id="dialog-title">首页设置</h2>
+              <div class="MuiDialogContent-root">
+                <div class="MuiFormGroup-root sx-dialog-form">
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root Mui-checked">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" checked />
+                      <span data-mui="CheckBoxRounded" data-class="MuiCheckbox-icon" data-color="primary"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">订阅卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root Mui-checked">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" checked />
+                      <span data-mui="CheckBoxRounded" data-class="MuiCheckbox-icon" data-color="primary"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">当前代理卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root Mui-checked">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" checked />
+                      <span data-mui="CheckBoxRounded" data-class="MuiCheckbox-icon" data-color="primary"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">网络设置卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root Mui-checked">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" checked />
+                      <span data-mui="CheckBoxRounded" data-class="MuiCheckbox-icon" data-color="primary"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">代理模式卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root Mui-checked">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" checked />
+                      <span data-mui="CheckBoxRounded" data-class="MuiCheckbox-icon" data-color="primary"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">流量统计卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" />
+                      <span data-mui="CheckBoxOutlineBlankRounded" data-class="MuiCheckbox-icon"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">网站测试卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" />
+                      <span data-mui="CheckBoxOutlineBlankRounded" data-class="MuiCheckbox-icon"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">IP 信息卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" />
+                      <span data-mui="CheckBoxOutlineBlankRounded" data-class="MuiCheckbox-icon"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">Clash 信息卡</span>
+                  </label>
+                  <label class="MuiFormControlLabel-root">
+                    <span class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root">
+                      <input class="PrivateSwitchBase-input MuiCheckbox-input" type="checkbox" />
+                      <span data-mui="CheckBoxOutlineBlankRounded" data-class="MuiCheckbox-icon"></span>
+                    </span>
+                    <span class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label">系统信息卡</span>
+                  </label>
+                </div>
+              </div>
+              <div class="MuiDialogActions-root">
+                <button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary" tabindex="0" type="button">取消</button>
+                <button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary" tabindex="0" type="button">保存</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar context Menu (anchorPosition) -->
+        <div class="MuiPopover-root MuiModal-root MuiMenu-root hv-menu-root">
+          <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation8 MuiPopover-paper MuiMenu-paper hv-menu-paper" role="menu" tabindex="-1">
+            <ul class="MuiList-root MuiList-padding MuiMenu-list" role="listbox" style="padding-top: 4px; padding-bottom: 4px">
+              <li class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-dense" role="menuitem" tabindex="-1">收起导航栏</li>
+              <li class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-dense" role="menuitem" tabindex="-1">解锁菜单排序</li>
+              <li class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters MuiMenuItem-dense Mui-disabled" role="menuitem" tabindex="-1" aria-disabled="true">恢复默认排序</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tooltip (arrow, placement top) -->
+        <div class="MuiTooltip-popper MuiPopper-root hv-tooltip-pos">
+          <div class="MuiTooltip-tooltip MuiTooltip-tooltipArrow MuiTooltip-tooltipPlacementTop" role="tooltip">延迟测试</div>
+        </div>
+
+        <!-- NoticeManager (src/components/layout/notice-manager.tsx): fixed top-right,
+             Snackbar + Alert variant="filled" -->
+        <div class="hv-notices">
+          <div class="MuiSnackbar-root MuiSnackbar-anchorOriginTopRight">
+            <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiAlert-root MuiAlert-colorSuccess MuiAlert-filled" role="alert">
+              <div class="MuiAlert-icon"><span data-mui="CheckCircleOutline" data-size="inherit"></span></div>
+              <div class="MuiAlert-message">订阅已切换</div>
+              <div class="MuiAlert-action">
+                <div class="MuiStack-root sx-notice-action">
+                  <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall sx-alert-action-btn" tabindex="0" type="button">
+                    <span data-mui="CloseRounded" data-size="inherit"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="MuiSnackbar-root MuiSnackbar-anchorOriginTopRight">
+            <div class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiAlert-root MuiAlert-colorWarning MuiAlert-filled" role="alert">
+              <div class="MuiAlert-icon"><span data-mui="WarningAmber" data-size="inherit"></span></div>
+              <div class="MuiAlert-message">TUN 模式需要安装服务模式</div>
+              <div class="MuiAlert-action">
+                <div class="MuiStack-root sx-notice-action">
+                  <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall sx-alert-action-btn" tabindex="0" type="button">
+                    <span data-mui="CloseRounded" data-size="inherit"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

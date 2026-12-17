@@ -1,67 +1,116 @@
 /* ============================================================
    Clash Verge Rev · 液态玻璃主题 (Liquid Glass)
    ------------------------------------------------------------
-   适用：Clash Verge Rev v2.5.x（深色模式）
+   适用：Clash Verge Rev v2.5.x / v2.6.x（深色模式）
    用法：设置 → Verge 基础设置 → 主题设置 → CSS 注入
          粘贴本文件全部内容并保存；主题模式请切换为「深色」
-   调参：所有可调项都集中在下方 :root 变量区，详见 README.md
+   材质：CSS 玻璃基底层（所有内核可见）+ SVG feDisplacementMap
+         边缘折射增强层（Chromium / WebView2 渲染，自动降级）
+   调参：所有可调项集中在下方 :root 变量区，详见 README.md
+   致谢与许可：见 README.md 与 THIRD_PARTY_NOTICES.md
    ============================================================ */
 
 :root {
   /* ───────────── 壁纸层 ─────────────
-     默认为内置极光渐变，离线可用。
-     换成网络图片：--lg-wallpaper: url("https://example.com/bg.jpg");
-     换成本地图片：需转换为 asset.localhost 地址（见 README） */
-  --lg-wallpaper:
-    radial-gradient(110% 80% at 82% 8%, rgba(43, 91, 168, 0.55) 0%, rgba(43, 91, 168, 0) 60%),
-    radial-gradient(90% 70% at 12% 16%, rgba(94, 60, 153, 0.5) 0%, rgba(94, 60, 153, 0) 62%),
-    radial-gradient(120% 90% at 55% 105%, rgba(11, 95, 115, 0.45) 0%, rgba(11, 95, 115, 0) 60%),
-    linear-gradient(158deg, #0a0e1c 0%, #101a33 48%, #0a1222 100%);
+     默认是内置极光壁纸（原创 SVG，离线可用；由 tools/build-aurora.py 从 tools/aurora.svg 生成）。
+     它同时被卡片/分组头的 ::before 折射副本以 fixed 背景复制，所以必须是**单张图片**。
+     换成自己的照片/图片：
+       --lg-wallpaper: url("https://example.com/bg.jpg");
+     本地图片需转换为 asset.localhost 地址（见 README）。
+     多图层 CSS 渐变壁纸会破坏副本对齐（background-size 列表），请用单张图片或单个渐变。 */
+  /* @aurora:start */
+  /* 内置极光壁纸（原创 SVG，MIT）；由 tools/build-aurora.py 从 tools/aurora.svg 生成。
+     必须是单张图片：页面背景与卡片折射副本共用它，靠 background-attachment: fixed 对齐。
+     换自己的壁纸：直接把 --lg-wallpaper 改成 url("https://...") 或本地 asset.localhost 地址即可。 */
+  --lg-wallpaper: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEyMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDEyMDAiPgogIDwhLS0gTGlxdWlkIEdsYXNzIOKAlCBidWlsdC1pbiBhdXJvcmEgd2FsbHBhcGVyLiBPcmlnaW5hbCBhcnR3b3JrIGZvciB0aGlzIHRoZW1lIChNSVQpLgogICAgICAgRGVlcCBuYXZ5IGJhc2UgKyBpbmRpZ28vY3lhbi90ZWFsL3BpbmsvYW1iZXIgYmxvYnMgKyBsaWdodCByaWJib25zICsgYm9rZWggcGFydGljbGVzLgogICAgICAgVXNlZCBib3RoIGFzIHRoZSBwYWdlIGJhY2tncm91bmQgYW5kIGFzIHRoZSBmaXhlZCBjb3B5IGluc2lkZSBnbGFzcyBsZW5zIHN1cmZhY2VzLiAtLT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFzZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC44NSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNjBhMWIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjMGMxNDM0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MTUyOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0EiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzU4NjVmMiIgc3RvcC1vcGFjaXR5PSIwLjk3Ii8+PHN0b3Agb2Zmc2V0PSIwLjY4IiBzdG9wLWNvbG9yPSIjNTg2NWYyIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnQiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBiOGZmIiBzdG9wLW9wYWNpdHk9IjAuOTIiLz48c3RvcCBvZmZzZXQ9IjAuNjgiIHN0b3AtY29sb3I9IiMwMGI4ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdDIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGUyYmUiIHN0b3Atb3BhY2l0eT0iMC44MCIvPjxzdG9wIG9mZnNldD0iMC43MCIgc3RvcC1jb2xvcj0iIzAwZTJiZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0QiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmNWNhMCIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+PHN0b3Agb2Zmc2V0PSIwLjcwIiBzdG9wLWNvbG9yPSIjZmY1Y2EwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnRSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhYTQ2IiBzdG9wLW9wYWNpdHk9IjAuNzgiLz48c3RvcCBvZmZzZXQ9IjAuNzAiIHN0b3AtY29sb3I9IiNmZmFhNDYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdGIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC4xNiIvPjxzdG9wIG9mZnNldD0iMC43IiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ2aWciIGN4PSIwLjUiIGN5PSIwLjQ1IiByPSIwLjc1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjMDQwNzBmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDQwNzBmIiBzdG9wLW9wYWNpdHk9IjAuNDIiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEyMDAiIGZpbGw9InVybCgjYmFzZSkiLz4KICA8ZWxsaXBzZSBjeD0iMTI1MCIgY3k9IjIwMCIgcng9IjY1MCIgcnk9IjUyMCIgZmlsbD0idXJsKCNnQSkiLz4KICA8ZWxsaXBzZSBjeD0iMzUwIiBjeT0iMjYwIiByeD0iNjgwIiByeT0iNTAwIiBmaWxsPSJ1cmwoI2dCKSIvPgogIDxlbGxpcHNlIGN4PSIxMTgwIiBjeT0iOTgwIiByeD0iNjQwIiByeT0iNTIwIiBmaWxsPSJ1cmwoI2dDKSIvPgogIDxlbGxpcHNlIGN4PSI0NTAiIGN5PSIxMDEwIiByeD0iNjIwIiByeT0iNTAwIiBmaWxsPSJ1cmwoI2dEKSIvPgogIDxlbGxpcHNlIGN4PSI3NzAiIGN5PSI2MjAiIHJ4PSI1NjAiIHJ5PSI0NTAiIGZpbGw9InVybCgjZ0UpIi8+CiAgPGVsbGlwc2UgY3g9Ijk4MCIgY3k9IjQ3MCIgcng9IjQzMCIgcnk9IjM2MCIgZmlsbD0idXJsKCNnRikiLz4KICA8Zz4KICA8cGF0aCBkPSJNIC0xNDAgNDEwIEMgMjQwIDI4MCA1MjAgNTQwIDg4MCAzODAgUyAxMzQwIDIzMCAxNzAwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGZlZWZmIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMzQiLz4KICA8cGF0aCBkPSJNIC0xNDAgNDEwIEMgMjQwIDI4MCA1MjAgNTQwIDg4MCAzODAgUyAxMzQwIDIzMCAxNzAwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGZlZWZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41NSIvPgogIDxwYXRoIGQ9Ik0gLTExMCA3ODAgQyAyNjAgNjYwIDUwMCA5MTAgODYwIDczMCBTIDEzMzAgNjAwIDE3MDAgNzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhmYzgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4zMiIvPgogIDxwYXRoIGQ9Ik0gLTExMCA3ODAgQyAyNjAgNjYwIDUwMCA5MTAgODYwIDczMCBTIDEzMzAgNjAwIDE3MDAgNzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhmYzgiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNSIvPgogIDxwYXRoIGQ9Ik0gLTkwIDI1MCBDIDMwMCAxNTAgNjIwIDM3MCA5ODAgMjIwIFMgMTQwMCAxMDAgMTcwMCAxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPHBhdGggZD0iTSAtOTAgMjUwIEMgMzAwIDE1MCA2MjAgMzcwIDk4MCAyMjAgUyAxNDAwIDEwMCAxNzAwIDE5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPgogIDxwYXRoIGQ9Ik0gNDAgMTAwMCBDIDM4MCA4OTAgNjkwIDEwODAgMTAzMCA5MzAgUyAxNDMwIDgxMCAxNzAwIDkwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlOWZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMyIvPgogIDxwYXRoIGQ9Ik0gNDAgMTAwMCBDIDM4MCA4OTAgNjkwIDEwODAgMTAzMCA5MzAgUyAxNDMwIDgxMCAxNzAwIDkwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlOWZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjUiLz4KICA8cGF0aCBkPSJNIDM4MCAyMCBDIDU2MCAxOTAgNzYwIDUwIDk4MCAyMDAgUyAxMjgwIDQwMCAxNjgwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTVjIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4yOCIvPgogIDxwYXRoIGQ9Ik0gMzgwIDIwIEMgNTYwIDE5MCA3NjAgNTAgOTgwIDIwMCBTIDEyODAgNDAwIDE2ODAgMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmIwN2EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQ4Ii8+CiAgPHBhdGggZD0iTSAtNDAgNTYwIEMgMzAwIDQ3MCA2MjAgNjAwIDk4MCA0NzAgUyAxMzgwIDM1MCAxNjgwIDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+CiAgPHBhdGggZD0iTSAtNDAgNTYwIEMgMzAwIDQ3MCA2MjAgNjAwIDk4MCA0NzAgUyAxMzgwIDM1MCAxNjgwIDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZiN2ZmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPC9nPgogIDxnPgogIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1MCIgcj0iOSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjMxMCIgY3k9IjI4MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9IjYxMCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI3NjAiIGN5PSIyNjAiIHI9IjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSI5MDAiIGN5PSIxNzAiIHI9IjEyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxMDgwIiBjeT0iMTIwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTI0MCIgY3k9IjI0MCIgcj0iMTYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDIiLz4KICA8Y2lyY2xlIGN4PSIxNDEwIiBjeT0iMTYwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIxNTEwIiBjeT0iMzMwIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI0MzAiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI2MCIgY3k9IjUyMCIgcj0iMTIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz4KICA8Y2lyY2xlIGN4PSI0MzAiIGN5PSI2NDAiIHI9IjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjUiLz4KICA8Y2lyY2xlIGN4PSI1NjAiIGN5PSI0NDAiIHI9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSI3MTAiIGN5PSI1NjAiIHI9IjE0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQyIi8+CiAgPGNpcmNsZSBjeD0iODYwIiBjeT0iNDMwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIxMDEwIiBjeT0iNjAwIiByPSIxMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iMTE3MCIgY3k9IjQ4MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPgogIDxjaXJjbGUgY3g9IjEzMjAiIGN5PSI2MjAiIHI9IjEzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ3MCIgY3k9IjUzMCIgcj0iOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9Ijc2MCIgcj0iMTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSI4NjAiIHI9IjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijk2MCIgcj0iMTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNCIvPgogIDxjaXJjbGUgY3g9IjY2MCIgY3k9IjgyMCIgcj0iNyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjgyMCIgY3k9IjEwNDAiIHI9IjExIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iOTgwIiBjeT0iODgwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTE0MCIgY3k9IjEwMTAiIHI9IjE2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMzEwIiBjeT0iODQwIiByPSI4IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ4MCIgY3k9IjEwMDAiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjIzMCIgY3k9IjEwODAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjYxMCIgY3k9IjExMTAiIHI9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjE1MTAiIGN5PSI3NjAiIHI9IjEwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iODAiIGN5PSI5ODAiIHI9IjEyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMjYwIiBjeT0iMTEyMCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iODgwIiBjeT0iNzAwIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ0MCIgY3k9Ijg2MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDwvZz4KICA8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSIxMjAwIiBmaWxsPSJ1cmwoI3ZpZykiLz4KPC9zdmc+Cg==");
+  /* @aurora:end */
   --lg-body-bg: #05070d;
-  --lg-wp-blur: 0px; /* 壁纸模糊半径，想让玻璃感更强可试 2px ~ 10px */
-  --lg-wp-saturate: 1.1;
+  --lg-wp-blur: 0px; /* 壁纸模糊半径；保持 0 才能让卡片副本与背景对齐（>0 时副本不模糊，会不一致） */
+  --lg-wp-saturate: 1.08;
 
-  /* 全局暗色遮罩：0（不压暗）~ 1（全黑），壁纸太亮就调大 */
-  --lg-scrim-top: 0.34;
-  --lg-scrim-bottom: 0.5;
-
-  /* ───────────── 液态色斑（背景流动光晕） ───────────── */
-  --lg-blob-a: rgba(66, 133, 244, 0.36);
-  --lg-blob-b: rgba(147, 90, 255, 0.3);
-  --lg-blob-c: rgba(0, 201, 197, 0.24);
-  --lg-blob-d: rgba(255, 110, 176, 0.2);
-  --lg-blob-opacity: 1; /* 不喜欢流动光晕就设为 0 */
-  --lg-blob-blur: 64px;
-  --lg-blob-motion: 44s; /* 流动周期 */
+  /* 全局暗色遮罩：0（不压暗）~ 1（全黑）；壁纸太亮就调大 */
+  --lg-scrim-top: 0.22;
+  --lg-scrim-bottom: 0.36;
+  --lg-scrim: linear-gradient(
+    180deg,
+    rgba(4, 7, 15, var(--lg-scrim-top)) 0%,
+    rgba(4, 7, 15, calc(var(--lg-scrim-top) * 0.55)) 45%,
+    rgba(4, 7, 15, var(--lg-scrim-bottom)) 100%
+  );
 
   /* ───────────── 玻璃材质 ─────────────
-     透明度：这些数值是"玻璃染色的浓度"，越小 → 面板越透、下方壁纸透出越多。
-     想再透一档就整体下调 ~30%；调到 0.02 附近基本只剩一层轮廓。
-     注意：调得过低时深色壁纸会让文字对比度下降，可同步调大 --lg-scrim-* 补偿 */
-  --lg-tint: rgba(255, 255, 255, 0.03);
-  --lg-tint-strong: rgba(255, 255, 255, 0.055);
-  --lg-row-bg: rgba(255, 255, 255, 0.022);
-  --lg-hover: rgba(255, 255, 255, 0.075);
-  --lg-active: rgba(255, 255, 255, 0.11);
-  /* 对角高光：模拟玻璃表面反光（浓度同样跟随整体透明度） */
-  --lg-sheen: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.028) 40%,
-    rgba(255, 255, 255, 0.008) 100%
-  );
-  --lg-highlight: rgba(255, 255, 255, 0.2);
-  --lg-highlight-soft: rgba(255, 255, 255, 0.045);
+     透明度：--lg-tint / --lg-veil / --lg-row-bg 控制玻璃染色的浓度。
+     面板 = 深色底 + 中心压暗渐变 + 左上高光；越靠边越透，边缘折射才看得见。
+     整体调透：减小 --lg-tint 与 --lg-veil 中的 alpha（如 0.16 → 0.10）；
+     背景太花、文字发虚：增大 --lg-scrim-* 或 --lg-veil 中心 alpha。 */
+  --lg-tint: rgba(8, 12, 26, 0.16);
+  --lg-tint-strong: rgba(8, 12, 26, 0.28);
+  /* 折射副本（::before）的顶部叠加层：默认透明；选中/悬停卡片时换成主色或微白 */
+  --lg-lens-tint: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+  --lg-lens-display: block; /* 低功耗：设为 none 可关闭全部卡片折射副本，露出底层玻璃 */
+  --lg-veil: radial-gradient(125% 125% at 50% 40%, rgba(7, 11, 24, 0.40) 0%, rgba(7, 11, 24, 0.25) 58%, rgba(7, 11, 24, 0.04) 100%);
+  --lg-row-bg: rgba(7, 11, 24, 0.28);
+  --lg-row-bg-node: rgba(7, 11, 24, 0.42);
+  --lg-hover: rgba(255, 255, 255, 0.08);
 
-  --lg-border: rgba(255, 255, 255, 0.16);
-  --lg-border-soft: rgba(255, 255, 255, 0.09);
-  --lg-border-hover: rgba(255, 255, 255, 0.28);
+  /* 左上主光：对角高光 + 顶部光泽；所有玻璃共用同一个光源方向 */
+  --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.035) 38%, rgba(255, 255, 255, 0) 68%);
+  --lg-gloss: radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0) 64%);
+  --lg-highlight: rgba(255, 255, 255, 0.58);
+  --lg-rim:
+    inset 0 1px 0 var(--lg-highlight),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -22px 36px -28px rgba(0, 0, 0, 0.48);
+  /* 1px 渐变高光描边：左上迎光最亮，右下收暗，带一点冷色色散 */
+  --lg-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.04) 54%, rgba(180, 224, 255, 0.16) 82%, rgba(255, 214, 232, 0.5) 100%);
 
-  --lg-radius: 18px;
-  --lg-radius-sm: 12px;
+  --lg-border: rgba(255, 255, 255, 0.22);
+  --lg-border-soft: rgba(255, 255, 255, 0.10);
+  --lg-border-hover: rgba(255, 255, 255, 0.38);
 
-  --lg-shadow: 0 10px 34px rgba(0, 0, 0, 0.34);
-  --lg-shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --lg-radius: 22px;
+  --lg-radius-sm: 14px;
+  --lg-radius-pill: 999px;
+  --lg-radius-overlay: 26px;
+
+  --lg-shadow: 0 26px 60px -26px rgba(0, 0, 0, 0.78), 0 4px 14px rgba(0, 0, 0, 0.28);
+  --lg-shadow-soft: 0 12px 30px -12px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --lg-shadow-overlay: 0 36px 90px -24px rgba(0, 0, 0, 0.84), 0 10px 28px rgba(0, 0, 0, 0.42);
+
+  /* ───────────── 折射滤镜（卡片边缘的真实弯折） ─────────────
+     重要：Chrome 159 的 `backdrop-filter: url(...)` 路径会忽略 feImage 位移图，
+     因此不能用 backdrop-filter 做边缘折射；`filter: url("data:...")` 路径正常。
+     本主题把极光壁纸以 fixed 背景复制到卡片/分组头的 ::before（整卡，含压暗与高光层），
+     再对它施加 --lg-refract-*（blur → url → saturate）：中心位移为 0（与页面背景对齐），
+     边缘 bevel 带内真实弯折 + 6% 色散。文字与控件在伪元素之上，不会被弯折。
+     只有 card / wide / profile / bar 四档做副本折射（卡片、全宽卡、订阅卡、代理分组头）；
+     按钮、节点行、对话框、菜单的底层是其他 UI 内容（CSS 无法复制），使用真实
+     backdrop-filter 模糊 + 高光/描边/色散高光，不做位移。
+     不支持的浏览器不会启用 ::before 副本，只显示玻璃基底层（仍完整）。
+     低功耗：--lg-lens-display: none 关闭折射副本；底层玻璃仍在。 */
+  --lg-blur-row: blur(3.5px) saturate(1.32);
+  --lg-blur-pill: blur(3.5px) saturate(1.32);
+  --lg-blur-overlay: blur(9px) saturate(1.35);
+  --lg-blur-menu: blur(7px) saturate(1.35);
+
+  /* @refraction:start */
+  /* 以下参数由 tools/build-refraction.py 生成（chroma 6%），请勿手改 base64；
+     修改 TIERS 后重新运行脚本即可。--lg-blur-* 为玻璃表面的 backdrop-filter 基底，
+     --lg-refract-* 为卡片 ::before 极光副本的 filter 值（blur() 在 url() 之前，滤镜内无 feGaussianBlur）。 */
+  /* card: 设计 340×250 → 贴图 170×125，r22，bevel 36，blur 5px，max-disp 31.7px，chroma 6% — 卡片 ~340×250（首页 / 设置两列卡片）; radius 22 */
+  --lg-blur-card: blur(5px) saturate(1.35);
+  --lg-refract-card: blur(5px) url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22lg-card%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20color-interpolation-filters=%22sRGB%22%3E%3CfeImage%20href=%22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKoAAAB9CAIAAAC9L29CAAAEaElEQVR42u3ZTU8bRwCH8WdezIuwKUiIXOocmqpNLsUKKrcE9ZpPxTcjnNoLleglOTRVotIbh0TY3rV3Z6YH79qYIvEiWnnd/yPkgFg20vxm1zNrc3R0xHxuhc5z3DOKHbIOBaqpjSG7pLjAf2DzPXZ8/QB/9Qfr6O6z/QNDxwACMNAYNrtoyXcZ7PLxgO3f6J5iw038G216P2G+YpADYDR0S1Qiwp/fcf6E3jEb/Xn+zgavXlN6hsMrf6MZsCz20/qet685PKE9qPmd5XCPVkmobwvGYMCIf5n4U/XvKHG8x5tfcBEPvOyyZWfXvTEw/VLNp0+p+prOgM+W0y4Hn/Arjr0t8sGV695gDdZW36tlsI+zGTDpbIveOf5FB5fN3/Mn8LaaAboHNNo/JWIkxnoSQEoAAd538N84GNTEBgPWYg3OYR3GaQibffWHQAzEUPFfXQn+7vA7xWSDX631Jq/W4iwtj13R1d/gQqIcE0piJMX6vb/mv4j4Tnb90c7kLd8ZWpb1dYZrGsamlucUGSFeWf1NFgQAXIK/8aGuqV/XhrTb9Nc1ks2rn5H3ibV3uukYf+tZ1vuEQLaq8WxS2Yhhdvth/i7nWs2IgVFLo9qMRgX5+E5H+jue0Y8JkVIbgYWvDBTlXQ/2dz+vK4mRaDXCC7zUj5TxHsf7e53dTtaQGuZF3eXHe9r4h/wnaiHtHyCjW/n/OvGLX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV+JX4lfiV/8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Er8SvxK/Oox8w/8u6ShW7DMf8OfZL+Q+gnMvSfB/fhjIEUN9eJe/9YS3L/DHwpi0CAvdC6QImXrsfnLMeVYw9uE1VxJK1GsPB7/KGOUa2Ab02pBDBTrj8Gf9cmGGtKGtV4QAl/at/KPb1jbp8lrIM/p67pvZu0vjEYUaxiHMZibNof+MsPGeftESoRAUZIVoKV+Y1sryHMKX88AA2a2PexY/EXBbj7bz0/sYyREipIYtctv8kbA4Mc4j7UYC5MZULezhv/DszuYEadErPljJOkhT6OfBBicwdqK38w/F/q2jX+3yY8fqzv89Oqv7gFJ/E33xxiswZrq5l8tAsBZnm/ix5azLb4/ny36qhtA/b1qsn7lPbWnXgDufc2KxQO/PuXJX7T6c8t+0HW/bDOA+nWrzf7Tet8fLCc9Xr0ljWYrgOqurxmwBP7TNwIAVlc57OFszQ9cbnBySO8Y8/n6MwC1JPyThwFb9A7Z2Kj3/dNfDNr8/IbuKdtnoI92li7r6O7R3cde+Uhw7qFvdHw64LxH5x3uA/ECLjVuDVfvsLZD+xmbL7D/+Bzob0y1ehiu2p0UAAAAAElFTkSuQmCC%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20preserveAspectRatio=%22none%22%20result=%22map%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2271.2320%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dR%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2267.2000%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dG%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2263.1680%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dB%22/%3E%3CfeColorMatrix%20in=%22dR%22%20type=%22matrix%22%20values=%221%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cR%22/%3E%3CfeColorMatrix%20in=%22dG%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%201%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cG%22/%3E%3CfeColorMatrix%20in=%22dB%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%200%200%200%200%20%200%200%201%200%200%20%200%200%200%201%200%22%20result=%22cB%22/%3E%3CfeBlend%20in=%22cR%22%20in2=%22cG%22%20mode=%22screen%22%20result=%22rg%22/%3E%3CfeBlend%20in=%22rg%22%20in2=%22cB%22%20mode=%22screen%22%20result=%22rgb%22/%3E%3C/filter%3E%3C/svg%3E#lg-card") saturate(1.35);
+  /* wide: 设计 700×300 → 贴图 350×150，r22，bevel 40，blur 5px，max-disp 35.2px，chroma 6% — 全宽卡片 ~700×300（流量统计等）; radius 22 */
+  --lg-blur-wide: blur(5px) saturate(1.35);
+  --lg-refract-wide: blur(5px) url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22lg-wide%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20color-interpolation-filters=%22sRGB%22%3E%3CfeImage%20href=%22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAACWCAIAAAAZhXcgAAAFnElEQVR42u3cz28bRR+A8Wd2Nk5UxyGRKnpKL0WCnrBUqUdarvxV/c/aG6dKcCoHKsH7llsFBP+If+zMcMiuQwKocSgIL89HK6dVbFcaKY++O540PHv2jKvigNFD4gPWdzkfsUZS36zgfML6LfVrjl5Rra4/of7tX6rI6SNOPmUemQUSMHcNpX7KkcU9Zh/y3WNOvub0JVX6ozQMDxl/TjhmtiRACAAEF1DqqdI+Zvjfx7y5x/g5w+nVNIyGfPaEZo/5nBDaIlgHqcddKFA2j4XJHs+f8PQFh7MuDbHi6Zi9hpQI4fIidHWQ1Ms6dNfFn5eF52O++JKYqYFHpxyHdl64uKqKEAiViyf19maiQMmU0j0WSuGnwMtTHn9PPYh8esxydqULm8upQeptHQo5X16b8eGrY8ZvqB+OiOcQ2q3HTRRipKoguoBSP6eGlMiZnMiZkim53YBIhW9G1A8iYdZOB5upIUZiJNZUtduQUj9HhtTQNKTU1aG0u5IUvo3Ud9eQui5A1Q0OdWQwIO6DOw5S7zSZ1ZJm1c4O7XYD7eDwNlOPzpl3k8FmdohQV+xHhkOmQ5dR6pv5jNWM5qILULozDhd+gXpzEPrafUOACoZTPviAs5ErKfXHzxNmZ+QrNbiufue7jM5Iiekd11Pqg8mc6fTdT6tv8l53puTMfN9VlXb8PmLJ/Ga/GFXf8B335+TEYuDaSrtqsWKxvOmT65u/796SlFnXrrC0e1YNq23+h4XtftDrNTmTPAcl7ZQm0aTtXrL1DBATpZA9ByXtiFxIeetX3eb2IGRC+NPPPCT9exTIt/pZrW//D0rahTTcjqegJbtgGiSZBkmmQZJpkGQaJJkGSaZBkmmQZBokmQZJpkGSaZBkGiTJNEgyDZJMgyTTIMk0SDINkkyDJNMgyTRIMg2STIMk0yDJNEgyDZJkGiSZBkmmQZJpkGQaJJkGSaZBkmmQZBokmQZJpkGSaZBkGiTJNEgyDZJMgyTTIMk0SDINkkyDJNMgyTRIMg2STIMk0yDJNEgyDZJkGiSZBkmmQZJpkGQaJJkGSaZBkmmQZBokmQZJpkGSaZBkGiTJNEgyDZJMgyTTIMk0SDINkkyDJNMgyTRIMg2STIMk0yDJNEgyDZJkGiSZBkmmQZJpkGQaJJkGSaZBkmmQZBokmQZJpkGSaZBkGiSZBpdAkmmQZBokmQZJpkGSaZBkGiSZBkmmQZJpkGQaJJkGSaZBkmmQJNMg6c/Vf+nVxQWU/r0ClPAPp6HYBWk36sCt6nCbNJRMya65tBtpqCrS9jsHW6chNeTkgks7o0rESNryZ327pzcrUuNSSzumTuRMM/h70rBesF65yNJOGjTkTHPwvtOwnLNYuLzSDjtoyJn1nfeXhvmE+dyFlXbenTUpcTZ6H2mY/Mx06pJKPTE6IyV+PH5nGrrtg/LbL4VSyA2zGWfOC1K/HP/IckEzhJoQuoMPV48/1JNzYqZc5KCLQko0ieWK2dKjTVI/7yzOF6wHrCMhXg/EUUX9ds29BUC5mBQKOZMzTcOq8aNKqZ9qGDQsl8SaqiJUhNAGIsDdA+rXNR/OLueFUsiZlEmJlMjZqUHqoRCIa+pIjFQVVZeGEAA+OqR+dcTj7yBfnxpStgtSf9MAMbRR2EwNBEIgVnxyRL2q+PqYj/9PKRTaqSF3j8U0SP0dHKqLOoRuagAC41MGFTXw8j73fmBv0g4OF7NDsQtSr6eGwOVNxOY6GfHofrsZQap4MeazF5RFVwcopfvMQlJ/B4fNsBAC+wc8HROrLg3AZMiLJ4yfE35qtyTtgvQfGhxgdML4CcNh+93L05CzQ778gtOXnHxFSV0gJPU7D1BF7o85fUQVL79z5aB0jnz/mDdjRq+Ir8lv4RcXT+qn6oiDuxw+4Ogh1e9+X/tX8G7akvNRcDUAAAAASUVORK5CYII=%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20preserveAspectRatio=%22none%22%20result=%22map%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2279.0760%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dR%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2274.6000%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dG%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2270.1240%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dB%22/%3E%3CfeColorMatrix%20in=%22dR%22%20type=%22matrix%22%20values=%221%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cR%22/%3E%3CfeColorMatrix%20in=%22dG%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%201%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cG%22/%3E%3CfeColorMatrix%20in=%22dB%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%200%200%200%200%20%200%200%201%200%200%20%200%200%200%201%200%22%20result=%22cB%22/%3E%3CfeBlend%20in=%22cR%22%20in2=%22cG%22%20mode=%22screen%22%20result=%22rg%22/%3E%3CfeBlend%20in=%22rg%22%20in2=%22cB%22%20mode=%22screen%22%20result=%22rgb%22/%3E%3C/filter%3E%3C/svg%3E#lg-wide") saturate(1.35);
+  /* profile: 设计 336×120 → 贴图 168×60，r22，bevel 26，blur 4px，max-disp 22.1px，chroma 6% — 订阅 / 合并 / 脚本卡片 ~335×120 或 335×100; radius 22 */
+  --lg-blur-profile: blur(4px) saturate(1.33);
+  --lg-refract-profile: blur(4px) url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22lg-profile%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20color-interpolation-filters=%22sRGB%22%3E%3CfeImage%20href=%22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAAA8CAIAAAB93ma2AAADFklEQVR42u2dvU4bQRRGz9wdHAn/gHBEg9wECiosIVFQYGreikcDKioKKhoiIYWSRIAdwIaZFLtrLzYiFCkY5zuaxvJWc/bemZ3iG3d4eMhrshrNTbJ1Ris8NBkh0mMIj/eMfpJd0rrAhtMP+OoPy+hss7TFg2MQeY5wqzlMEgfB8bTCoM3VDsvndM6wl7fE1xt096FFf0AIxAj5EIm6d8XAuN7gepXuMfX+a/GNOnt7jDL694X1GIgQJT7lqndghjnM6Gcc79E7oTEoxWfGfpdsxNMTIRBD6V7WE+/2ecWbFWNkHHU5OCULeGC7Qwvu+4RQjMK6xM+FeOdwpfs746zDzhW+lrG1zCC3HifWVfFzs8ybw3L3DjPOl+n+wG82cL8L37PWpT7hcn+9xcutmyMYFw38N08cECMhzliX9jmo+GrDL9+AS49vj4jPRCBXzsR68TEgEiQXSiwMVt8A4Cbimw/cMvPlFiddAtM0Jig+VLbnbvob7w78+0eyBmYE1X1S5Jv09/F/XyeCZjKxJv+RvZn6+H+KxEu8kHgh8ULihcQLiRcSLyReSLyQeCHxQuKFxAuJFxIvJF5IvJB4IfFC4oXEC4kXEi/xQuKFxAuJFxIvJF5IvJB4IfHi0+I/9JRyz9LC/QvxMUh8YtI/klXmGb71grii0D+SnyQ+4fptVkm3jG+0cH//iAtFAF4lCLN4XuGWadd9daUu47BipGn4myHtIc5BJfUScE73FMzDKj/OKZ2E1UbaNfx3z9dfRap5NfEU5ZmmT4wzIxAi64v4ixY7VxhFpHmebT6pe01eosrHDb7iO7+MwGCzhR8a58tsXJf3GFTEq+Lno+LH1xDk4rfWqBkeOOuwek3Wn3avek++6MtyH1tvLbLdKb/jX4zjLnvH2AizSs+X+LkQP75xZmGB3i6ZVQ5w+nVOenSPsLvCfdHtNX+Jt/rx0r7YYrdHvT4+wCkZNDg9oHPG0jkWcIZ2d8kv8PnBq7G2RWcbyyb/vjqyDRlXO2Rdmhdkl8QbuNMEptrnrcmXNovrtDax2vQDfwBR302/JvKcTQAAAABJRU5ErkJggg==%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20preserveAspectRatio=%22none%22%20result=%22map%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2249.7140%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dR%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2246.9000%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dG%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2244.0860%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dB%22/%3E%3CfeColorMatrix%20in=%22dR%22%20type=%22matrix%22%20values=%221%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cR%22/%3E%3CfeColorMatrix%20in=%22dG%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%201%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cG%22/%3E%3CfeColorMatrix%20in=%22dB%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%200%200%200%200%20%200%200%201%200%200%20%200%200%200%201%200%22%20result=%22cB%22/%3E%3CfeBlend%20in=%22cR%22%20in2=%22cG%22%20mode=%22screen%22%20result=%22rg%22/%3E%3CfeBlend%20in=%22rg%22%20in2=%22cB%22%20mode=%22screen%22%20result=%22rgb%22/%3E%3C/filter%3E%3C/svg%3E#lg-profile") saturate(1.33);
+  /* bar: 设计 690×76 → 贴图 345×38，r20，bevel 24，blur 4px，max-disp 20.4px，chroma 6% — 代理分组头 ~690×76; radius 20 */
+  --lg-blur-bar: blur(4px) saturate(1.32);
+  --lg-refract-bar: blur(4px) url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter%20id=%22lg-bar%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20color-interpolation-filters=%22sRGB%22%3E%3CfeImage%20href=%22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVkAAAAmCAIAAADhk38sAAAC40lEQVR42u3dP0sjQRjH8e8zGeFSJCmSsKiIgaTcLoKgb843p52VlhG1FBH8nxjjzBW7m2zOO3JcdQy/DyJKrBby5ZlRZ+zk5IQa16A1wg9ZZEw7zBGRRMzh/YnFHVtXtCfY19qrvv5Nf8DOER9NXgNvkfgIUQ9QJBVGhGnG/TbXY3bP6N98a4EZ+ZjukJdPZnNiIKoCIkkGwXCOhXF5SK9Hfo7FWgvGOVnGyzMhEKJaIJLqZIAZ5nBGw3Gb8ZFzcFG1YNBn2OX5hRCIoQqBWiCSXgiKucBwDnM4x6RLr8/gHu8dR7t8vpQTQQiEQIxENBqIJNgDq5YJzpVRON1l7wE/bNGcMY/EqgUxli0QkVRHgzIHhnPMjEkLP/SEV0IkxKoCsZoITI9OJC1x1YL6x8TjswXxrTYLVDsFZmqBSIItWL7BzVZduAv4zpTH2nqgmAiKDjgHTg9PJBHFLwdWE7+t3uyPhmf+x60BB84RNB2IJBCCSAi/2T5YfuE37DQEPUORFFYGG9/KWgOIiFogImqBiKgFIqIWiIhaICJqgYioBSKiFoiIWiAiaoGIqAUiohaIiFogIv/Kb/4RnXwokoBNB5FsaEEMf/F/zyLy33dg4zFlnnmtF+vlKM5HF5E0tgO+52B570EE//RerQKsPDu9uHQtQtDqQCStHJhV6/5YNqA49Lhj+LsF2XR1NHJ1frp2CUTStX4BQoxkTfzVFtv35a0J5mpRQGeii6RYAWoVCOXnURt/1WZ8jS3Ky9XcLzkQkaRSsApBsSEYAj88ozZ+YZztcniJa5QXKq1yoCcnkl4O6iGIhC+OcxqGB2769Hpkt+XVq8VKAS0TRNKrAMRY3ZwaCIHRPoM+LP++4Dwn/6A7WZsLFAKRJIeCYi74CuyPyPPypbIF0bg4oN9j5xSbqQUiyW4YFHOB/0F+TH+wemXt7w7vBzzs0ZrgJ4Q77FE5EEkqBNahmdEe0R5hjbUXfwIpbxznWknyIwAAAABJRU5ErkJggg==%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%20preserveAspectRatio=%22none%22%20result=%22map%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2245.7920%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dR%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2243.2000%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dG%22/%3E%3CfeDisplacementMap%20in=%22SourceGraphic%22%20in2=%22map%22%20scale=%2240.6080%22%20xChannelSelector=%22R%22%20yChannelSelector=%22G%22%20result=%22dB%22/%3E%3CfeColorMatrix%20in=%22dR%22%20type=%22matrix%22%20values=%221%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cR%22/%3E%3CfeColorMatrix%20in=%22dG%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%201%200%200%200%20%200%200%200%200%200%20%200%200%200%201%200%22%20result=%22cG%22/%3E%3CfeColorMatrix%20in=%22dB%22%20type=%22matrix%22%20values=%220%200%200%200%200%20%200%200%200%200%200%20%200%200%201%200%200%20%200%200%200%201%200%22%20result=%22cB%22/%3E%3CfeBlend%20in=%22cR%22%20in2=%22cG%22%20mode=%22screen%22%20result=%22rg%22/%3E%3CfeBlend%20in=%22rg%22%20in2=%22cB%22%20mode=%22screen%22%20result=%22rgb%22/%3E%3C/filter%3E%3C/svg%3E#lg-bar") saturate(1.32);
+  /* @refraction:end */
 
   /* ───────────── 文本 ───────────── */
   --lg-text: rgba(255, 255, 255, 0.96);
@@ -75,8 +124,8 @@
   --lg-accent: var(--primary-main, #5ab0f8);
   --lg-accent-fill: rgba(90, 176, 248, 0.26);
   --lg-accent-fill: color-mix(in srgb, var(--lg-accent) 26%, transparent);
-  --lg-accent-fill-strong: rgba(90, 176, 248, 0.45);
-  --lg-accent-fill-strong: color-mix(in srgb, var(--lg-accent) 46%, transparent);
+  --lg-accent-fill-strong: rgba(90, 176, 248, 0.4);
+  --lg-accent-fill-strong: color-mix(in srgb, var(--lg-accent) 40%, transparent);
   --lg-accent-border: rgba(90, 176, 248, 0.55);
   --lg-accent-border: color-mix(in srgb, var(--lg-accent) 55%, transparent);
   --lg-accent-glow: rgba(90, 176, 248, 0.3);
@@ -93,19 +142,18 @@
   --lg-error-soft: rgba(255, 107, 128, 0.16);
 
   /* ───────────── 控件 ───────────── */
-  --lg-input-bg: rgba(6, 10, 20, 0.2);
+  --lg-input-bg: rgba(4, 8, 18, 0.42);
   --lg-chip-bg: rgba(255, 255, 255, 0.07);
-  --lg-sticky-bg: rgba(9, 13, 22, 0.4);
+  --lg-sticky-bg: rgba(7, 11, 24, 0.58);
 
   /* ───────────── 浮层（对话框 / 菜单 / 气泡） ─────────────
-     浮层有大面积 backdrop-filter，染色可以放得很低 */
-  --lg-overlay-tint: rgba(13, 17, 29, 0.55);
-  --lg-overlay-blur: 28px;
-  --lg-backdrop: rgba(4, 7, 14, 0.3);
-  --lg-tooltip-bg: rgba(10, 13, 22, 0.78);
+     浮层有大面积背景模糊，染色不能太低，否则后面的文字会透上来 */
+  --lg-overlay-tint: rgba(9, 13, 27, 0.62);
+  --lg-backdrop: rgba(3, 6, 14, 0.5);
+  --lg-tooltip-bg: rgba(8, 11, 20, 0.84);
 
   --lg-scrollbar: rgba(255, 255, 255, 0.22);
-  --lg-scrollbar-hover: rgba(255, 255, 255, 0.36);
+  --lg-scrollbar-hover: rgba(255, 255, 255, 0.38);
 
   /* 接管应用内置变量（!important 用于压过运行时注入的内联变量） */
   --divider-color: var(--lg-border-soft) !important;
@@ -115,20 +163,25 @@
 }
 
 /* ============================================================
-   一、背景：壁纸 → 液态色斑 → 暗色遮罩
+   一、背景：极光壁纸（单张图片）→ 暗色遮罩
+   ------------------------------------------------------------
+   单张 --lg-wallpaper + 暗色遮罩，是为了让卡片/分组头的 ::before 副本
+   能用 background-attachment: fixed 与页面背景逐像素对齐：
+   副本 + filter 折射 → 中心与背景一致，边缘弯折。
    ============================================================ */
 
 body {
   background-color: var(--lg-body-bg) !important;
   background-image: none !important;
   opacity: 1 !important;
+  color: var(--lg-text);
 }
 
-/* 1. 壁纸层 */
+/* 1. 壁纸层：固定到视口；默认不模糊（保持 0px，副本才与背景对齐） */
 body::before {
   content: "";
   position: fixed;
-  inset: -24px;
+  inset: 0;
   z-index: -3;
   pointer-events: none;
   background-image: var(--lg-wallpaper);
@@ -136,56 +189,28 @@ body::before {
   background-position: center;
   background-size: cover;
   filter: blur(var(--lg-wp-blur)) saturate(var(--lg-wp-saturate));
+  transform: translateZ(0);
 }
 
-/* 2. 液态色斑层：缓慢漂移的彩色光晕 */
-@keyframes lg-blobs {
-  0% {
-    transform: translate3d(-2.5%, -1.5%, 0) scale(1.06);
+/* 2. 选中导航胶囊的高光缓慢流动（只动这一处渐变，开销极小；也让文件保留顶层 @keyframes） */
+@keyframes lg-glint {
+  0%,
+  100% {
+    background-position: 0% 50%;
   }
   50% {
-    transform: translate3d(2.5%, 2%, 0) scale(1.14);
-  }
-  100% {
-    transform: translate3d(-2%, 1.5%, 0) scale(1.06);
+    background-position: 100% 50%;
   }
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: -18%;
-  z-index: -2;
-  pointer-events: none;
-  opacity: var(--lg-blob-opacity);
-  background-image:
-    radial-gradient(42% 42% at 22% 28%, var(--lg-blob-a) 0%, transparent 70%),
-    radial-gradient(38% 38% at 78% 20%, var(--lg-blob-b) 0%, transparent 70%),
-    radial-gradient(46% 46% at 64% 82%, var(--lg-blob-c) 0%, transparent 72%),
-    radial-gradient(30% 30% at 30% 76%, var(--lg-blob-d) 0%, transparent 70%);
-  filter: blur(var(--lg-blob-blur));
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body::after {
-    animation: lg-blobs var(--lg-blob-motion) ease-in-out infinite alternate;
-  }
-}
-
-/* 3. 暗色遮罩层：统一压暗背景，保证前景可读 */
-.layout::before {
+/* 3. 暗色遮罩：压暗壁纸，保证文字对比；与卡片 ::before 里的遮罩层使用同一渐变 */
+.layout::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(
-    180deg,
-    rgba(4, 7, 15, var(--lg-scrim-top)) 0%,
-    rgba(4, 7, 15, calc(var(--lg-scrim-top) * 0.55)) 45%,
-    rgba(4, 7, 15, var(--lg-scrim-bottom)) 100%
-  );
+  background-image: var(--lg-scrim);
 }
 
 #initial-loading-overlay {
@@ -193,7 +218,7 @@ body::after {
 }
 
 /* ============================================================
-   二、主框架透明化：露出下层壁纸
+   二、主框架透明化：露出下层极光
    ============================================================ */
 
 .layout,
@@ -219,12 +244,32 @@ body::after {
   text-shadow: var(--lg-tshadow);
 }
 
+/* 侧栏做成一块极淡的暗色玻璃护板，让极光从左到右自然衰减 */
 .layout-content__left {
+  position: relative;
+  background-image: linear-gradient(90deg, rgba(5, 8, 20, 0.46) 0%, rgba(5, 8, 20, 0.22) 68%, rgba(5, 8, 20, 0.02) 100%) !important;
   border-right: 1px solid var(--lg-border-soft) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05), 18px 0 46px -30px rgba(0, 0, 0, 0.7) !important;
 }
 
 .the_titlebar {
   border-bottom: 1px solid var(--lg-border-soft) !important;
+}
+
+.base-page > header {
+  border-bottom: 1px solid var(--lg-border-soft) !important;
+}
+
+/* 让侧栏边界出现一条柔和的高光细线 */
+.layout-content__left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.22) 18%, rgba(255, 255, 255, 0.1) 62%, rgba(255, 255, 255, 0));
 }
 
 /* ============================================================
@@ -239,37 +284,70 @@ body::after {
 }
 
 .the-logo {
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
 }
 
 .the-menu .MuiListItemButton-root {
-  min-height: 44px;
+  position: relative;
+  min-height: 46px;
   margin: 2px 0;
   border: 1px solid transparent !important;
-  border-radius: var(--lg-radius) !important;
+  border-radius: 999px !important;
   color: var(--lg-text) !important;
-  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
   transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease !important;
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.2s ease,
+    backdrop-filter 0.2s ease;
 }
 
 .the-menu .MuiListItemButton-root:hover {
   background-color: var(--lg-hover) !important;
   border-color: var(--lg-border-soft) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
-/* 选中项：主色玻璃 + 光晕 */
+/* 选中项：主色液态胶囊 + 边缘折射 + 高光描边 + 悬浮光晕 */
 .the-menu .MuiListItemButton-root.Mui-selected,
 .the-menu .MuiListItemButton-root.Mui-selected:hover {
   border-color: var(--lg-accent-border) !important;
   background-color: var(--lg-accent-fill) !important;
-  background-image: var(--lg-sheen) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 36%, transparent) 0%, transparent 64%),
+    var(--lg-sheen) !important;
   box-shadow:
-    0 0 18px var(--lg-accent-glow),
-    inset 0 1px 0 var(--lg-highlight) !important;
+    0 14px 32px -12px var(--lg-accent-glow),
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 22px -12px var(--lg-accent-glow) !important;
+  backdrop-filter: var(--lg-blur-pill);
+  -webkit-backdrop-filter: var(--lg-blur-pill);
+}
+
+.the-menu .MuiListItemButton-root.Mui-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-ring);
+  background-size: 220% 220%;
+  background-position: 0% 50%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .the-menu .MuiListItemButton-root.Mui-selected::after {
+    animation: lg-glint 9s ease-in-out infinite alternate;
+  }
 }
 
 .the-menu .MuiListItemIcon-root,
@@ -279,8 +357,13 @@ body::after {
 
 .the-menu .MuiListItemText-primary {
   font-size: 15px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   text-shadow: var(--lg-tshadow-strong);
+}
+
+.the-menu .Mui-selected .MuiListItemText-primary {
+  color: #ffffff !important;
+  font-weight: 700 !important;
 }
 
 .the-traffic,
@@ -292,78 +375,109 @@ body::after {
   background: transparent !important;
 }
 
+.the-traffic .MuiTypography-caption {
+  text-shadow: none !important;
+}
+
 /* ============================================================
-   四、页面头部
+   四、页面头部：标题 / 模式切换 / 图标按钮
    ============================================================ */
 
 .base-page > header .MuiTypography-root {
   color: var(--lg-text) !important;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.2px;
   text-shadow: var(--lg-tshadow-strong);
 }
 
-.base-page > header .MuiButtonGroup-root {
-  overflow: hidden;
+/* 胶囊分段控件：整组是一块玻璃，内部选中段是主色玻璃 */
+body .MuiButtonGroup-root {
+  position: relative;
   border: 1px solid var(--lg-border) !important;
-  border-radius: 10px !important;
-  background: var(--lg-tint) !important;
-  background-image: var(--lg-sheen) !important;
+  border-radius: var(--lg-radius-pill) !important;
+  background-color: var(--lg-tint) !important;
+  background-image: var(--lg-gloss), var(--lg-sheen) !important;
   box-shadow:
     var(--lg-shadow-soft),
-    inset 0 1px 0 var(--lg-highlight-soft) !important;
+    var(--lg-rim) !important;
+  backdrop-filter: var(--lg-blur-pill);
+  -webkit-backdrop-filter: var(--lg-blur-pill);
+  overflow: hidden;
 }
 
-.base-page > header .MuiButtonGroup-root .MuiButton-root {
+body .MuiButtonGroup-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.base-page > header .MuiButtonGroup-root .MuiButton-root,
+body .MuiButtonGroup-root .MuiButton-root {
   min-height: 30px;
-  border-color: var(--lg-border-soft) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   color: var(--lg-text-dim) !important;
-  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-.base-page > header .MuiButtonGroup-root .MuiButton-root:hover {
+.base-page > header .MuiButtonGroup-root .MuiButton-root:not(.MuiButton-contained):hover,
+body .MuiButtonGroup-root .MuiButton-root:not(.MuiButton-contained):hover {
+  color: var(--lg-text) !important;
   background-color: var(--lg-hover) !important;
 }
 
-.base-page > header .MuiButtonGroup-root .MuiButton-contained {
-  color: var(--lg-text) !important;
-  background-color: var(--lg-active) !important;
-  background-image: var(--lg-sheen) !important;
-  font-weight: 600;
-}
-
-.base-page > header .MuiButton-root:not(.MuiButtonGroup-root *) {
-  min-height: 30px;
-  border: 1px solid var(--lg-border) !important;
-  border-radius: 10px !important;
-  color: var(--lg-text) !important;
-  background: transparent !important;
-  background-image: none !important;
-  transition: background-color 0.16s ease !important;
-}
-
-.base-page > header .MuiButton-root:not(.MuiButtonGroup-root *):hover {
-  background-color: var(--lg-hover) !important;
-}
-
-.base-page > header .MuiButton-root:not(.MuiButtonGroup-root *).MuiButton-contained {
-  border-color: var(--lg-accent-border) !important;
-  color: var(--lg-text) !important;
+.base-page > header .MuiButtonGroup-root .MuiButton-root.MuiButton-contained,
+body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  transform: none !important;
+  font-weight: 600 !important;
   background-color: var(--lg-accent-fill-strong) !important;
-  background-image: var(--lg-sheen) !important;
-  box-shadow: 0 0 14px var(--lg-accent-glow) !important;
-  font-weight: 600;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 42%, transparent) 0%, transparent 72%),
+    var(--lg-sheen) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 16px -8px var(--lg-accent-glow) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
 }
 
-.base-page > header .MuiIconButton-root:not(
-  .MuiIconButton-colorPrimary,
-  .MuiIconButton-colorSecondary,
-  .MuiIconButton-colorSuccess,
-  .MuiIconButton-colorWarning,
-  .MuiIconButton-colorError,
-  .MuiIconButton-colorInfo
-) {
+/* 分段控件里的选中段 hover 时保持不变，避免整组跳动 */
+.base-page > header .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover,
+body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
+  border-color: transparent !important;
+  background-color: var(--lg-accent-fill-strong) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 16px -8px var(--lg-accent-glow) !important;
+  transform: none !important;
+}
+
+.base-page > header .MuiButtonGroup-root .MuiIconButton-root {
+  border-radius: 0 !important;
   color: var(--lg-text-dim) !important;
+  background: transparent !important;
+}
+
+.base-page > header .MuiButtonGroup-root .MuiIconButton-root:hover {
+  color: var(--lg-text) !important;
+  background-color: var(--lg-hover) !important;
 }
 
 .base-page > header .MuiIconButton-root:hover {
@@ -371,36 +485,165 @@ body::after {
 }
 
 /* ============================================================
-   五、玻璃卡片（首页 / 通用 Grid 卡片）
+   五、玻璃卡片：首页 / 设置 / 订阅 / 代理分组头
+   ------------------------------------------------------------
+   卡片 = 深色玻璃底 + 中心压暗渐变 + 左上光泽 + 1px 渐变高光描边
+          + Chromium 边缘折射（平中心、弯边缘）
    ============================================================ */
 
-.base-content [class*="MuiGrid"] > .MuiBox-root,
-.base-content .MuiBox-root[aria-selected] {
+.base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+.base-content .MuiBox-root[aria-selected],
+.base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
+  position: relative;
   border: 1px solid var(--lg-border) !important;
   border-radius: var(--lg-radius) !important;
+  color: var(--lg-text) !important;
   background-color: var(--lg-tint) !important;
-  background-image: var(--lg-sheen) !important;
+  background-image: var(--lg-veil), var(--lg-gloss), var(--lg-sheen) !important;
   box-shadow:
     var(--lg-shadow),
-    inset 0 1px 0 var(--lg-highlight),
-    inset 0 -1px 0 var(--lg-highlight-soft),
-    inset 1px 0 0 var(--lg-highlight-soft) !important;
+    var(--lg-rim) !important;
+  backdrop-filter: var(--lg-blur-card);
+  -webkit-backdrop-filter: var(--lg-blur-card);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
-/* 包含标签页的容器本身不做玻璃，避免双层玻璃 */
-.base-content [class*="MuiGrid"] > .MuiBox-root:has([aria-selected]) {
-  border-color: transparent !important;
+/* 卡片的 1px 渐变高光描边（不遮内容、不吃事件） */
+.base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::after,
+.base-content .MuiBox-root[aria-selected]::after,
+.base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.9;
+}
+
+/* 卡片标题栏分隔线（EnhancedCard 第一个子 Box） */
+.base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child {
+  border-bottom-color: var(--lg-border-soft) !important;
+}
+
+/* 可点击卡片（订阅配置卡 / 代理分组头）的悬浮反馈 */
+.base-content .MuiBox-root[aria-selected]:hover,
+.base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root:hover {
+  --lg-lens-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 60%);
+  border-color: var(--lg-border-hover) !important;
+  background-color: var(--lg-tint-strong) !important;
+  box-shadow:
+    0 32px 66px -26px rgba(0, 0, 0, 0.82),
+    0 6px 18px rgba(0, 0, 0, 0.3),
+    var(--lg-rim) !important;
+}
+
+/* 选中的订阅配置卡：主色玻璃 + 左侧光条 + 主色高光描边 */
+.base-content .MuiBox-root[aria-selected="true"] {
+  --lg-lens-tint: linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 24%, transparent) 0%, transparent 58%);
+  --lg-ring: linear-gradient(135deg, #ffffff 0%, var(--lg-accent-border) 28%, rgba(255, 255, 255, 0.08) 58%, rgba(255, 214, 232, 0.55) 100%);
+  width: 100% !important;
+  margin-left: 0 !important;
+  border-color: var(--lg-accent-border) !important;
+  border-left: 1px solid var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 24%, transparent) 0%, transparent 58%),
+    var(--lg-veil),
+    var(--lg-gloss),
+    var(--lg-sheen) !important;
+  box-shadow:
+    inset 3px 0 0 0 var(--lg-accent),
+    0 22px 50px -24px var(--lg-accent-glow),
+    var(--lg-shadow),
+    var(--lg-rim) !important;
+}
+
+.base-content .MuiBox-root[aria-selected="true"]:hover {
+  --lg-lens-tint: linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 26%, transparent) 0%, transparent 58%);
+  border-color: var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill) !important;
+  box-shadow:
+    inset 3px 0 0 0 var(--lg-accent),
+    0 26px 58px -24px var(--lg-accent-glow),
+    var(--lg-shadow),
+    var(--lg-rim) !important;
+}
+
+/* 订阅配置卡 / 合并脚本卡是矮宽卡，使用 profile 折射图与更轻的模糊 */
+.base-content .MuiBox-root[aria-selected],
+.base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root {
+  backdrop-filter: var(--lg-blur-profile);
+  -webkit-backdrop-filter: var(--lg-blur-profile);
+}
+
+/* 全宽卡片（含嵌套 Grid 的流量统计卡）：使用 wide 图 */
+.base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root {
+  backdrop-filter: var(--lg-blur-wide);
+  -webkit-backdrop-filter: var(--lg-blur-wide);
+}
+
+/* 卡片内的 MUI Paper 控件（模式按钮 / 标签页 / 统计格 / 流量图） */
+.base-content .MuiPaper-root {
+  border: 1px solid var(--lg-border-soft) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  color: var(--lg-text) !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  background-image: var(--lg-sheen) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 6px 16px -10px rgba(0, 0, 0, 0.5) !important;
+  text-shadow: none !important;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.base-content .MuiPaper-root:hover {
+  border-color: var(--lg-border) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* 激活的模式 / 标签按钮（MUI Paper elevation=2） */
+.base-content .MuiPaper-root.MuiPaper-elevation2 {
+  border-color: var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 42%, transparent) 0%, transparent 68%),
+    var(--lg-sheen) !important;
+  box-shadow:
+    0 10px 24px -12px var(--lg-accent-glow),
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 卡片内的说明文字（带边框的 caption） */
+.base-content .MuiTypography-caption {
+  border-color: var(--lg-border) !important;
+  color: var(--lg-text-dim) !important;
   background-color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* 卡片内的子面板（MUI Card） */
+.base-content [class*="MuiGrid"] > .MuiCard-root,
+.base-content .MuiCard-root {
+  border: 1px solid var(--lg-border-soft) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  background-color: var(--lg-row-bg) !important;
   background-image: none !important;
   box-shadow: none !important;
-}
-
-.base-content .MuiBox-root[aria-selected="true"] {
-  border-left: 3px solid var(--lg-accent) !important;
-}
-
-.base-content [class*="MuiGrid"] > .MuiBox-root > .MuiBox-root {
-  background: transparent !important;
 }
 
 /* ============================================================
@@ -414,24 +657,18 @@ body::after {
 
 /* 分组头卡片 */
 .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
+  min-height: 64px;
   padding-top: 12px !important;
   padding-bottom: 12px !important;
-  border: 1px solid var(--lg-border) !important;
-  border-radius: var(--lg-radius) !important;
-  color: var(--lg-text) !important;
-  background-color: var(--lg-tint) !important;
-  background-image: var(--lg-sheen) !important;
-  box-shadow:
-    var(--lg-shadow),
-    inset 0 1px 0 var(--lg-highlight),
-    inset 0 -1px 0 var(--lg-highlight-soft) !important;
-  transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  text-shadow: none !important;
+  backdrop-filter: var(--lg-blur-bar);
+  -webkit-backdrop-filter: var(--lg-blur-bar);
 }
 
 .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root:hover {
-  border-color: var(--lg-border-hover) !important;
+  --lg-lens-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 60%);
   background-color: var(--lg-tint-strong) !important;
 }
 
@@ -447,14 +684,18 @@ body::after {
 }
 
 /* 分组类型 / 当前节点 小字 */
-.base-content div[style*="padding: 4px 8px"] .MuiListItemText-secondary > .MuiBox-root > span.MuiBox-root > :first-child {
-  border-color: var(--lg-border) !important;
-  color: var(--lg-text-dim) !important;
+.base-content div[style*="padding: 4px 8px"] .MuiListItemText-secondary > .MuiBox-root > span.MuiBox-root > .MuiBox-root:first-child {
+  padding: 1px 6px !important;
+  border: 1px solid var(--lg-accent-border) !important;
+  border-radius: 999px !important;
+  color: var(--lg-accent-text) !important;
+  background-color: var(--lg-accent-fill) !important;
+  line-height: 1.6 !important;
 }
 
 .base-content div[style*="padding: 4px 8px"] .MuiIconButton-root {
   color: var(--lg-text-dim) !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
 }
 
 .base-content div[style*="padding: 4px 8px"] .MuiIconButton-root:hover {
@@ -464,59 +705,154 @@ body::after {
 
 /* 分组图标：v2.5.6 起 alt 改为 group.name，改用 width 属性定位 */
 .base-content div[style*="padding: 4px 8px"] img[width="32px"] {
-  border-radius: 7px !important;
+  border-radius: 9px !important;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 
-/* 节点列表（ProxyItem 的 ListItem 包裹层） */
-.base-content [class*="MuiGrid"] > .MuiBox-root .MuiListItem-root,
-.base-content .MuiList-root > .MuiListItem-root {
+/* ── 列表行：设置项 / 节点行 ── */
+.base-content .MuiListItem-root,
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root {
   width: auto !important;
   border: 1px solid var(--lg-border-soft) !important;
-  border-radius: 12px !important;
+  border-radius: var(--lg-radius-sm) !important;
+  color: var(--lg-text) !important;
   background-color: var(--lg-row-bg) !important;
   background-image: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
   overflow: hidden;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
-.base-content [class*="MuiGrid"] > .MuiBox-root .MuiListItemButton-root,
-.base-content .MuiList-root > .MuiListItem-root > .MuiListItemButton-root {
-  border-radius: 12px !important;
+.base-content .MuiListItem-root > .MuiListItemButton-root {
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: calc(var(--lg-radius-sm) - 1px) !important;
   color: var(--lg-text) !important;
   background-color: transparent !important;
   background-image: none !important;
-  transition: background-color 0.14s ease !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease;
 }
 
-.base-content [class*="MuiGrid"] > .MuiBox-root .MuiListItemButton-root:hover,
-.base-content .MuiList-root > .MuiListItem-root > .MuiListItemButton-root:hover {
+.base-content .MuiListItem-root > .MuiListItemButton-root:hover {
   background-color: var(--lg-hover) !important;
 }
 
-/* 选中的节点：主色左边线 + 玻璃高亮 */
-.base-content [class*="MuiGrid"] > .MuiBox-root .MuiListItemButton-root.Mui-selected,
-.base-content .MuiList-root > .MuiListItem-root > .MuiListItemButton-root.Mui-selected {
-  border-left: 3px solid var(--lg-accent) !important;
-  background-color: var(--lg-accent-fill) !important;
-  background-image: var(--lg-sheen) !important;
-  color: var(--lg-text) !important;
-  box-shadow: 0 0 14px var(--lg-accent-glow) !important;
+.base-content .MuiListItem-root:hover,
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root:hover {
+  border-color: var(--lg-border-hover) !important;
+  background-color: var(--lg-hover) !important;
 }
 
+/* 代理节点行（v2.5.6+ 两列网格的直接子按钮，以及单列 ListItem 节点） */
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root,
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root) {
+  border-color: var(--lg-border-soft) !important;
+  background-color: var(--lg-row-bg-node) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root:hover,
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root):hover {
+  border-color: var(--lg-border-hover) !important;
+  background-color: rgba(18, 26, 48, 0.56) !important;
+  box-shadow:
+    0 10px 26px -14px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+
+/* 节点右键 / 悬停时显示的小按钮、延迟数字、选中勾 */
 .base-content .the-check,
 .base-content .the-icon {
   color: var(--lg-text) !important;
+  text-shadow: none !important;
+}
+
+.base-content .the-delay {
+  text-shadow: none !important;
+}
+
+/* 选中的节点行：主色玻璃 + 左侧光条 + 光晕（覆盖应用自带的 3px 左边框布局） */
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root.Mui-selected),
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected {
+  width: auto !important;
+  margin-left: 0 !important;
+  border-color: var(--lg-accent-border) !important;
+  border-left: 1px solid var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 32%, transparent) 0%, transparent 68%),
+    var(--lg-sheen) !important;
+  box-shadow:
+    inset 3px 0 0 0 var(--lg-accent),
+    0 12px 28px -14px var(--lg-accent-glow),
+    inset 0 1px 0 var(--lg-highlight) !important;
+}
+
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected {
+  width: 100% !important;
+}
+
+.base-content .MuiListItem-root > .MuiListItemButton-root.Mui-selected,
+.base-content .MuiListItem-root > .MuiListItemButton-root.Mui-selected:hover {
+  width: 100% !important;
+  margin-left: 0 !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.base-content .MuiListItem-root > .MuiListItemButton-root.Mui-selected:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 选中节点行里的次要文字 / 类型标签 / 延迟，提高对比度 */
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root.Mui-selected) .MuiListItemText-secondary,
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected .MuiTypography-body2 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root.Mui-selected) .the-delay,
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected .the-delay {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 选中节点在被悬停时保持主色玻璃，不退回普通 hover */
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root):has(> .MuiListItemButton-root.Mui-selected):hover {
+  border-color: var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill) !important;
+  box-shadow:
+    inset 3px 0 0 0 var(--lg-accent),
+    0 12px 28px -14px var(--lg-accent-glow),
+    inset 0 1px 0 var(--lg-highlight) !important;
+}
+
+/* 悬停 / 选中的节点行启用轻薄折射（仅作用于节点，避免整页几十行都跑滤镜） */
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root:hover,
+.base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected,
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root):hover,
+.base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root):has(> .MuiListItemButton-root.Mui-selected) {
+  backdrop-filter: var(--lg-blur-row);
+  -webkit-backdrop-filter: var(--lg-blur-row);
 }
 
 .base-content .MuiButton-text.MuiButton-sizeSmall {
   min-width: 0 !important;
   color: var(--lg-text-dim) !important;
   background: transparent !important;
-}
-
-.base-content .MuiButton-text.MuiButton-sizeSmall:hover {
-  color: var(--lg-text) !important;
-  background-color: var(--lg-hover) !important;
+  text-shadow: none !important;
 }
 
 /* ============================================================
@@ -530,10 +866,7 @@ body::after {
   color: var(--lg-text) !important;
   background-color: transparent !important;
   background-image: none !important;
-}
-
-.base-content .MuiListItemButton-root:hover {
-  background-color: var(--lg-hover) !important;
+  text-shadow: none !important;
 }
 
 .base-content .MuiListItemText-primary,
@@ -542,86 +875,87 @@ body::after {
   background-color: transparent !important;
 }
 
-.base-content .MuiListItemText-secondary {
+.base-content .MuiListItemText-secondary,
+.base-content .MuiTypography-colorTextSecondary {
   color: var(--lg-text-dim) !important;
+  text-shadow: none !important;
 }
 
 .base-content .MuiListSubheader-root {
-  margin-bottom: 3px !important;
+  margin-bottom: 4px !important;
   line-height: 2.2 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
   text-shadow: var(--lg-tshadow-strong);
+}
+
+.base-content .MuiList-root {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 .base-content .MuiTypography-caption {
   background-color: transparent !important;
 }
 
-/* 设置页分组小卡片（MuiPaper 包裹的 Stack） */
-.base-content > .MuiGrid-container > .MuiGrid-root
-  > .MuiBox-root .MuiStack-root
-  > .MuiPaper-root {
-  border: 1px solid var(--lg-border-soft) !important;
-  border-radius: var(--lg-radius-sm) !important;
-  background-color: var(--lg-row-bg) !important;
-  background-image: none !important;
+.base-content .MuiDivider-root {
+  border-color: var(--lg-border-soft) !important;
+}
+
+/* 订阅页：配置卡片 / 全局扩展卡片 */
+.base-content .MuiBox-root[aria-selected] h2 {
   color: var(--lg-text) !important;
-  box-shadow: none !important;
+  font-weight: 700 !important;
+  text-shadow: var(--lg-tshadow-strong);
 }
 
-.base-content > .MuiGrid-container > .MuiGrid-root
-  > .MuiBox-root .MuiStack-root
-  > .MuiPaper-root:hover {
-  background-color: var(--lg-hover) !important;
+.base-content .MuiBox-root[aria-selected="true"] h2 {
+  color: var(--lg-accent-text) !important;
 }
 
-.base-content > .MuiGrid-container > .MuiGrid-root
-  > .MuiBox-root .MuiStack-root
-  > .MuiPaper-root
-  > .MuiTypography-root {
-  color: inherit !important;
+.base-content .MuiBox-root[aria-selected] .MuiChip-root {
+  background-color: var(--lg-chip-bg) !important;
 }
 
-/* 状态小面板（延迟测试卡片等）的指示条 */
-.base-content > .MuiGrid-container > .MuiGrid-root
-  > .MuiBox-root .MuiStack-root
-  > .MuiPaper-root::after {
-  width: 56% !important;
-  height: 3px !important;
-  left: 22% !important;
-  bottom: 0 !important;
-  transform: none !important;
-  border-radius: 3px 3px 0 0 !important;
-  background-color: var(--lg-accent) !important;
+.base-content .MuiLinearProgress-root {
+  height: 7px !important;
+  border-radius: 999px !important;
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
 }
 
-/* 卡片内的子面板（IP 信息、系统信息等 MuiCard） */
-.base-content [class*="MuiGrid"] > .MuiCard-root {
-  background-color: var(--lg-row-bg) !important;
-  background-image: none !important;
-  border: 1px solid var(--lg-border-soft) !important;
-  border-radius: var(--lg-radius-sm) !important;
-  box-shadow: none !important;
+.base-content .MuiLinearProgress-bar {
+  border-radius: 999px !important;
+  background-image: linear-gradient(90deg, var(--lg-accent) 0%, color-mix(in srgb, var(--lg-accent) 55%, #ffffff) 100%) !important;
+  box-shadow: 0 0 12px var(--lg-accent-glow) !important;
+}
+
+.base-content .MuiCircularProgress-root {
+  color: var(--lg-accent) !important;
 }
 
 /* 滚动区吸顶行（连接页表头等） */
 .base-content div[style*="position: sticky"] > div[style*="display: flex"] {
   background-color: var(--lg-sticky-bg) !important;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
   border-bottom-color: var(--lg-border-soft) !important;
 }
 
 .base-content .MuiTableCell-head {
   background-color: var(--lg-sticky-bg) !important;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
   color: var(--lg-text) !important;
   border-bottom: 1px solid var(--lg-border-soft) !important;
+  text-shadow: none !important;
 }
 
 .base-content .MuiTableCell-root {
   color: var(--lg-text) !important;
   border-bottom: 1px solid var(--lg-border-soft) !important;
+  text-shadow: none !important;
 }
 
 .base-content .MuiTableRow-root:hover .MuiTableCell-root {
@@ -632,68 +966,223 @@ body::after {
    八、按钮 / 开关 / 输入框 / 滑块 / Chip
    ============================================================ */
 
-.base-content .MuiButtonGroup-root {
-  border-radius: 10px !important;
-  overflow: hidden;
-}
-
-.base-content .MuiButtonGroup-root .MuiButton-root {
-  border-color: var(--lg-border-soft) !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-.base-content .MuiButtonGroup-root .MuiButton-contained {
+/* ── 按钮：胶囊 + 主色玻璃 / 透明玻璃 ── */
+body .MuiButton-root {
+  border-radius: var(--lg-radius-pill) !important;
   color: var(--lg-text) !important;
-  font-weight: 600 !important;
-  background-color: var(--lg-active) !important;
   text-shadow: none !important;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 
-.base-content .MuiButton-root.MuiButton-contained {
+body .MuiButton-root.MuiButton-contained {
   border: 1px solid var(--lg-accent-border) !important;
-  color: var(--lg-text) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
   background-color: var(--lg-accent-fill-strong) !important;
-  background-image: var(--lg-sheen) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 55%, transparent) 0%, transparent 72%),
+    var(--lg-sheen) !important;
   box-shadow:
-    0 4px 14px var(--lg-accent-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    0 12px 28px -12px var(--lg-accent-glow),
+    var(--lg-rim) !important;
+  backdrop-filter: var(--lg-blur-pill);
+  -webkit-backdrop-filter: var(--lg-blur-pill);
 }
 
-.base-content .MuiButton-root.MuiButton-outlined {
+body .MuiButton-root.MuiButton-contained:hover {
+  border-color: color-mix(in srgb, var(--lg-accent) 78%, #ffffff) !important;
+  background-color: color-mix(in srgb, var(--lg-accent) 52%, transparent) !important;
+  box-shadow:
+    0 16px 34px -12px var(--lg-accent-glow),
+    var(--lg-rim) !important;
+  transform: translateY(-1px);
+}
+
+body .MuiButton-root.MuiButton-contained:active {
+  transform: translateY(0);
+}
+
+body .MuiButton-root.MuiButton-outlined {
   border: 1px solid var(--lg-border) !important;
   color: var(--lg-text) !important;
   background-color: var(--lg-tint) !important;
-  background-image: var(--lg-sheen) !important;
+  background-image: var(--lg-gloss), var(--lg-sheen) !important;
+  box-shadow: var(--lg-shadow-soft), var(--lg-rim) !important;
+  backdrop-filter: var(--lg-blur-pill);
+  -webkit-backdrop-filter: var(--lg-blur-pill);
 }
 
-body .MuiIconButton-root {
-  color: var(--lg-text-dim);
+body .MuiButton-root.MuiButton-outlined:hover {
+  border-color: var(--lg-border-hover) !important;
+  background-color: var(--lg-tint-strong) !important;
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    var(--lg-rim) !important;
 }
 
-body .MuiSwitch-track {
-  border: 1px solid var(--lg-border-soft) !important;
-  background-color: rgba(255, 255, 255, 0.14) !important;
+body .MuiButton-root.MuiButton-text {
+  color: var(--lg-text-dim) !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+body .MuiButton-root.MuiButton-text:hover {
+  color: var(--lg-text) !important;
+  background-color: var(--lg-hover) !important;
+}
+
+/* 语义色按钮（错误 / 成功 / 警告 / 信息） */
+body .MuiButton-root.MuiButton-contained.MuiButton-colorError,
+body .MuiButton-root.MuiButton-contained.MuiButton-containedError {
+  border-color: color-mix(in srgb, var(--lg-error) 65%, transparent) !important;
+  background-color: color-mix(in srgb, var(--lg-error) 38%, transparent) !important;
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--lg-error) 45%, transparent), var(--lg-rim) !important;
+}
+
+body .MuiButton-root.MuiButton-contained.MuiButton-colorSuccess,
+body .MuiButton-root.MuiButton-contained.MuiButton-containedSuccess {
+  border-color: color-mix(in srgb, var(--lg-success) 65%, transparent) !important;
+  background-color: color-mix(in srgb, var(--lg-success) 38%, transparent) !important;
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--lg-success) 45%, transparent), var(--lg-rim) !important;
+}
+
+body .MuiButton-root.MuiButton-contained.MuiButton-colorWarning,
+body .MuiButton-root.MuiButton-contained.MuiButton-containedWarning {
+  border-color: color-mix(in srgb, var(--lg-warning) 65%, transparent) !important;
+  background-color: color-mix(in srgb, var(--lg-warning) 38%, transparent) !important;
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--lg-warning) 45%, transparent), var(--lg-rim) !important;
+}
+
+body .MuiButton-root.MuiButton-contained.MuiButton-colorInfo,
+body .MuiButton-root.MuiButton-contained.MuiButton-containedInfo {
+  border-color: var(--lg-accent-border) !important;
   background-color: var(--lg-accent-fill-strong) !important;
+}
+
+/* 小号文字按钮（代理页“检查”等） */
+.base-content .MuiButton-text.MuiButton-sizeSmall {
+  min-width: 0 !important;
+  color: var(--lg-text-dim) !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+
+.base-content .MuiButton-text.MuiButton-sizeSmall:hover {
+  color: var(--lg-text) !important;
+  background-color: var(--lg-hover) !important;
+}
+
+/* ── 图标按钮：圆形玻璃 ── */
+body .MuiIconButton-root {
+  border-radius: 999px !important;
+  color: var(--lg-text-dim);
+  text-shadow: none !important;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+body .MuiIconButton-root:hover {
+  color: var(--lg-text) !important;
+  background-color: var(--lg-hover) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* 代理组 / 选择器触发按钮（自定义 ButtonBase + fieldset 的玻璃输入框） */
+.base-content [role="combobox"] {
+  border-radius: 14px !important;
+  color: var(--lg-text) !important;
+  background-color: var(--lg-input-bg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+  text-shadow: none !important;
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.base-content [role="combobox"]:hover {
+  background-color: rgba(12, 18, 36, 0.56) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--lg-border-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.base-content fieldset {
+  border-color: var(--lg-border-soft) !important;
+}
+
+.base-content :has(> [role="combobox"]):hover fieldset {
+  border-color: var(--lg-border-hover) !important;
+}
+
+.base-content :has(> [role="combobox"]:focus-visible) fieldset {
   border-color: var(--lg-accent-border) !important;
 }
 
-body .MuiSwitch-thumb {
-  background-image: linear-gradient(145deg, #ffffff 0%, #c9d4e6 100%) !important;
+/* ── 开关：玻璃轨道 + 釉面圆钮 ── */
+body .MuiSwitch-track {
+  border: 1px solid var(--lg-border-soft) !important;
+  background-color: rgba(4, 8, 18, 0.5) !important;
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  opacity: 1 !important;
 }
 
+body .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  border-color: var(--lg-accent-border) !important;
+  background-color: var(--lg-accent-fill-strong) !important;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 55%, transparent) 0%, transparent 75%) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 0 16px -4px var(--lg-accent-glow) !important;
+  opacity: 1 !important;
+}
+
+body .MuiSwitch-thumb {
+  background-color: #f7fbff !important;
+  background-image: linear-gradient(145deg, #ffffff 0%, #c8d6e8 100%) !important;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(96, 125, 170, 0.35) !important;
+}
+
+/* ── 输入框 / 选择器：下凹玻璃槽 ── */
 body .MuiOutlinedInput-root,
 body .MuiFilledInput-root {
   color: var(--lg-text) !important;
   border-radius: var(--lg-radius-sm) !important;
   background-color: var(--lg-input-bg) !important;
-  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 2px 7px rgba(0, 0, 0, 0.28) !important;
+  text-shadow: none !important;
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+body .MuiOutlinedInput-root:hover,
+body .MuiFilledInput-root:hover {
+  background-color: rgba(8, 14, 28, 0.56) !important;
+}
+
+body .MuiOutlinedInput-root.Mui-focused,
+body .MuiFilledInput-root.Mui-focused {
+  background-color: rgba(8, 14, 28, 0.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 3px var(--lg-accent-glow) !important;
 }
 
 body .MuiSelect-select {
@@ -708,6 +1197,7 @@ body .MuiSvgIcon-root {
 
 body .MuiOutlinedInput-notchedOutline {
   border-color: var(--lg-border-soft) !important;
+  border-radius: var(--lg-radius-sm) !important;
 }
 
 body .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
@@ -715,39 +1205,54 @@ body .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
   border-color: var(--lg-accent-border) !important;
 }
 
-body .MuiOutlinedInput-root.Mui-focused {
-  box-shadow: 0 0 0 3px var(--lg-accent-glow) !important;
-}
-
 body .MuiInputLabel-root,
 body .MuiFormHelperText-root {
   color: var(--lg-text-dim) !important;
-  text-shadow: none;
+  text-shadow: none !important;
 }
 
+body .MuiInputLabel-root.Mui-focused {
+  color: var(--lg-accent-text) !important;
+}
+
+/* ── 滑块：玻璃轨道 + 釉面圆钮 ── */
 body .MuiSlider-rail {
-  background-color: rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(4, 8, 18, 0.55) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  opacity: 1 !important;
 }
 
 body .MuiSlider-track {
-  background-color: var(--lg-accent) !important;
+  border: 0 !important;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--lg-accent) 70%, transparent) 0%, var(--lg-accent) 100%) !important;
+  box-shadow: 0 0 12px var(--lg-accent-glow) !important;
 }
 
 body .MuiSlider-thumb {
-  background-image: linear-gradient(145deg, #ffffff 0%, #c9d4e6 100%) !important;
+  background-color: #f7fbff !important;
+  background-image: linear-gradient(145deg, #ffffff 0%, #c8d6e8 100%) !important;
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    0 3px 8px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(96, 125, 170, 0.35) !important;
 }
 
-/* Chip：统一玻璃胶囊，语义色单独覆盖 */
+/* ── Chip：玻璃胶囊 ── */
 body .MuiChip-root {
   border: 1px solid var(--lg-border-soft) !important;
   border-radius: 999px !important;
   color: var(--lg-text) !important;
   background-color: var(--lg-chip-bg) !important;
-  background-image: none !important;
+  background-image: var(--lg-sheen) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
   text-shadow: none !important;
+}
+
+body .MuiChip-root.MuiChip-outlined {
+  background-color: rgba(255, 255, 255, 0.025) !important;
 }
 
 body .MuiChip-root.MuiChip-colorPrimary {
@@ -758,21 +1263,21 @@ body .MuiChip-root.MuiChip-colorPrimary {
 
 body .MuiChip-root.MuiChip-colorSuccess,
 body .MuiChip-root.MuiChip-filled.MuiChip-colorSuccess {
-  border: 1px solid var(--lg-success) !important;
+  border-color: color-mix(in srgb, var(--lg-success) 62%, transparent) !important;
   color: var(--lg-success) !important;
   background-color: var(--lg-success-soft) !important;
 }
 
 body .MuiChip-root.MuiChip-colorWarning,
 body .MuiChip-root.MuiChip-filled.MuiChip-colorWarning {
-  border: 1px solid var(--lg-warning) !important;
+  border-color: color-mix(in srgb, var(--lg-warning) 62%, transparent) !important;
   color: var(--lg-warning) !important;
   background-color: var(--lg-warning-soft) !important;
 }
 
 body .MuiChip-root.MuiChip-colorError,
 body .MuiChip-root.MuiChip-filled.MuiChip-colorError {
-  border: 1px solid var(--lg-error) !important;
+  border-color: color-mix(in srgb, var(--lg-error) 62%, transparent) !important;
   color: var(--lg-error) !important;
   background-color: var(--lg-error-soft) !important;
 }
@@ -786,148 +1291,306 @@ body .MuiChip-root.MuiChip-colorError .MuiChip-label {
   color: inherit !important;
 }
 
-body .MuiDivider-root {
-  border-color: var(--lg-border-soft) !important;
-}
-
+/* ── 标签页 ── */
 body .MuiTabs-root {
   background-color: transparent !important;
 }
 
 body .MuiTab-root {
+  border-radius: 999px !important;
   color: var(--lg-text-dim) !important;
+  text-shadow: none !important;
 }
 
 body .MuiTab-root.Mui-selected {
   color: var(--lg-text) !important;
-  text-shadow: var(--lg-tshadow);
 }
 
 body .MuiTabs-indicator {
+  height: 3px !important;
+  border-radius: 999px !important;
   background-color: var(--lg-accent) !important;
+  box-shadow: 0 0 12px var(--lg-accent-glow) !important;
+}
+
+/* 折叠面板 */
+.base-content .MuiAccordion-root {
+  border: 1px solid var(--lg-border-soft) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  background-color: var(--lg-row-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
 }
 
 /* ============================================================
    九、浮层：对话框 / 菜单 / 气泡 / 通知
    ============================================================ */
 
+/* 厚重的浮层玻璃：更深染色 + 大半径模糊 + 边缘折射 + 强投影 */
 body .MuiDialog-paper.MuiPaper-root,
 body .MuiPopover-paper.MuiPaper-root,
-body .MuiMenu-paper.MuiPaper-root {
+body .MuiMenu-paper.MuiPaper-root,
+body .MuiPopper-root > .MuiPaper-root {
   border: 1px solid var(--lg-border) !important;
-  border-radius: var(--lg-radius) !important;
+  border-radius: 18px !important;
   color: var(--lg-text) !important;
   background-color: var(--lg-overlay-tint) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(var(--lg-overlay-blur)) saturate(1.5);
-  backdrop-filter: blur(var(--lg-overlay-blur)) saturate(1.5);
+  background-image: var(--lg-veil), var(--lg-gloss), var(--lg-sheen) !important;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 var(--lg-highlight) !important;
-  text-shadow: none;
+    var(--lg-shadow-overlay),
+    var(--lg-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  text-shadow: none !important;
+  backdrop-filter: var(--lg-blur-menu);
+  -webkit-backdrop-filter: var(--lg-blur-menu);
+}
+
+body .MuiDialog-paper.MuiPaper-root {
+  position: relative;
+  border-radius: var(--lg-radius-overlay) !important;
+  backdrop-filter: var(--lg-blur-overlay);
+  -webkit-backdrop-filter: var(--lg-blur-overlay);
+}
+
+body .MuiDialog-paper.MuiPaper-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.92;
+}
+
+body .MuiPopover-paper.MuiPaper-root,
+body .MuiMenu-paper.MuiPaper-root,
+body .MuiPopper-root > .MuiPaper-root {
+  padding: 6px !important;
 }
 
 body .MuiDialog-paper *,
 body .MuiPopover-paper *,
-body .MuiMenu-paper * {
-  text-shadow: none;
+body .MuiMenu-paper *,
+body .MuiPopper-root > .MuiPaper-root * {
+  text-shadow: none !important;
 }
 
-/* 对话框内的列表行 */
+/* 对话框底部操作按钮：取消 = 玻璃胶囊，保存/主操作 = 主色玻璃胶囊 */
+body .MuiDialogActions-root .MuiButton-root,
+body .MuiDialogActions-root .MuiButton-root.MuiButton-text {
+  min-height: 32px !important;
+  padding: 6px 18px !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 999px !important;
+  color: var(--lg-text) !important;
+  background-color: var(--lg-tint) !important;
+  background-image: var(--lg-gloss), var(--lg-sheen) !important;
+  box-shadow: var(--lg-shadow-soft), var(--lg-rim) !important;
+  text-shadow: none !important;
+}
+
+body .MuiDialogActions-root .MuiButton-root:hover {
+  border-color: var(--lg-border-hover) !important;
+  background-color: var(--lg-tint-strong) !important;
+}
+
+body .MuiDialogActions-root .MuiButton-root:last-child,
+body .MuiDialogActions-root .MuiButton-root.MuiButton-contained {
+  border-color: var(--lg-accent-border) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  background-color: var(--lg-accent-fill-strong) !important;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--lg-accent) 55%, transparent) 0%, transparent 72%),
+    var(--lg-sheen) !important;
+  box-shadow:
+    0 12px 26px -12px var(--lg-accent-glow),
+    var(--lg-rim) !important;
+}
+
+body .MuiDialogActions-root .MuiButton-root:last-child:hover,
+body .MuiDialogActions-root .MuiButton-root.MuiButton-contained:hover {
+  border-color: color-mix(in srgb, var(--lg-accent) 78%, #ffffff) !important;
+  background-color: color-mix(in srgb, var(--lg-accent) 52%, transparent) !important;
+}
+
+/* 对话框内文字 */
+body .MuiDialog-paper .MuiTypography-root {
+  color: var(--lg-text);
+}
+
+body .MuiDialog-paper .MuiTypography-colorTextSecondary,
+body .MuiDialog-paper .MuiFormHelperText-root {
+  color: var(--lg-text-dim) !important;
+}
+
+body .MuiDialog-paper .MuiDialogTitle-root {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+  text-shadow: var(--lg-tshadow-strong) !important;
+}
+
+/* 菜单项 / 下拉项 */
+body .MuiMenu-list,
+body .MuiPopper-root > .MuiPaper-root .MuiList-root {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body .MuiMenuItem-root {
+  min-height: 36px !important;
+  margin: 2px 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  color: var(--lg-text) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  text-shadow: none !important;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+body .MuiMenuItem-root:hover,
+body .MuiMenuItem-root.Mui-selected {
+  border-color: var(--lg-accent-border) !important;
+  color: #ffffff !important;
+  background-color: var(--lg-accent-fill) !important;
+  background-image: var(--lg-sheen) !important;
+}
+
+body .MuiMenuItem-root.Mui-selected {
+  box-shadow: inset 2px 0 0 var(--lg-accent) !important;
+}
+
+body .MuiMenuItem-root .MuiSvgIcon-root {
+  color: inherit !important;
+}
+
+/* 对话框内的列表行 / 选择行 */
 body .MuiDialog-paper .MuiListItem-root {
   border: 1px solid var(--lg-border-soft) !important;
   border-radius: var(--lg-radius-sm) !important;
   background-color: var(--lg-row-bg) !important;
   background-image: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden;
 }
 
 body .MuiDialog-paper .MuiListItem-root:hover {
-  background-color: var(--lg-hover) !important;
   border-color: var(--lg-border-hover) !important;
+  background-color: var(--lg-hover) !important;
 }
 
+/* 遮罩层 */
 body .MuiBackdrop-root {
   background-color: var(--lg-backdrop) !important;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(6px) saturate(0.95);
+  backdrop-filter: blur(6px) saturate(0.95);
 }
 
-body .MuiMenuItem-root:hover,
-body .MuiMenuItem-root.Mui-selected {
-  background-color: var(--lg-hover) !important;
-}
-
+/* Tooltip：小号厚玻璃 + 12px 模糊 */
 body .MuiTooltip-tooltip {
   border: 1px solid var(--lg-border-soft) !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   color: var(--lg-text) !important;
   background-color: var(--lg-tooltip-bg) !important;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--lg-shadow-soft) !important;
-  text-shadow: none;
+  background-image: var(--lg-sheen) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 14px 34px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  text-shadow: none !important;
 }
 
-/* 通知条 */
-body .MuiAlert-standardSuccess {
-  border: 1px solid var(--lg-success) !important;
-  color: var(--lg-text) !important;
-  background-color: var(--lg-success-soft) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-radius: var(--lg-radius-sm) !important;
+body .MuiTooltip-arrow {
+  color: var(--lg-tooltip-bg) !important;
 }
 
-body .MuiAlert-standardWarning {
-  border: 1px solid var(--lg-warning) !important;
+/* 通知条 / 提示条：语义色玻璃 */
+body .MuiAlert-root,
+body .MuiAlert-standardSuccess,
+body .MuiAlert-standardWarning,
+body .MuiAlert-standardError,
+body .MuiAlert-standardInfo,
+body .MuiAlert-filledSuccess,
+body .MuiAlert-filledWarning,
+body .MuiAlert-filledError,
+body .MuiAlert-filledInfo {
+  border-radius: 16px !important;
   color: var(--lg-text) !important;
-  background-color: var(--lg-warning-soft) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-radius: var(--lg-radius-sm) !important;
+  border: 1px solid var(--lg-border) !important;
+  background-color: rgba(8, 12, 25, 0.66) !important;
+  background-image: var(--lg-sheen) !important;
+  box-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.75),
+    var(--lg-rim) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  text-shadow: none !important;
 }
 
-body .MuiAlert-standardError {
-  border: 1px solid var(--lg-error) !important;
-  color: var(--lg-text) !important;
-  background-color: var(--lg-error-soft) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-radius: var(--lg-radius-sm) !important;
+body .MuiAlert-root.MuiAlert-colorSuccess,
+body .MuiAlert-standardSuccess,
+body .MuiAlert-filledSuccess {
+  border-color: color-mix(in srgb, var(--lg-success) 62%, transparent) !important;
+  background-image: linear-gradient(135deg, var(--lg-success-soft), transparent 70%), var(--lg-sheen) !important;
 }
 
-body .MuiAlert-standardInfo {
-  border: 1px solid var(--lg-accent-border) !important;
-  color: var(--lg-text) !important;
-  background-color: var(--lg-accent-fill) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-radius: var(--lg-radius-sm) !important;
+body .MuiAlert-root.MuiAlert-colorWarning,
+body .MuiAlert-standardWarning,
+body .MuiAlert-filledWarning {
+  border-color: color-mix(in srgb, var(--lg-warning) 62%, transparent) !important;
+  background-image: linear-gradient(135deg, var(--lg-warning-soft), transparent 70%), var(--lg-sheen) !important;
+}
+
+body .MuiAlert-root.MuiAlert-colorError,
+body .MuiAlert-standardError,
+body .MuiAlert-filledError {
+  border-color: color-mix(in srgb, var(--lg-error) 62%, transparent) !important;
+  background-image: linear-gradient(135deg, var(--lg-error-soft), transparent 70%), var(--lg-sheen) !important;
+}
+
+body .MuiAlert-root.MuiAlert-colorInfo,
+body .MuiAlert-standardInfo,
+body .MuiAlert-filledInfo {
+  border-color: var(--lg-accent-border) !important;
+  background-image: linear-gradient(135deg, var(--lg-accent-fill), transparent 70%), var(--lg-sheen) !important;
 }
 
 body .MuiAlert-icon {
   color: inherit !important;
 }
 
+body .MuiAlert-action .MuiIconButton-root {
+  color: inherit !important;
+}
+
 body .MuiSnackbarContent-root.MuiPaper-root {
-  border: 1px solid var(--lg-border-soft) !important;
-  border-radius: var(--lg-radius-sm) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 16px !important;
   color: var(--lg-text) !important;
   background-color: var(--lg-overlay-tint) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
+  background-image: var(--lg-veil), var(--lg-sheen) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
   box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 var(--lg-highlight-soft) !important;
+    0 22px 54px -18px rgba(0, 0, 0, 0.8),
+    var(--lg-rim) !important;
+  text-shadow: none !important;
 }
 
 /* ============================================================
-   十、状态与细节
+   十、状态与细节：禁用 / 错误 / 焦点 / 滚动条 / 选区
    ============================================================ */
 
 /* 禁用态 */
@@ -957,13 +1620,25 @@ body .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline {
   border-color: var(--lg-error) !important;
 }
 
-/* 键盘焦点环 */
-.base-page > header .MuiButtonBase-root.Mui-focusVisible,
-.base-content .MuiButtonBase-root.Mui-focusVisible,
-.the-menu .MuiButtonBase-root.Mui-focusVisible,
-body .MuiDialog-root .MuiButtonBase-root.Mui-focusVisible,
-body .MuiPopover-root .MuiButtonBase-root.Mui-focusVisible {
-  box-shadow: inset 0 0 0 2px var(--lg-accent) !important;
+body .MuiOutlinedInput-root.Mui-error.Mui-focused {
+  box-shadow: 0 0 0 3px var(--lg-error-soft) !important;
+}
+
+/* 键盘焦点环：在暗色玻璃上保持清晰，游戏手柄/键盘可达 */
+body .MuiButtonBase-root.Mui-focusVisible,
+body .MuiButton-root.Mui-focusVisible,
+body .MuiIconButton-root.Mui-focusVisible,
+body .MuiTab-root.Mui-focusVisible,
+body .MuiMenuItem-root.Mui-focusVisible,
+body .MuiSwitch-switchBase.Mui-focusVisible + .MuiSwitch-track,
+body .MuiSlider-thumb.Mui-focusVisible,
+.base-content [role="combobox"]:focus-visible {
+  outline: 2px solid var(--lg-accent) !important;
+  outline-offset: 2px !important;
+}
+
+.base-content .MuiOutlinedInput-root.Mui-focused {
+  outline: none !important;
 }
 
 /* 滚动条 */
@@ -991,14 +1666,230 @@ body *::-webkit-scrollbar-thumb:hover {
   background: var(--lg-scrollbar-hover) !important;
 }
 
-/* 减少动态效果：关闭过渡与色斑流动 */
+body *::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+::selection {
+  color: #ffffff;
+  background-color: color-mix(in srgb, var(--lg-accent) 62%, #0a1020);
+}
+
+/* ============================================================
+   十一、卡片边缘折射：极光副本 + CSS filter（Chromium 增强层）
+   ------------------------------------------------------------
+   为什么不是 backdrop-filter: url(...)？
+     Chrome 159 实测：backdrop-filter 的 SVG 滤镜路径会忽略 feImage 位移图
+     （结果变成整体偏移，且前置 blur 也失效），无法做真正的边缘折射；
+     而 filter: url("data:...") 路径正常。Clash Verge 的 CSS 注入不能插 SVG DOM，
+     所以本主题把极光壁纸作为 fixed 背景复制进卡片/分组头的 ::before，
+     对它施加 blur → feDisplacementMap → saturate：
+       - 位移贴图中心为中性灰（128）→ 副本中心与页面背景对齐；
+       - 边缘 bevel 带内按坡度向内取样 → 真实弯折 + 6% RGB 色散；
+       - 文字、按钮、输入框位于伪元素之上，永不被滤镜弯折。
+   范围：只对「底层是极光壁纸」的表面生效 —— 普通卡片 / 全宽卡 / 订阅卡 / 分组头。
+     按钮、节点行、对话框、菜单的底层是其他 UI 内容，CSS 无法复制，
+     它们使用真实的 backdrop-filter 模糊 + 高光/描边/投影，不做位移。
+   内核门控：@supports (background: paint(lg)) 只匹配 Chromium；
+     Safari / WebKit / Firefox 不启用副本；底层 backdrop-filter 磨砂玻璃始终保留，
+     既是降级，也垫在副本下面填住模糊采样边缘，并支持 --lg-lens-display: none。
+   低功耗：设 --lg-lens-display: none 即可隐藏全部副本，退回普通磨砂玻璃。
+   ============================================================ */
+@supports (background: paint(lg)) {
+  /* ── 卡片 / 全宽卡 / 订阅卡 / 分组头：极光副本 + 边缘折射 ──
+     ::before 是覆盖整卡的极光副本（含遮罩、压暗与高光层），用 filter 做
+     “先模糊 → 边缘位移 → 饱和”；中心位移为 0，与页面背景对齐；边缘 bevel 带内
+     真实弯折 + 6% 色散。底层 backdrop-filter 玻璃仍保留：既是未命中内核的降级，
+     也填住 filter 模糊在卡片最外缘采样透明时的细边，并支持 --lg-lens-display: none。 */
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+  .base-content .MuiBox-root[aria-selected],
+  .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+  .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root,
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
+    --lg-lens-radius: var(--lg-radius);
+  }
+
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before,
+  .base-content .MuiBox-root[aria-selected]::before,
+  .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before,
+  .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root::before,
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: var(--lg-lens-display, block);
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      var(--lg-lens-tint),
+      var(--lg-veil),
+      var(--lg-gloss),
+      var(--lg-sheen),
+      var(--lg-scrim),
+      var(--lg-wallpaper);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll, scroll, scroll, scroll, fixed, fixed;
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      inset 1px 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+      inset 0 -22px 36px -28px rgba(0, 0, 0, 0.48);
+    clip-path: inset(0 round var(--lg-lens-radius));
+    filter: var(--lg-refract-card, none);
+    -webkit-filter: var(--lg-refract-card, none);
+  }
+
+  /* 全宽卡片：wide 图 */
+  .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root::before {
+    filter: var(--lg-refract-wide, none);
+    -webkit-filter: var(--lg-refract-wide, none);
+  }
+
+  /* 订阅配置卡 / 合并脚本卡：profile 图 */
+  .base-content .MuiBox-root[aria-selected]::before,
+  .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before {
+    filter: var(--lg-refract-profile, none);
+    -webkit-filter: var(--lg-refract-profile, none);
+  }
+
+  /* 代理分组头：bar 图与 20px 圆角 */
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
+    --lg-lens-radius: 20px;
+  }
+
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::before {
+    filter: var(--lg-refract-bar, none);
+    -webkit-filter: var(--lg-refract-bar, none);
+  }
+}
+
+/* ============================================================
+   十二、无障碍 / 降级
+   ============================================================ */
+
+/* 减少动态效果：停止所有动画与过渡（含浮层/菜单等 portal 元素） */
 @media (prefers-reduced-motion: reduce) {
-  .layout *,
-  .layout *::before,
-  .layout *::after,
-  body::after {
+  html *,
+  html *::before,
+  html *::after {
     animation: none !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
+
+/* 系统要求降低透明度：关闭背景模糊/折射，改成可读的实色玻璃 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --lg-lens-display: none; /* 隐藏卡片极光副本折射层，改为实色玻璃 */
+  }
+
+  body .MuiButtonGroup-root,
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+  .base-content .MuiBox-root[aria-selected],
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root,
+  .base-content .MuiPaper-root,
+  .base-content .MuiListItem-root,
+  .base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root,
+  .the-menu .MuiListItemButton-root.Mui-selected,
+  body .MuiButton-root.MuiButton-contained,
+  body .MuiButton-root.MuiButton-outlined,
+  body .MuiDialog-paper.MuiPaper-root,
+  body .MuiPopover-paper.MuiPaper-root,
+  body .MuiMenu-paper.MuiPaper-root,
+  body .MuiPopper-root > .MuiPaper-root,
+  body .MuiTooltip-tooltip,
+  body .MuiSnackbarContent-root.MuiPaper-root,
+  body .MuiAlert-root,
+  body .MuiAlert-standardSuccess,
+  body .MuiAlert-standardWarning,
+  body .MuiAlert-standardError,
+  body .MuiAlert-standardInfo {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+  .base-content .MuiBox-root[aria-selected],
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
+    background-color: rgba(12, 17, 32, 0.94) !important;
+    background-image: none !important;
+  }
+
+  .base-content .MuiPaper-root {
+    background-color: rgba(16, 22, 40, 0.92) !important;
+    background-image: none !important;
+  }
+
+  body .MuiDialog-paper.MuiPaper-root,
+  body .MuiPopover-paper.MuiPaper-root,
+  body .MuiMenu-paper.MuiPaper-root,
+  body .MuiPopper-root > .MuiPaper-root {
+    background-color: rgba(11, 15, 28, 0.97) !important;
+    background-image: none !important;
+  }
+
+  .base-content .MuiListItem-root,
+  .base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root {
+    background-color: rgba(14, 20, 36, 0.94) !important;
+  }
+
+  .the-menu .MuiListItemButton-root.Mui-selected {
+    background-color: color-mix(in srgb, var(--lg-accent) 48%, #101a2e) !important;
+    background-image: none !important;
+  }
+
+  body .MuiBackdrop-root {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: rgba(3, 6, 14, 0.78) !important;
+  }
+}
+
+/* 系统要求更高对比度：加深表面、加强描边与文字 */
+@media (prefers-contrast: more) {
+  :root {
+    --lg-text: #ffffff;
+    --lg-text-dim: rgba(255, 255, 255, 0.9);
+    --lg-border: rgba(255, 255, 255, 0.56);
+    --lg-border-soft: rgba(255, 255, 255, 0.36);
+    --lg-border-hover: rgba(255, 255, 255, 0.78);
+    --lg-tint: rgba(6, 9, 20, 0.5);
+    --lg-row-bg: rgba(6, 10, 22, 0.56);
+    --lg-row-bg-node: rgba(6, 10, 22, 0.68);
+    --lg-overlay-tint: rgba(6, 9, 20, 0.88);
+    --lg-tooltip-bg: rgba(6, 9, 20, 0.96);
+    --lg-scrim-top: 0.34;
+    --lg-scrim-bottom: 0.48;
+    --lg-lens-display: none; /* 高对比模式关闭折射副本，保证文字对比与稳定 */
+  }
+
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
+  .base-content .MuiBox-root[aria-selected] {
+    background-color: rgba(7, 11, 24, 0.74) !important;
+    background-image: none !important;
+  }
+
+  .base-content .MuiListSubheader-root,
+  .base-content .MuiListItemText-primary,
+  .base-content .MuiListItemText-secondary,
+  .base-content .MuiTypography-caption {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  }
+}
+
+/* ============================================================
+   十三、低功耗 / 只保留磨砂玻璃
+   ------------------------------------------------------------
+   如果长列表滚动掉帧，或你只想要普通磨砂玻璃 + 全部高光/描边/投影：
+   取消下面注释，即可隐藏全部卡片极光副本（::before），露出底层真实模糊玻璃。
+   节点行、按钮、对话框、菜单本来就没有副本折射，无需改动。
+   ============================================================ */
+/*
+:root {
+  --lg-lens-display: none;
+}
+*/

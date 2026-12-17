@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <!-- Liquid Glass — built-in aurora wallpaper. Original artwork for this theme (MIT).
+       Deep navy base + indigo/cyan/teal/pink/amber blobs + light ribbons + bokeh particles.
+       Used both as the page background and as the fixed copy inside glass lens surfaces. -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#060a1b"/>
+      <stop offset="0.45" stop-color="#0c1434"/>
+      <stop offset="1" stop-color="#061529"/>
+    </linearGradient>
+    <radialGradient id="gA"><stop offset="0" stop-color="#5865f2" stop-opacity="0.97"/><stop offset="0.68" stop-color="#5865f2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gB"><stop offset="0" stop-color="#00b8ff" stop-opacity="0.92"/><stop offset="0.68" stop-color="#00b8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gC"><stop offset="0" stop-color="#00e2be" stop-opacity="0.80"/><stop offset="0.70" stop-color="#00e2be" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gD"><stop offset="0" stop-color="#ff5ca0" stop-opacity="0.92"/><stop offset="0.70" stop-color="#ff5ca0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gE"><stop offset="0" stop-color="#ffaa46" stop-opacity="0.78"/><stop offset="0.70" stop-color="#ffaa46" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gF"><stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.55" stop-color="#04070f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04070f" stop-opacity="0.42"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#base)"/>
+  <ellipse cx="1250" cy="200" rx="650" ry="520" fill="url(#gA)"/>
+  <ellipse cx="350" cy="260" rx="680" ry="500" fill="url(#gB)"/>
+  <ellipse cx="1180" cy="980" rx="640" ry="520" fill="url(#gC)"/>
+  <ellipse cx="450" cy="1010" rx="620" ry="500" fill="url(#gD)"/>
+  <ellipse cx="770" cy="620" rx="560" ry="450" fill="url(#gE)"/>
+  <ellipse cx="980" cy="470" rx="430" ry="360" fill="url(#gF)"/>
+  <g>
+  <path d="M -140 410 C 240 280 520 540 880 380 S 1340 230 1700 320" fill="none" stroke="#8feeff" stroke-width="14" stroke-linecap="round" opacity="0.34"/>
+  <path d="M -140 410 C 240 280 520 540 880 380 S 1340 230 1700 320" fill="none" stroke="#8feeff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M -110 780 C 260 660 500 910 860 730 S 1330 600 1700 700" fill="none" stroke="#ff8fc8" stroke-width="12" stroke-linecap="round" opacity="0.32"/>
+  <path d="M -110 780 C 260 660 500 910 860 730 S 1330 600 1700 700" fill="none" stroke="#ff8fc8" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>
+  <path d="M -90 250 C 300 150 620 370 980 220 S 1400 100 1700 190" fill="none" stroke="#9b8cff" stroke-width="18" stroke-linecap="round" opacity="0.28"/>
+  <path d="M -90 250 C 300 150 620 370 980 220 S 1400 100 1700 190" fill="none" stroke="#9b8cff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 40 1000 C 380 890 690 1080 1030 930 S 1430 810 1700 900" fill="none" stroke="#7fe9ff" stroke-width="12" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 40 1000 C 380 890 690 1080 1030 930 S 1430 810 1700 900" fill="none" stroke="#7fe9ff" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 380 20 C 560 190 760 50 980 200 S 1280 400 1680 320" fill="none" stroke="#ff8a5c" stroke-width="9" stroke-linecap="round" opacity="0.28"/>
+  <path d="M 380 20 C 560 190 760 50 980 200 S 1280 400 1680 320" fill="none" stroke="#ffb07a" stroke-width="2" stroke-linecap="round" opacity="0.48"/>
+  <path d="M -40 560 C 300 470 620 600 980 470 S 1380 350 1680 440" fill="none" stroke="#9b8cff" stroke-width="8" stroke-linecap="round" opacity="0.2"/>
+  <path d="M -40 560 C 300 470 620 600 980 470 S 1380 350 1680 440" fill="none" stroke="#c6b7ff" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+  </g>
+  <g>
+  <circle cx="180" cy="150" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="310" cy="280" r="5" fill="#fff" opacity="0.7"/>
+  <circle cx="470" cy="180" r="14" fill="#fff" opacity="0.45"/>
+  <circle cx="610" cy="90" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="760" cy="260" r="8" fill="#fff" opacity="0.55"/>
+  <circle cx="900" cy="170" r="12" fill="#fff" opacity="0.5"/>
+  <circle cx="1080" cy="120" r="6" fill="#fff" opacity="0.65"/>
+  <circle cx="1240" cy="240" r="16" fill="#fff" opacity="0.42"/>
+  <circle cx="1410" cy="160" r="7" fill="#fff" opacity="0.6"/>
+  <circle cx="1510" cy="330" r="5" fill="#fff" opacity="0.55"/>
+  <circle cx="90" cy="430" r="7" fill="#fff" opacity="0.5"/>
+  <circle cx="260" cy="520" r="12" fill="#fff" opacity="0.45"/>
+  <circle cx="430" cy="640" r="6" fill="#fff" opacity="0.65"/>
+  <circle cx="560" cy="440" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="710" cy="560" r="14" fill="#fff" opacity="0.42"/>
+  <circle cx="860" cy="430" r="7" fill="#fff" opacity="0.6"/>
+  <circle cx="1010" cy="600" r="10" fill="#fff" opacity="0.5"/>
+  <circle cx="1170" cy="480" r="5" fill="#fff" opacity="0.65"/>
+  <circle cx="1320" cy="620" r="13" fill="#fff" opacity="0.45"/>
+  <circle cx="1470" cy="530" r="8" fill="#fff" opacity="0.55"/>
+  <circle cx="120" cy="760" r="10" fill="#fff" opacity="0.45"/>
+  <circle cx="300" cy="860" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="470" cy="960" r="15" fill="#fff" opacity="0.4"/>
+  <circle cx="660" cy="820" r="7" fill="#fff" opacity="0.55"/>
+  <circle cx="820" cy="1040" r="11" fill="#fff" opacity="0.45"/>
+  <circle cx="980" cy="880" r="6" fill="#fff" opacity="0.65"/>
+  <circle cx="1140" cy="1010" r="16" fill="#fff" opacity="0.4"/>
+  <circle cx="1310" cy="840" r="8" fill="#fff" opacity="0.55"/>
+  <circle cx="1480" cy="1000" r="7" fill="#fff" opacity="0.5"/>
+  <circle cx="230" cy="1080" r="5" fill="#fff" opacity="0.6"/>
+  <circle cx="610" cy="1110" r="9" fill="#fff" opacity="0.5"/>
+  <circle cx="1510" cy="760" r="10" fill="#fff" opacity="0.45"/>
+  <circle cx="80" cy="980" r="12" fill="#fff" opacity="0.4"/>
+  <circle cx="1260" cy="1120" r="5" fill="#fff" opacity="0.6"/>
+  <circle cx="880" cy="700" r="5" fill="#fff" opacity="0.65"/>
+  <circle cx="1440" cy="860" r="5" fill="#fff" opacity="0.55"/>
+  </g>
+  <rect width="1600" height="1200" fill="url(#vig)"/>
+</svg>

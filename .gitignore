@@ -1,0 +1,7 @@
+# Local research, browser profiles and generated scratch (not part of the theme)
+.research/
+.chrome-profile/
+.chrome-profile-*/
+__pycache__/
+*.pyc
+.DS_Store

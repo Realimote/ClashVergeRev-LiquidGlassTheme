@@ -1,0 +1,1975 @@
+/* =========================================================================
+   Clash Verge Rev v2.5.6 — base styles for the static preview harness
+   -------------------------------------------------------------------------
+   This file replaces the app's bundled CSS (src/assets/styles/layout.scss,
+   page.scss, index.scss) and the Emotion/MUI default styles that the real
+   Tauri webview gets at runtime. It is loaded BEFORE theme.css so the
+   injected theme wins, exactly like in the real app.
+
+   The selectors below are the real MUI v7-v9 class names and the real app
+   custom classes. Only the harness chrome (.hv-*) is not part of the app.
+   ========================================================================= */
+
+:root {
+  /* MUI palette derived from defaultDarkTheme in src/pages/_theme.tsx */
+  --mui-primary: #0a84ff;
+  --mui-primary-light: #3b9dff;
+  --mui-secondary: #ff9f0a;
+  --mui-info: #0a84ff;
+  --mui-success: #30d158;
+  --mui-warning: #ff9f0a;
+  --mui-error: #ff453a;
+  --mui-text-primary: #ffffff;
+  --mui-text-secondary: rgba(235, 235, 245, 0.6);
+  --mui-text-disabled: rgba(255, 255, 255, 0.38);
+  --mui-bg-paper: #2e303d;
+  --mui-bg-default: #2e303d;
+  --mui-divider: rgba(255, 255, 255, 0.12);
+  --mui-action-hover: rgba(255, 255, 255, 0.08);
+  --mui-action-selected: rgba(255, 255, 255, 0.16);
+  --mui-action-disabled: rgba(255, 255, 255, 0.3);
+  --mui-action-active: rgba(255, 255, 255, 0.7);
+  --mui-grey-500: #9e9e9e;
+  --mui-grey-600: #757575;
+
+  /* app defaults (overwritten at runtime by app.js like use-custom-theme.ts) */
+  --primary-main: #0a84ff;
+  --text-primary: #ffffff;
+  --selection-color: #3e3e3e;
+  --scroller-color: #555555;
+  --background-color: #2e303d;
+  --background-color-alpha: rgba(10, 132, 255, 0.1);
+  --border-radius: 8px;
+  --divider-color: rgba(255, 255, 255, 0.06);
+  --window-border-color: #1e1e1e;
+  --scrollbar-bg: #2e303d;
+  --scrollbar-thumb: #555555;
+
+  /* Current Versions / previews are Chinese UI */
+  --hv-font:
+    -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', 'Microsoft YaHei',
+    Roboto, 'Helvetica Neue', Arial, 'Noto Sans CJK SC', 'Noto Sans SC',
+    'Liberation Sans', 'DejaVu Sans', sans-serif, 'Apple Color Emoji',
+    'Noto Color Emoji';
+}
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--background-color);
+  color: var(--mui-text-primary);
+  font-family: var(--hv-font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.00938em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+}
+
+a {
+  color: var(--mui-primary);
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--selection-color);
+  background-color: var(--primary-main);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background-color: var(--scroller-color);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ================================================================ harness
+   chrome: the Windows native title bar that the reference screenshots show.
+   It is NOT part of the app DOM and sits above the webview (like the OS
+   title bar does). ?titlebar=custom hides it and renders the app's own
+   .the_titlebar instead.
+   ========================================================================= */
+.hv-os-titlebar {
+  position: relative;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  height: 29.3333px;
+  padding-left: 10px;
+  background-color: #1f2024;
+  color: #f2f2f2;
+  font-family: 'Segoe UI', 'Liberation Sans', Arial, 'Noto Sans CJK SC', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.hv-os-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hv-os-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.hv-os-title {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hv-win-controls {
+  display: flex;
+  align-self: stretch;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.hv-win-btn {
+  width: 44px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ededed;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.hv-win-btn svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+
+.hv-win-btn--close:hover {
+  background-color: #e81123;
+  color: #fff;
+}
+
+.hv-app {
+  position: relative;
+  height: calc(100% - 29.3333px);
+}
+
+/* custom titlebar mode: OS chrome hidden, app fills the whole viewport */
+body[data-titlebar='custom'] .hv-os-titlebar {
+  display: none;
+}
+
+body[data-titlebar='custom'] .hv-app {
+  height: 100%;
+}
+
+/* ================================================================ app layout
+   from src/assets/styles/layout.scss (v2.5.6)
+   ========================================================================= */
+.layout {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--mui-bg-paper);
+  color: var(--mui-text-primary);
+}
+
+/* harness: the app lives inside the webview area below the OS title bar */
+.hv-app > .layout {
+  height: 100%;
+}
+
+.layout-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.layout-content__left {
+  flex: 1 0 200px;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  padding: 0 0 8px;
+  flex-direction: column;
+  align-self: stretch;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  border-right: 1px solid var(--divider-color);
+}
+
+.layout-content__left .the-logo {
+  position: relative;
+  flex: 1 0 58px;
+  display: flex;
+  height: 100%;
+  padding: 0 20px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.layout-content__left .the-logo .the-newbtn {
+  position: absolute;
+  right: 10px;
+  top: 15px;
+  border-radius: 8px;
+  padding: 2px 4px;
+  transform: scale(0.8);
+}
+
+.layout-content__left .the-menu {
+  flex: 1 1 80%;
+  overflow-y: auto;
+  margin-bottom: 0;
+  padding-top: 4px;
+  scrollbar-width: none;
+}
+
+.layout-content__left .the-menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.layout-content__left .the-traffic {
+  flex: 0 0 60px;
+}
+
+.layout-content__left .the-traffic > div {
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.layout-content__right {
+  position: relative;
+  flex: 1 1 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.layout-content__right .the-bar {
+  height: 36px;
+  display: flex;
+  justify-content: end;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.layout-content__right .the-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 1px;
+  bottom: 0;
+}
+
+/* linux / windows layout overrides (v2.5.6) */
+.windows.layout .the_titlebar,
+.linux.layout .the_titlebar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px;
+  box-sizing: border-box;
+  height: 36px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.windows.layout .the_titlebar-drag-region,
+.linux.layout .the_titlebar-drag-region {
+  align-self: stretch;
+  flex: 1 1 auto;
+}
+
+.windows.layout .layout-content__left .the-logo,
+.linux.layout .layout-content__left .the-logo {
+  flex: 1 0 58px;
+  margin-top: 10px;
+  margin-left: 10px;
+  padding-top: 5px;
+  padding-left: 10px;
+  padding-right: 20px;
+  padding-bottom: 16px;
+}
+
+.windows.layout .layout-content__right .the-content,
+.linux.layout .layout-content__right .the-content {
+  top: 5px;
+}
+
+/* .the-logo internals (v2.5.6 layout-sidebar.tsx) */
+.the-logo__row {
+  height: 27px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.the-logo__icon {
+  height: 36px;
+  width: 36px;
+  margin-top: -3px;
+  margin-right: 5px;
+  margin-left: -3px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.the-logo__wordmark {
+  width: 117px;
+  height: 27px;
+  flex: 0 0 auto;
+  fill: #fff;
+}
+
+.the-menu .the-nav-icon {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+/* hide the app custom titlebar in native-titlebar mode */
+body[data-titlebar='native'] .the_titlebar {
+  display: none !important;
+}
+
+/* ================================================================ base page
+   from src/assets/styles/page.scss (v2.5.6)
+   ========================================================================= */
+.base-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.base-page > header {
+  flex: 0 0 58px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.base-page .base-container {
+  height: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.base-page .base-container > section {
+  position: relative;
+  flex: 1 1 100%;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 10px 0;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+}
+
+.base-page .base-container > section .base-content {
+  width: calc(100% - 10px * 2);
+  margin: 0 auto;
+}
+
+.base-page .base-container.no-padding > section {
+  padding: 0;
+  overflow: visible;
+}
+
+.base-page .base-container.no-padding > section .base-content {
+  width: 100%;
+}
+
+/* ================================================================ MUI base
+   Dark theme, matching createTheme() in use-custom-theme.ts + MUI defaults.
+   Shadows are all "none" in the app theme (shadows: Array(25).fill('none')).
+   ========================================================================= */
+
+/* ---- Paper ---- */
+.MuiPaper-root {
+  background-color: var(--mui-bg-paper);
+  color: var(--mui-text-primary);
+  transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.MuiPaper-rounded {
+  border-radius: 4px;
+}
+
+.MuiPaper-outlined {
+  border: 1px solid var(--mui-divider);
+}
+
+.MuiPaper-elevation {
+  box-shadow: none;
+}
+
+/* ---- Box / Stack / Grid ---- */
+.MuiStack-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.MuiGrid-container {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.MuiGrid-item {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ---- Typography ---- */
+.MuiTypography-root {
+  margin: 0;
+  font-family: var(--hv-font);
+}
+
+.MuiTypography-body1 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.00938em;
+}
+
+.MuiTypography-body2 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: 0.01071em;
+}
+
+.MuiTypography-caption {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: 0.03333em;
+  display: inline-block;
+}
+
+.MuiTypography-subtitle1 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.00938em;
+}
+
+.MuiTypography-h6 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.0075em;
+}
+
+.MuiTypography-button {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-transform: uppercase;
+}
+
+.MuiTypography-noWrap {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.MuiTypography-gutterBottom {
+  margin-bottom: 0.35em;
+}
+
+.MuiTypography-alignCenter {
+  text-align: center;
+}
+
+.MuiTypography-colorTextPrimary {
+  color: var(--mui-text-primary);
+}
+
+.MuiTypography-colorTextSecondary {
+  color: var(--mui-text-secondary);
+}
+
+.MuiTypography-colorTextDisabled {
+  color: var(--mui-text-disabled);
+}
+
+.MuiTypography-colorPrimary {
+  color: var(--mui-primary);
+}
+
+.MuiTypography-colorSecondary {
+  color: var(--mui-secondary);
+}
+
+.MuiTypography-colorError {
+  color: var(--mui-error);
+}
+
+.MuiTypography-colorSuccess {
+  color: var(--mui-success);
+}
+
+.MuiTypography-colorInfo {
+  color: var(--mui-info);
+}
+
+.MuiTypography-colorWarning {
+  color: var(--mui-warning);
+}
+
+.MuiTypography-colorInherit {
+  color: inherit;
+}
+
+/* ---- ButtonBase ---- */
+.MuiButtonBase-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.MuiButtonBase-root.Mui-disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ---- SvgIcon ---- */
+.MuiSvgIcon-root {
+  user-select: none;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  fill: currentColor;
+  flex-shrink: 0;
+  transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  font-size: 1.5rem;
+}
+
+.MuiSvgIcon-fontSizeSmall {
+  font-size: 1.25rem;
+}
+
+.MuiSvgIcon-fontSizeMedium {
+  font-size: 1.5rem;
+}
+
+.MuiSvgIcon-fontSizeLarge {
+  font-size: 2.1875rem;
+}
+
+.MuiSvgIcon-fontSizeInherit {
+  font-size: inherit;
+}
+
+.MuiSvgIcon-colorPrimary {
+  color: var(--mui-primary);
+}
+
+.MuiSvgIcon-colorSecondary {
+  color: var(--mui-secondary);
+}
+
+.MuiSvgIcon-colorSuccess {
+  color: var(--mui-success);
+}
+
+.MuiSvgIcon-colorError {
+  color: var(--mui-error);
+}
+
+.MuiSvgIcon-colorInfo {
+  color: var(--mui-info);
+}
+
+.MuiSvgIcon-colorWarning {
+  color: var(--mui-warning);
+}
+
+.MuiSvgIcon-colorAction {
+  color: var(--mui-action-active);
+}
+
+.MuiSvgIcon-colorDisabled {
+  color: var(--mui-text-disabled);
+}
+
+.MuiSvgIcon-colorInherit {
+  color: inherit;
+}
+
+/* ---- IconButton ---- */
+.MuiIconButton-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 8px;
+  font-size: 1.5rem;
+  color: var(--mui-action-active);
+  border-radius: 50%;
+  overflow: visible;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.MuiIconButton-root:hover {
+  background-color: var(--mui-action-hover);
+}
+
+.MuiIconButton-sizeSmall {
+  padding: 5px;
+  font-size: 1.25rem;
+}
+
+.MuiIconButton-sizeMedium {
+  padding: 8px;
+  font-size: 1.5rem;
+}
+
+.MuiIconButton-edgeStart {
+  margin-left: -5px;
+}
+
+.MuiIconButton-edgeEnd {
+  margin-right: -5px;
+}
+
+.MuiIconButton-colorInherit {
+  color: inherit;
+}
+
+.MuiIconButton-colorPrimary {
+  color: var(--mui-primary);
+}
+
+.MuiIconButton-colorSecondary {
+  color: var(--mui-secondary);
+}
+
+.MuiIconButton-colorError {
+  color: var(--mui-error);
+}
+
+.MuiIconButton-colorWarning {
+  color: var(--mui-warning);
+}
+
+.MuiIconButton-colorSuccess {
+  color: var(--mui-success);
+}
+
+.MuiIconButton-colorInfo {
+  color: var(--mui-info);
+}
+
+/* ---- Button ---- */
+.MuiButton-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-transform: uppercase;
+  min-width: 64px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--mui-primary);
+  background-color: transparent;
+  transition:
+    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.MuiButton-sizeSmall {
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+}
+
+.MuiButton-sizeMedium {
+  padding: 6px 16px;
+  font-size: 0.875rem;
+}
+
+.MuiButton-text {
+  color: var(--mui-primary);
+  background-color: transparent;
+}
+
+.MuiButton-text:hover {
+  background-color: rgba(10, 132, 255, 0.08);
+}
+
+.MuiButton-textPrimary {
+  color: var(--mui-primary);
+}
+
+.MuiButton-textError {
+  color: var(--mui-error);
+}
+
+.MuiButton-outlined {
+  color: var(--mui-primary);
+  border: 1px solid rgba(10, 132, 255, 0.5);
+  background-color: transparent;
+}
+
+.MuiButton-outlined:hover {
+  background-color: rgba(10, 132, 255, 0.08);
+  border-color: var(--mui-primary);
+}
+
+.MuiButton-outlinedPrimary {
+  color: var(--mui-primary);
+  border-color: rgba(10, 132, 255, 0.5);
+}
+
+.MuiButton-contained {
+  color: #fff;
+  background-color: var(--mui-primary);
+  border: 0;
+}
+
+.MuiButton-contained:hover {
+  background-color: #2b95ff;
+}
+
+.MuiButton-containedPrimary {
+  color: #fff;
+  background-color: var(--mui-primary);
+}
+
+.MuiButton-containedError {
+  color: #fff;
+  background-color: var(--mui-error);
+}
+
+.MuiButton-root.Mui-disabled {
+  cursor: default;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.MuiButton-contained.Mui-disabled {
+  color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.MuiButton-outlined.Mui-disabled {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.MuiButton-startIcon {
+  display: inherit;
+  margin-left: -4px;
+  margin-right: 8px;
+}
+
+.MuiButton-endIcon {
+  display: inherit;
+  margin-right: -4px;
+  margin-left: 8px;
+}
+
+.MuiButton-iconSizeSmall {
+  margin-left: 4px;
+}
+
+.MuiButton-iconSizeSmall.MuiButton-endIcon {
+  margin-left: 4px;
+  margin-right: -2px;
+}
+
+.MuiButton-iconSizeSmall.MuiButton-startIcon {
+  margin-left: -2px;
+  margin-right: 4px;
+}
+
+/* ---- ButtonGroup ---- */
+.MuiButtonGroup-root {
+  display: inline-flex;
+  border-radius: 4px;
+  position: relative;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.MuiButtonGroup-root > .MuiButtonBase-root,
+.MuiButtonGroup-root > .MuiButton-root,
+.MuiButtonGroup-root > .MuiIconButton-root {
+  border-radius: 0;
+}
+
+.MuiButtonGroup-root > :first-of-type {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.MuiButtonGroup-root > :last-of-type {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.MuiButtonGroup-grouped:not(:last-of-type) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.MuiButtonGroup-grouped:not(:first-of-type) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.MuiButtonGroup-groupedOutlined:not(:first-of-type) {
+  margin-left: -1px;
+}
+
+.MuiButtonGroup-contained {
+  background-color: var(--mui-primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+.MuiButtonGroup-contained > .MuiIconButton-root {
+  color: #fff;
+}
+
+.MuiButtonGroup-contained > .MuiButton-root {
+  color: #fff;
+  background-color: var(--mui-primary);
+}
+
+.MuiButtonGroup-contained > .MuiButton-root.MuiButton-outlined {
+  color: #fff;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.MuiButtonGroup-contained > .MuiButton-root.MuiButton-outlined:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- List / ListItem / ListItemButton / ListItemText ---- */
+.MuiList-root {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  position: relative;
+}
+
+.MuiList-padding {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.MuiListSubheader-root {
+  box-sizing: border-box;
+  line-height: 48px;
+  list-style: none;
+  color: var(--mui-text-primary);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.MuiListItem-root {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: inherit;
+}
+
+.MuiListItem-dense {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.MuiListItem-container {
+  position: relative;
+}
+
+.MuiListItemButton-root {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  flex-grow: 1;
+  text-align: left;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.MuiListItemButton-root:hover {
+  background-color: var(--mui-action-hover);
+}
+
+.MuiListItemButton-root.Mui-selected {
+  background-color: var(--mui-action-selected);
+}
+
+.MuiListItemButton-root.Mui-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.MuiListItemButton-dense {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  min-height: 48px;
+}
+
+.MuiListItemButton-gutters {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.MuiListItemIcon-root {
+  /* MUI v9: theme.spacing(4.5) = 36px */
+  min-width: 36px;
+  color: var(--mui-action-active);
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.MuiListItemText-root {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.MuiListItemText-multiline {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.MuiListItemText-primary {
+  display: block;
+  margin: 0;
+}
+
+.MuiListItemText-secondary {
+  display: block;
+  margin: 0;
+  color: var(--mui-text-secondary);
+}
+
+.MuiListItemText-primary.MuiTypography-root,
+.MuiListItemText-secondary.MuiTypography-root {
+  font-family: var(--hv-font);
+}
+
+/* ---- Switch (custom styled in src/components/base/base-switch.tsx) ---- */
+.MuiSwitch-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 26px;
+  padding: 0;
+  margin-right: 8px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.MuiSwitch-switchBase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  color: #fff;
+  padding: 0;
+  margin: 2px;
+  transition-duration: 300ms;
+  transition-property: all;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+  transform: translateX(16px);
+  color: #fff;
+}
+
+.MuiSwitch-switchBase.Mui-disabled {
+  cursor: default;
+}
+
+.MuiSwitch-input {
+  cursor: inherit;
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+.MuiSwitch-thumb {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #fff;
+  box-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.MuiSwitch-track {
+  border-radius: 13px;
+  background-color: #39393d;
+  opacity: 1;
+  height: 100%;
+  width: 100%;
+  display: block;
+  transition: background-color 500ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--mui-primary);
+  opacity: 1;
+  border: 0;
+}
+
+.MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track {
+  opacity: 0.3;
+}
+
+.MuiSwitch-switchBase.Mui-disabled .MuiSwitch-thumb {
+  color: var(--mui-grey-600);
+}
+
+/* ---- Checkbox (used by 首页设置 dialog) ---- */
+.MuiCheckbox-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  padding: 9px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  margin: 0;
+}
+
+.MuiCheckbox-root:hover {
+  background-color: var(--mui-action-hover);
+}
+
+.MuiCheckbox-root.Mui-checked {
+  color: var(--mui-primary);
+}
+
+.MuiCheckbox-input {
+  cursor: inherit;
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+.MuiCheckbox-icon {
+  font-size: 1.5rem;
+}
+
+.MuiFormControlLabel-root {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 16px;
+  margin-left: -11px;
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.MuiFormControlLabel-label {
+  font-family: var(--hv-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--mui-text-primary);
+  padding-left: 0;
+}
+
+.MuiFormGroup-root {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+/* ---- Inputs / Select ---- */
+.MuiInputBase-root {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4375em;
+  letter-spacing: 0.00938em;
+  color: var(--mui-text-primary);
+  box-sizing: border-box;
+  position: relative;
+  cursor: text;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.MuiInputBase-fullWidth {
+  width: 100%;
+}
+
+.MuiInputBase-input {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4375em;
+  letter-spacing: 0.00938em;
+  color: currentColor;
+  box-sizing: content-box;
+  background: none;
+  height: 1.4375em;
+  margin: 0;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 16.5px 14px;
+}
+
+.MuiInputBase-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.MuiInputBase-input.Mui-disabled {
+  color: var(--mui-text-disabled);
+  cursor: default;
+}
+
+.MuiInputBase-sizeSmall .MuiInputBase-input {
+  padding: 8.5px 14px;
+}
+
+.MuiInputBase-adornedEnd {
+  padding-right: 0;
+}
+
+.MuiInputAdornment-root {
+  display: flex;
+  height: 0.01em;
+  max-height: 2em;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--mui-action-active);
+  flex-shrink: 0;
+}
+
+.MuiInputAdornment-positionEnd {
+  margin-left: 8px;
+}
+
+.MuiOutlinedInput-root {
+  border-radius: 4px;
+  position: relative;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--mui-text-primary);
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--mui-primary);
+  border-width: 2px;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  position: absolute;
+  inset: -5px 0 0;
+  margin: 0;
+  padding: 0 8px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: inherit;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.MuiOutlinedInput-notchedOutline legend {
+  padding: 0;
+  width: 0.01px;
+  max-width: 100%;
+  height: 11px;
+  font-size: 0.75em;
+  visibility: hidden;
+  text-align: left;
+  transition: max-width 100ms cubic-bezier(0, 0, 0.2, 1) 50ms;
+  white-space: nowrap;
+}
+
+.MuiInput-root {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+.MuiInput-underline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+
+.MuiInput-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 2px solid var(--mui-primary);
+  transform: scaleX(0);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  pointer-events: none;
+}
+
+.MuiInput-input {
+  padding: 4px 0 5px;
+}
+
+.MuiInputBase-root.Mui-disabled {
+  cursor: default;
+}
+
+.MuiInputBase-root.Mui-disabled:not(.MuiOutlinedInput-root)::before {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Select */
+.MuiSelect-root {
+  position: relative;
+}
+
+.MuiSelect-select {
+  position: relative;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  min-width: 16px;
+  display: flex;
+  align-items: center;
+  padding: 16.5px 32px 16.5px 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.MuiInputBase-sizeSmall .MuiSelect-select {
+  padding: 8.5px 32px 8.5px 14px;
+}
+
+.MuiSelect-icon {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mui-action-active);
+  pointer-events: none;
+  font-size: 1.5rem;
+}
+
+.MuiSelect-nativeInput {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* ---- LinearProgress ---- */
+.MuiLinearProgress-root {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  height: 4px;
+  z-index: 0;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.MuiLinearProgress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: var(--mui-primary);
+  transform-origin: left;
+  transition: transform 300ms linear;
+}
+
+/* ---- Chip ---- */
+.MuiChip-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  color: var(--mui-text-primary);
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  white-space: nowrap;
+  cursor: default;
+  outline: 0;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: 0.01071em;
+  max-width: 100%;
+  transition:
+    background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.MuiChip-sizeSmall {
+  height: 24px;
+  font-size: 0.75rem;
+  border-radius: 12px;
+}
+
+.MuiChip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.MuiChip-sizeSmall .MuiChip-label {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.MuiChip-outlined {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  color: var(--mui-text-primary);
+}
+
+.MuiChip-outlined.MuiChip-colorPrimary {
+  color: var(--mui-primary);
+  border-color: rgba(10, 132, 255, 0.5);
+}
+
+.MuiChip-filled.MuiChip-colorPrimary {
+  background-color: var(--mui-primary);
+  color: #fff;
+}
+
+.MuiChip-filled.MuiChip-colorSuccess {
+  background-color: var(--mui-success);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.MuiChip-filled.MuiChip-colorWarning {
+  background-color: var(--mui-warning);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.MuiChip-filled.MuiChip-colorError {
+  background-color: var(--mui-error);
+  color: #fff;
+}
+
+.MuiChip-filled.MuiChip-colorPrimary,
+.MuiChip-filled.MuiChip-colorSuccess,
+.MuiChip-filled.MuiChip-colorWarning,
+.MuiChip-filled.MuiChip-colorError {
+  border: 0;
+}
+
+/* ---- Divider ---- */
+.MuiDivider-root {
+  margin: 0;
+  flex-shrink: 0;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--mui-divider);
+  border-bottom-width: thin;
+  height: 0;
+}
+
+.MuiDivider-middle {
+  margin-left: 16px;
+  margin-right: 16px;
+  width: calc(100% - 32px);
+}
+
+/* ---- Dialog ---- */
+.MuiDialog-root {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+}
+
+.MuiBackdrop-root {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.MuiBackdrop-invisible {
+  background-color: transparent;
+}
+
+.MuiDialog-container {
+  height: 100%;
+  outline: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.MuiDialog-paper {
+  margin: 32px;
+  position: relative;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 64px);
+  max-width: calc(100% - 64px);
+  background-color: var(--mui-bg-paper);
+  border-radius: 4px;
+  box-shadow: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
+}
+
+.MuiDialog-paperFullWidth {
+  width: calc(100% - 64px);
+}
+
+.MuiDialog-paperWidthXs {
+  max-width: 444px;
+}
+
+.MuiDialog-paperWidthSm {
+  max-width: 600px;
+}
+
+.MuiDialog-paperScrollPaper {
+  max-height: calc(100% - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.MuiDialogTitle-root {
+  padding: 16px 24px;
+  flex: 0 0 auto;
+  font-family: var(--hv-font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.0075em;
+  color: var(--mui-text-primary);
+}
+
+.MuiDialogContent-root {
+  padding: 20px 24px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.MuiDialogActions-root {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  padding: 8px 24px;
+  gap: 8px;
+}
+
+/* ---- Menu / Popover ---- */
+.MuiPopover-root {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+}
+
+.MuiPopover-paper,
+.MuiMenu-paper {
+  position: absolute;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 96px);
+  outline: 0;
+  background-color: var(--mui-bg-paper);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.MuiMenu-list {
+  outline: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  list-style: none;
+  margin: 0;
+}
+
+.MuiMenuItem-root {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 48px;
+  border: 0;
+  margin: 0;
+  padding: 6px 16px;
+  outline: 0;
+  background-color: transparent;
+  color: var(--mui-text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.00938em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.MuiMenuItem-root:hover {
+  background-color: var(--mui-action-hover);
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background-color: var(--mui-action-selected);
+}
+
+.MuiMenuItem-dense {
+  min-height: 32px;
+  padding: 4px 16px;
+}
+
+.MuiMenuItem-root.Mui-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* ---- Tooltip ---- */
+.MuiTooltip-popper {
+  position: absolute;
+  z-index: 1500;
+  pointer-events: none;
+}
+
+.MuiTooltip-tooltip {
+  box-sizing: border-box;
+  background-color: rgba(97, 97, 97, 0.92);
+  color: #fff;
+  font-family: var(--hv-font);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 4px 8px;
+  border-radius: 4px;
+  max-width: 300px;
+  word-wrap: break-word;
+  position: relative;
+  overflow: visible;
+  text-align: center;
+}
+
+.MuiTooltip-arrow {
+  position: absolute;
+  width: 1em;
+  height: 0.71em;
+  overflow: hidden;
+  color: rgba(97, 97, 97, 0.92);
+  bottom: -0.71em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---- Alert (NoticeManager uses severity + variant="filled") ---- */
+.MuiAlert-root {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-family: var(--hv-font);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: 0.01071em;
+  background-color: transparent;
+  color: var(--mui-text-primary);
+}
+
+.MuiAlert-standard {
+  color: var(--mui-text-primary);
+}
+
+.MuiAlert-filled {
+  color: #fff;
+}
+
+.MuiAlert-filledSuccess {
+  background-color: var(--mui-success);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.MuiAlert-filledError {
+  background-color: var(--mui-error);
+  color: #fff;
+}
+
+.MuiAlert-filledWarning {
+  background-color: var(--mui-warning);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.MuiAlert-filledInfo {
+  background-color: var(--mui-info);
+  color: #fff;
+}
+
+.MuiAlert-standardSuccess {
+  background-color: rgba(48, 209, 88, 0.16);
+  color: var(--mui-success);
+}
+
+.MuiAlert-standardError {
+  background-color: rgba(255, 69, 58, 0.16);
+  color: var(--mui-error);
+}
+
+.MuiAlert-standardWarning {
+  background-color: rgba(255, 159, 10, 0.16);
+  color: var(--mui-warning);
+}
+
+.MuiAlert-standardInfo {
+  background-color: rgba(10, 132, 255, 0.16);
+  color: var(--mui-info);
+}
+
+.MuiAlert-icon {
+  display: flex;
+  opacity: 0.9;
+  padding: 7px 0;
+  font-size: 22px;
+  margin-right: 12px;
+}
+
+.MuiAlert-message {
+  padding: 8px 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.MuiAlert-action {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 16px;
+  margin-right: -8px;
+}
+
+/* ---- Snackbar ---- */
+.MuiSnackbar-root {
+  position: fixed;
+  z-index: 1400;
+  left: 50%;
+  right: auto;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.MuiSnackbar-anchorOriginTopRight {
+  top: 24px;
+  bottom: auto;
+  left: auto;
+  right: 24px;
+  transform: none;
+}
+
+/* ---- Badge / CircularProgress (rarely visible, kept minimal) ---- */
+.MuiCircularProgress-root {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  animation: rotate 1.4s linear infinite;
+}
+
+.MuiCircularProgress-svg {
+  display: block;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.MuiCircularProgress-circle {
+  stroke: currentColor;
+}
+
+/* ---- extra MUI bits used by the harness pages ---- */
+.MuiFormControl-root {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.MuiFormControl-fullWidth {
+  width: 100%;
+}
+
+.MuiLink-root {
+  color: var(--mui-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.MuiLink-underlineHover:hover {
+  text-decoration: underline;
+}
+
+.MuiLinearProgress-bar {
+  width: 100%;
+}
+
+.MuiButton-containedSizeSmall,
+.MuiButton-outlinedSizeSmall,
+.MuiButton-textSizeSmall {
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+}
+
+.MuiTooltip-tooltipArrow::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0.71em;
+  height: 0.71em;
+  background-color: rgba(97, 97, 97, 0.92);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.MuiTooltip-tooltipPlacementTop {
+  margin-bottom: 10px;
+}
+
+.MuiDialog-paperFullWidth {
+  width: calc(100% - 64px);
+}
+
+.MuiPopover-root {
+  position: fixed;
+  z-index: 1300;
+  inset: 0;
+}
+
+.MuiMenu-paper {
+  position: absolute;
+}
