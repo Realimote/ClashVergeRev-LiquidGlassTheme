@@ -1,11 +1,11 @@
 # Third-Party Notices
 
-本项目以 [MIT License](./LICENSE) 发布（Copyright (c) 2026 Realimote）。
+本项目的原创主题、极光壁纸、构建工具和文档采用 [MIT + NO CLAUDE License（MITNC-1.0）](./LICENSE)（Copyright (c) 2026 Realimote）。
 液态玻璃主题在 CSS 结构、材质思路与 SVG 折射滤镜上参考、改写或复用了下列项目/文章；按各自许可要求在此保留声明。
 
-> **许可范围例外**：`dev/preview/` 是开发/预览工具，内含来自 Clash Verge Rev（GPL-3.0）的样式改写与图标资源、以及 Material Icons（Apache-2.0）路径数据，因此该目录整体按 GPL-3.0 分发，**不属于**根目录 MIT 许可范围；`preview/*.png` 是展示 Clash Verge Rev 界面的渲染截图（含其名称、图标与界面设计，属 GPL-3.0 应用视觉范畴），仅用于效果预览，同样不纳入 MIT 主题代码。详见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md) 与 [`dev/preview/licenses/`](./dev/preview/licenses/)。
+> **许可范围例外**：`dev/preview/` 是开发/预览工具，内含来自 Clash Verge Rev（GPL-3.0）的样式改写与图标资源、以及 Material Icons（Apache-2.0）路径数据，因此该目录整体按 GPL-3.0 分发，**不属于**根目录 MITNC-1.0 许可范围；`preview/*.png` 是展示 Clash Verge Rev 界面的渲染截图（含其名称、图标与界面设计，属 GPL-3.0 应用视觉范畴），仅用于效果预览，同样不适用根目录许可。详见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md) 与 [`dev/preview/licenses/`](./dev/preview/licenses/)。
 >
-> 核对日期：2026-12-17。仅列出实际参考或使用的来源；未随仓库分发任何第三方壁纸、照片或字体。
+> 2026-12-17 核对原有来源，2026-12-20 补充第三节的玻璃材质参考。未随仓库分发任何第三方壁纸、照片或字体。
 > 研究用的本地副本（`.research/`）不随仓库发布。
 
 ## 一、改写/复用的 MIT 开源代码
@@ -75,10 +75,13 @@ SOFTWARE.
 
 ## 三、生态参考（未使用代码）
 
+- [kevinbism/liquid-glass-effect](https://github.com/kevinbism/liquid-glass-effect/blob/main/style.css) — 参考其在玻璃表面分开处理高光、内阴影与背景模糊的方式。
+- [kayozxo/ulauncher-liquid-glass](https://github.com/kayozxo/ulauncher-liquid-glass/blob/main/liquid-glass-dark/theme.css) — 参考深色 GTK 主题在选中项上使用渐变和对角内高光的方式。
+- [xanaxknight/liquid-glass-css-svg](https://github.com/xanaxknight/liquid-glass-css-svg) — 参考其对侧双高光和边缘折射的分层思路。
 - **rdev/liquid-glass-react** — https://github.com/rdev/liquid-glass-react — MIT，LICENSE 版权行为 `Copyright 2025 MAX ROVENSKY`。仅作为生态方案对比参考，未使用其代码。
 - **Clash Verge Rev** — https://github.com/clash-verge-rev/clash-verge-rev — GPL-3.0。
   本项目是为其制作的非官方 CSS 主题；`theme.css` 通过官方「CSS 注入」功能加载，不修改、不包含应用源码。`preview/*.png` 展示其界面（含名称、图标与界面设计），仅用于效果预览。
-  - `dev/preview/`（开发/预览工具）按其 v2.5.6 源码结构、`layout.scss`/`page.scss` 与 MUI 主题规则复刻页面，并在 `assets/app-icons.js` 中内嵌了其 `src/assets/image` 的 SVG 图标与 Logo；这些内容属于 GPL-3.0 范围，见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)，许可全文见 [`dev/preview/licenses/GPL-3.0.txt`](./dev/preview/licenses/GPL-3.0.txt)。该目录不属于 MIT 主题代码，也不随 `theme.css` 被注入应用。
+  - `dev/preview/`（开发/预览工具）按其 v2.5.6 源码结构、`layout.scss`/`page.scss` 与 MUI 主题规则复刻页面，并在 `assets/app-icons.js` 中内嵌了其 `src/assets/image` 的 SVG 图标与 Logo；这些内容属于 GPL-3.0 范围，见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)，许可全文见 [`dev/preview/licenses/GPL-3.0.txt`](./dev/preview/licenses/GPL-3.0.txt)。该目录不适用根目录的 MITNC-1.0 许可，也不随 `theme.css` 被注入应用。
 - **Material Icons**（经 `@mui/icons-material@9.4.0` 提取 path 数据）— Apache-2.0，Copyright Google LLC。
   - 仅用于 `dev/preview/assets/mui-icons.js` 的离线图标渲染；许可全文见 [`dev/preview/licenses/Apache-2.0.txt`](./dev/preview/licenses/Apache-2.0.txt)。
 
@@ -92,4 +95,4 @@ SOFTWARE.
 ## 五、维护说明
 
 - 修改 `theme.css` 或 `tools/build-refraction.py` 时，如新增对第三方代码/素材的复用，请同步更新本文件。
-- 本项目自身编写的主题与工具代码（`theme.css`、`tools/`、`README.md` 等）以仓库根目录 [LICENSE](./LICENSE) 的 MIT 许可发布；`dev/preview/` 因包含上述第三方 GPL/Apache 内容而另行按 GPL-3.0 分发，`preview/*.png` 仅作 GPL 应用界面预览（见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)）。
+- 根目录 [LICENSE](./LICENSE) 中的 MITNC-1.0 许可适用于本项目的原创部分。第一节列出的第三方代码保留原 MIT 许可。`dev/preview/` 因包含上述第三方 GPL/Apache 内容而另行按 GPL-3.0 分发，`preview/*.png` 仅作 GPL 应用界面预览（见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)）。

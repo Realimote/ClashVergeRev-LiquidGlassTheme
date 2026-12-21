@@ -32,6 +32,24 @@ http://127.0.0.1:8791/dev/preview/index.html?page=home&theme=theme.css
 | `titlebar` | `native` (default), `custom` | native chrome (as in `preview/*.png`) vs app `.the_titlebar` |
 | `debug` | CSS selector (repeatable) | dumps computed styles + rects to `<pre id="hv-debug">`; read with `chrome --dump-dom` |
 
+### Scroll benchmark
+
+Open `home`, `proxies`, `profiles` or `settings` in a foreground tab. Keep the
+pointer outside the preview. Run this in DevTools after the theme loads.
+
+```js
+await window.__HV.benchmarkScroll(60)
+```
+
+The probe temporarily duplicates the current grid or list to allow scrolling.
+It waits 600 ms for layout and styling, scrolls up to 11 CSS pixels per
+`requestAnimationFrame` callback, then restores the DOM and scroll position.
+It reports distance, elapsed time, median and 95th percentile callback
+intervals in milliseconds. Compare the same page, frame count, distance,
+viewport, scale and renderer with different `?theme=` paths. These timings
+measure the static preview. They exclude live proxy updates and do not
+measure frames presented by the desktop compositor.
+
 Files:
 
 - `index.html` — app shell + all pages/overlay DOM (static, real classes)
@@ -43,12 +61,12 @@ Files:
 Details, selector audit, v2.5.6↔v2.6.0 deltas and approximations:
 [`NOTES.md`](./NOTES.md). 许可范围与第三方声明：[`NOTICE.md`](./NOTICE.md)。
 其中来自 Clash Verge Rev (GPL-3.0) 与 Material Icons (Apache-2.0) 的代码/资源仅用于
-本预览工具，`dev/preview/` 整体按 GPL-3.0 分发，不属于 MIT 主题代码。
+本预览工具，`dev/preview/` 整体按 GPL-3.0 分发，不适用根目录的 MITNC-1.0 许可。
 
 > 旧版 `preview/*.png`（2026-09-01）早于 v2.5.6；本仓库当前 `preview/*.png`
 > 已由本 harness 重新渲染，并在根 README 中标注为「Chromium DOM 复刻渲染」。
 > 这些截图展示 Clash Verge Rev 界面（含其名称/图标/界面设计，GPL-3.0 范围），
-> 仅用于效果预览，不属于 MIT 主题代码。
+> 仅用于效果预览，不适用根目录的 MITNC-1.0 许可。
 > 本 harness 始终以 v2.5.6 / v2.6.0 源码为准（例如代理节点行不再有
 > `MuiListItem` 包裹层，订阅卡片网格为 `minmax(260px, 1fr)`）。
 

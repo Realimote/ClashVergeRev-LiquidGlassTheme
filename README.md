@@ -51,7 +51,7 @@ Clash Verge Rev 的 CSS 注入只能写 CSS，不能插入 `<svg>` 节点或脚�
 
 1. 将主题模式切换为 **「深色」**（仅按深色模式设计，浅色下不可读）。
 2. 进入 **设置 → Verge 基础设置 → 主题设置 → CSS 注入 → 编辑 CSS**。
-3. 在 CSS 编辑器中 `Ctrl+A` 全选删除旧内容，粘贴 [`theme.css`](./theme.css) 的**全部内容**（约 90 KB，含内联壁纸与 4 档滤镜；请完整复制，不要截断）。
+3. 在 CSS 编辑器中 `Ctrl+A` 全选删除旧内容，粘贴 [`theme.css`](./theme.css) 的**全部内容**（约 96 KiB，含内联壁纸与 4 档滤镜；请完整复制，不要截断）。
 4. 保存 CSS 编辑器，再保存外层主题设置；如未立即刷新，重启应用。
 5. 建议先把主色改为与极光呼应的颜色（见下）。
 
@@ -129,7 +129,7 @@ $picturePath = 'D:\下载\我的壁纸.jpg'
 | `--lg-border` / `--lg-border-soft` / `--lg-border-hover` | 描边 | `0.22` / `0.10` / `0.38` |
 | `--lg-radius` / `--lg-radius-sm` / `--lg-radius-overlay` | 卡片 / 列表行 / 浮层圆角 | `22px` / `14px` / `26px`；改卡片圆角后需同步重生成贴图（分组头固定 20px、菜单 18px） |
 | `--lg-shadow` / `--lg-shadow-soft` / `--lg-shadow-overlay` | 卡片 / 控件 / 浮层投影 | 可独立调整 |
-| `--lg-highlight` / `--lg-rim` / `--lg-ring` | 顶部高光 / 内阴影组合 / 1px 渐变描边 | 决定玻璃“亮边” |
+| `--lg-highlight` / `--lg-edge` / `--lg-rim` / `--lg-ring` | 顶部高光 / 内侧亮边 / 完整内阴影 / 1px 渐变描边 | 决定玻璃边缘的光泽 |
 | `--lg-lens-tint` | 折射副本顶部的叠加层（选中 / 悬停卡片时自动换为主色或微白） | 默认透明，一般无需改 |
 | `--lg-lens-display` | 折射副本显示开关 | `block`；设为 `none` 即低功耗模式（隐藏副本，露出底层真实玻璃） |
 
@@ -167,9 +167,31 @@ $picturePath = 'D:\下载\我的壁纸.jpg'
 | `--lg-radius-pill` | 胶囊 / 圆角按钮圆角 | `999px`；也可单独覆盖 |
 | `--lg-shadow-soft` / `--lg-shadow-overlay` | 控件 / 浮层投影（见上表） | 一般随主题使用，无需改 |
 
-## 低功耗模式 / 关闭折射
+## 性能与滚动
 
-卡片折射副本是性能开销的主要来源（每张卡片一次 SVG 滤镜 + 一次壁纸复制）。如果长列表滚动掉帧，或你更想要普通磨砂玻璃：
+默认配置保留 4 档位移贴图、6% RGB 色散和原有模糊半径。优化集中在以下几处。
+
+- 选中导航项只在悬停或键盘聚焦时扫光一次。空闲时主题不会持续播放动画，切换导航也无需逐帧改变背景模糊半径。
+- 卡片、导航、分段按钮和对话框共用渐变描边。支持 `background-clip: border-area` 的内核直接绘制边框，旧内核继续用双遮罩。左上角的主光与右下角的反光更集中，选中节点也增加了右下内高光。
+- 滚过卡片和节点时保留颜色过渡，阴影直接切换到目标状态。Chromium 只给折射副本设置 `will-change: opacity` 合成提示，避免对文字、控件和整行节点做同样处理。卡片本体保留内阴影，副本省去重复绘制。
+- 未选中且未悬停的订阅卡片使用短投影，底部暗边由渐变绘制。选中或悬停时保留完整的阴影和光晕。
+
+### 本地滚动测试
+
+下表为静态预览中同一段滚动的总耗时，单位为毫秒，数值越小越好。左侧为 `0d45ba1`，右侧为优化版。窗口为 929 × 772 CSS 像素，每次动画帧回调滚动 11 CSS 像素。测试临时复制了卡片或节点，其中订阅页共 26 张订阅卡。
+
+| Linux 无头预览环境 | 首页 | 代理 | 订阅 | 设置 |
+| --- | ---: | ---: | ---: | ---: |
+| Chrome 159，软件渲染，1.5×，60 步，正反顺序各测一次取均值 | 1858 → 1267 | 1000 → 1000 | 1625 → 1008 | 1917 → 1225 |
+| WebKitGTK 2.54，GTK Broadway，1×，20 步，单次测量 | 3241 → 1024 | 1900 → 562 | 3658 → 2779 | 3549 → 1122 |
+
+请在同一行内比较前后版本。两行的步数、缩放和渲染方式不同。WebKitGTK 的长订阅列表在此环境中仍有明显卡顿。测试没有运行 Clash Verge Rev 客户端，也没有模拟实时流量和延迟更新。
+
+可以在[预览工具](./dev/preview/README.md#scroll-benchmark)的控制台运行 `await window.__HV.benchmarkScroll(60)`，比较不同版本在同一窗口和缩放下的滚动耗时。该工具仅用于开发，安装主题只需复制 CSS。
+
+### 低功耗模式 / 关闭折射
+
+在 Chromium 上，每张折射卡片仍需复制壁纸并运行 SVG 滤镜。若希望进一步降低开销，可手动设置以下变量。使用 WebKit 的客户端原本就不绘制副本，修改此项对它们没有影响。
 
 ```css
 :root {
@@ -245,10 +267,10 @@ python3 tools/build-refraction.py --out-dir build/maps  # 另存 PNG 贴图与 r
 
 - **折射只作用于极光壁纸副本**：卡片、全宽卡、订阅卡、分组头会弯折/色散其背后的**壁纸**；不会折射下方的其他 UI 内容。对话框、菜单、按钮、节点行、输入框等没有位移折射，只做真实背景模糊 + 高光/描边。这是纯 CSS 注入 + Chromium `backdrop-filter` 不支持 `feImage` 的约束下的取舍，详见「实现说明」。
 - **纯 CSS 固定贴图**：无法为每个元素实时生成位移图；4 档贴图按 929 CSS px 窗口的真实尺寸设计，极宽/极窄窗口或自行大幅改布局后，边缘带/圆角与贴图会有偏差（通常仍干净，但折射变淡）。需要更精确时用工具按你的尺寸重生成。
-- **性能未在实机量化**：卡片折射副本会叠加一次 SVG 滤镜（blur + 3 通道位移 + 色散）；底层还会跑真实 `backdrop-filter` 模糊。Chromium headless 截图正常，但 WebView2 实机帧率与 GPU 相关；如掉帧请设 `--lg-lens-display: none`（低功耗）并保留真实磨砂玻璃。
+- **性能受设备影响**。高分屏和大量订阅卡片会增加绘制开销，独立合成层也可能占用额外显存。预览测试不涵盖客户端实时数据刷新，桌面端帧率取决于 WebView 版本和图形加速状态。
 - **色散较克制**：6% RGB 位移在平滑极光上比较微妙，在光带/光斑/高对比背景上更明显；这是有意避免“3D 眼镜”效果。可改 `--chroma 0.07`（不建议 > `0.08`）。
 - **菜单 / Tooltip**：Tooltip 仅深色磨砂玻璃；菜单只做真实模糊与高光（无位移）。
-- **体积**：`theme.css` 约 90 KB（内联极光约 9 KB、4 档滤镜约 12 KB，其余为样式规则与注释）；请完整复制到 CSS 编辑器。
+- **体积**：`theme.css` 约 96 KiB（内联极光约 9 KiB、4 档滤镜约 12 KiB，其余为样式规则与注释）；请完整复制到 CSS 编辑器。
 - **预览为 DOM 复刻渲染**：见「效果预览」；`dev/preview` 未覆盖连接、规则、日志、首页测试/IP/信息卡等页面；实机页面结构若变化需按 [`dev/preview/NOTES.md`](./dev/preview/NOTES.md) 重新核对。
 - **未在真实 Windows 实机验证**：本仓库在 Linux 环境开发，折射/降级/响应式用 Chromium 159、Firefox 162 与源码核对验证；真实 WebView2 版本差异、GPU 性能与字体渲染请以实机为准。
 - 应用升级后若页面结构变化，个别选择器可能需要重新适配；历史经验是布局类名稳定，变化多集中在行内样式与元素属性上。
@@ -260,7 +282,7 @@ python3 tools/build-refraction.py --out-dir build/maps  # 另存 PNG 贴图与 r
 | [`theme.css`](./theme.css) | 主题本体（粘贴到 CSS 注入编辑器） |
 | [`tools/aurora.svg`](./tools/aurora.svg) + [`tools/build-aurora.py`](./tools/build-aurora.py) | 内置极光壁纸源文件与内联脚本 |
 | [`tools/build-refraction.py`](./tools/build-refraction.py) | 4 档 SDF 位移贴图 + SVG 滤镜生成器，自动写入 `theme.css` |
-| [`dev/preview/`](./dev/preview) | Clash Verge Rev v2.5.6 静态 DOM 复刻预览工具（首页 / 代理 / 订阅 / 设置 / 浮层），含截图脚本与选择器笔记；**按 GPL-3.0 分发**，不属于 MIT 主题代码 |
+| [`dev/preview/`](./dev/preview) | Clash Verge Rev v2.5.6 静态 DOM 复刻预览工具（首页 / 代理 / 订阅 / 设置 / 浮层），含截图脚本与选择器笔记；**按 GPL-3.0 分发**，不适用根目录的 MITNC-1.0 许可 |
 | [`dev/preview/QA-REPORT.md`](./dev/preview/QA-REPORT.md) / [`QA-DOCS-AUDIT.md`](./dev/preview/QA-DOCS-AUDIT.md) | 独立 QA 结论与文档/选择器/许可审计记录（历史审计；`.research/qa` 证据为本地 scratch，不随仓库） |
 | [`preview/`](./preview) | 主题预览图（由 `dev/preview` 在 Chromium 中渲染） |
 
@@ -282,7 +304,7 @@ python3 -m http.server 8791
 
 `dev/preview` 会启动临时静态服务器并用无头 Chrome 渲染；页面使用真实 MUI v9 类名、真实 app 布局类名，并复刻 `use-custom-theme.ts` 的注入逻辑（自动判断是否 `@scope` 包裹、追加应用全局样式、`* { box-shadow: none !important }` 等），可直接验证选择器与样式优先级。细节、DOM 结构、v2.5.6↔v2.6.0 差异与已知近似见 [`dev/preview/README.md`](./dev/preview/README.md) 与 [`dev/preview/NOTES.md`](./dev/preview/NOTES.md)。
 
-> `dev/preview` 的许可：因包含来自 Clash Verge Rev（GPL-3.0）的样式改写与图标、以及 Material Icons（Apache-2.0）路径数据，该目录整体按 **GPL-3.0** 分发；`theme.css`、`tools/`、`README.md` 等主题代码与文档按根目录 **MIT** 发布。`preview/*.png` 是展示 Clash Verge Rev 界面的渲染截图，包含其名称、图标与界面设计（GPL-3.0 范围），仅用于效果预览，不属于 MIT 主题代码。详见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)。
+> `dev/preview` 的许可：因包含来自 Clash Verge Rev（GPL-3.0）的样式改写与图标、以及 Material Icons（Apache-2.0）路径数据，该目录整体按 **GPL-3.0** 分发；`theme.css`、`tools/`、`README.md` 中的原创内容按根目录 **MITNC-1.0** 发布。`preview/*.png` 是展示 Clash Verge Rev 界面的渲染截图，包含其名称、图标与界面设计（GPL-3.0 范围），仅用于效果预览，不适用根目录的 MITNC-1.0 许可。详见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)。
 
 ## 致谢与许可
 
@@ -297,7 +319,9 @@ python3 -m http.server 8791
 - **Clash Verge Rev** — 主题所适配的应用（GPL-3.0）；`dev/preview` 的页面复刻与图标资源属于其 GPL-3.0 范围，详见 [`dev/preview/NOTICE.md`](./dev/preview/NOTICE.md)。
 - **Material Icons**（Apache-2.0）— `dev/preview` 离线图标；见 [`dev/preview/licenses/Apache-2.0.txt`](./dev/preview/licenses/Apache-2.0.txt)。
 
-本项目自身编写的主题与工具代码（`theme.css`、`tools/`、`README.md` 等）以 [MIT License](./LICENSE) 发布，Copyright (c) 2026 Realimote。第三方许可、`dev/preview/` 与 `preview/` 截图的范围以 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 为准。
+本项目的原创主题代码、极光壁纸、构建工具及文档采用 [MIT + NO CLAUDE License（MITNC-1.0）](./LICENSE)，Copyright (c) 2026 Realimote。许可标识为 `LicenseRef-MITNC-1.0`。第 2 节列出了被排除的主体，包括 Anthropic, PBC。
+
+分发副本或实质性部分时，请按第 1 节保留版权声明、授权声明及第 2 节，并保留适用的第三方许可。单独分享 `theme.css` 时请保留文件末尾的许可注释。第三方代码、预览工具及截图的许可范围见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
 
 ## 与旧版（v1 磨砂玻璃）的主要差异
 

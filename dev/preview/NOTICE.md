@@ -7,10 +7,10 @@
 
 ## 许可范围
 
-`dev/preview/` 中包含来自以下项目的代码/资源，因此**本目录整体按 GPL-3.0 分发**
-（不是仓库根目录的 MIT 许可）。`theme.css`、`tools/`、`README.md` 等主题代码与文档
-仍按根目录 MIT 许可发布；`preview/*.png` 是展示本应用界面的渲染截图，包含其名称、
-图标与界面设计（GPL-3.0 范围），仅用于效果预览，不纳入 MIT 主题代码：
+`dev/preview/` 中包含来自以下项目的代码/资源，因此**本目录整体按 GPL-3.0 分发**。
+根目录 MITNC-1.0 许可适用于原创主题代码、构建工具、壁纸和项目文档。
+`preview/*.png` 是展示本应用界面的渲染截图，包含其名称、
+图标与界面设计（GPL-3.0 范围），仅用于效果预览，不适用根目录许可。
 
 1. **Clash Verge Rev** — https://github.com/clash-verge-rev/clash-verge-rev — GPL-3.0
    - `index.html` / `base.css` / `harness.css` / `app.js` 按其 v2.5.6 源码结构、
@@ -33,7 +33,7 @@
 
 ## 相关文件
 
-- 主题与项目的许可：根目录 [`LICENSE`](../../LICENSE)（MIT）与
+- 主题与项目的许可：根目录 [`LICENSE`](../../LICENSE)（MITNC-1.0）与
   [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)
 - Harness 用法与结构：[`README.md`](./README.md)
 - DOM / 选择器 / 版本差异笔记：[`NOTES.md`](./NOTES.md)

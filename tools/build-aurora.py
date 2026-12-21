@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """build-aurora.py — 把 tools/aurora.svg 内联进 theme.css 的 --lg-wallpaper。
 
 内置极光壁纸既要作为页面背景，又要被玻璃表面以 fixed 副本复制（用于边缘折射），
@@ -39,7 +40,7 @@ def render_block(svg_bytes: bytes, indent: str = "  ") -> str:
     b64 = base64.b64encode(svg_bytes).decode("ascii")
     lines = [
         f"{indent}/* @aurora:start */",
-        f"{indent}/* 内置极光壁纸（原创 SVG，MIT）；由 tools/build-aurora.py 从 tools/aurora.svg 生成。",
+        f"{indent}/* 内置极光壁纸（原创 SVG，MITNC-1.0）；由 tools/build-aurora.py 从 tools/aurora.svg 生成。",
         f"{indent}   必须是单张图片：页面背景与卡片折射副本共用它，靠 background-attachment: fixed 对齐。",
         f"{indent}   换自己的壁纸：直接把 --lg-wallpaper 改成 url(\"https://...\") 或本地 asset.localhost 地址即可。 */",
         f'{indent}--lg-wallpaper: url("data:image/svg+xml;base64,{b64}");',

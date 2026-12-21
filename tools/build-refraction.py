@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """build-refraction.py — 生成并注入液态玻璃的边缘折射滤镜（CSS data URI）。
 
 用途
@@ -54,7 +55,7 @@ Clash Verge Rev 的「CSS 注入」只能写入 CSS 文本，不能插入 <svg> 
 
 许可与致谢
 ----------
-本脚本为本项目独立实现（MIT，Copyright (c) 2026 Realimote）。折射贴图与
+本脚本为本项目独立实现（MITNC-1.0，Copyright (c) 2026 Realimote）。折射贴图与
 feDisplacementMap 的整体思路受以下项目/文章启发或改写，详见
 THIRD_PARTY_NOTICES.md：
   * shuding/liquid-glass (MIT) — feImage + feDisplacementMap 滤镜思路

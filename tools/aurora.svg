@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
-  <!-- Liquid Glass — built-in aurora wallpaper. Original artwork for this theme (MIT).
+  <!-- Liquid Glass — built-in aurora wallpaper. Copyright (c) 2026 Realimote
+       SPDX-License-Identifier: LicenseRef-MITNC-1.0
        Deep navy base + indigo/cyan/teal/pink/amber blobs + light ribbons + bokeh particles.
        Used both as the page background and as the fixed copy inside glass lens surfaces. -->
   <defs>

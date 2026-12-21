@@ -486,6 +486,60 @@
     drawHomeTraffic()
   }
 
+  // Opt-in DevTools probe. Keep the normal preview and injected CSS unchanged.
+  async function benchmarkScroll(frames = 60) {
+    const page = STATE.page
+    const root = document.querySelector('.hv-page--active')
+    const cases = {
+      home: ['.base-container > section', '.sx-home-grid', 2],
+      settings: ['.base-container > section', '.sx-settings-grid', 2],
+      proxies: ['#hv-proxy-root > div', '.sx-proxy-cols:last-child', 30],
+      profiles: ['.sx-profile-scroll', '.sx-profile-item', 25],
+    }
+    if (!cases[page]) throw new Error('Choose home, settings, proxies or profiles')
+    if (!Number.isInteger(frames) || frames < 1) throw new Error('Expected a positive frame count')
+    const [scrollSelector, itemSelector, count] = cases[page]
+    const scroller = root.querySelector(scrollSelector)
+    const item = root.querySelector(itemSelector)
+    const initialTop = scroller.scrollTop
+    const copies = []
+    const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve))
+    try {
+      for (let i = 0; i < count; i++) {
+        const copy = item.cloneNode(true)
+        copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'))
+        copy.querySelectorAll('[aria-selected]').forEach(el => el.setAttribute('aria-selected', 'false'))
+        item.parentNode.appendChild(copy)
+        copies.push(copy)
+      }
+      scroller.scrollTop = 0
+      await new Promise(resolve => setTimeout(resolve, 600))
+      const distance = Math.min(11 * frames, scroller.scrollHeight - scroller.clientHeight)
+      if (distance < frames) throw new Error('Insufficient scroll range. Reduce the window or frame count.')
+      const intervals = []
+      const start = await nextFrame()
+      let previous = start
+      for (let i = 1; i <= frames; i++) {
+        scroller.scrollTop = (distance * i) / frames
+        const now = await nextFrame()
+        intervals.push(now - previous)
+        previous = now
+      }
+      if (STATE.page !== page || Math.abs(scroller.scrollTop - distance) > 1) {
+        throw new Error('Scroll interrupted. Keep the same page in the foreground.')
+      }
+      intervals.sort((a, b) => a - b)
+      const percentile = p => intervals[Math.ceil(frames * p) - 1]
+      return {
+        page, frames, distance, totalMs: previous - start,
+        medianMs: percentile(0.5), p95Ms: percentile(0.95),
+      }
+    } finally {
+      copies.forEach(el => el.remove())
+      scroller.scrollTop = initialTop
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* 5. boot                                                             */
   /* ------------------------------------------------------------------ */
@@ -504,6 +558,7 @@
         state: STATE,
         setPage: setPage,
         redraw: drawTraffic,
+        benchmarkScroll,
         reloadTheme: function () {
           var el = document.getElementById('verge-theme')
           if (el) el.remove()

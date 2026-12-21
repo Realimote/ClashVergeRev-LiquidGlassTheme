@@ -7,7 +7,7 @@
    材质：CSS 玻璃基底层（所有内核可见）+ SVG feDisplacementMap
          边缘折射增强层（Chromium / WebView2 渲染，自动降级）
    调参：所有可调项集中在下方 :root 变量区，详见 README.md
-   致谢与许可：见 README.md 与 THIRD_PARTY_NOTICES.md
+   原创部分采用 MITNC-1.0。许可正文与第三方 MIT 声明见文件末尾。
    ============================================================ */
 
 :root {
@@ -19,10 +19,10 @@
      本地图片需转换为 asset.localhost 地址（见 README）。
      多图层 CSS 渐变壁纸会破坏副本对齐（background-size 列表），请用单张图片或单个渐变。 */
   /* @aurora:start */
-  /* 内置极光壁纸（原创 SVG，MIT）；由 tools/build-aurora.py 从 tools/aurora.svg 生成。
+  /* 内置极光壁纸（原创 SVG，MITNC-1.0）；由 tools/build-aurora.py 从 tools/aurora.svg 生成。
      必须是单张图片：页面背景与卡片折射副本共用它，靠 background-attachment: fixed 对齐。
      换自己的壁纸：直接把 --lg-wallpaper 改成 url("https://...") 或本地 asset.localhost 地址即可。 */
-  --lg-wallpaper: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEyMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDEyMDAiPgogIDwhLS0gTGlxdWlkIEdsYXNzIOKAlCBidWlsdC1pbiBhdXJvcmEgd2FsbHBhcGVyLiBPcmlnaW5hbCBhcnR3b3JrIGZvciB0aGlzIHRoZW1lIChNSVQpLgogICAgICAgRGVlcCBuYXZ5IGJhc2UgKyBpbmRpZ28vY3lhbi90ZWFsL3BpbmsvYW1iZXIgYmxvYnMgKyBsaWdodCByaWJib25zICsgYm9rZWggcGFydGljbGVzLgogICAgICAgVXNlZCBib3RoIGFzIHRoZSBwYWdlIGJhY2tncm91bmQgYW5kIGFzIHRoZSBmaXhlZCBjb3B5IGluc2lkZSBnbGFzcyBsZW5zIHN1cmZhY2VzLiAtLT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFzZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMC44NSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNjBhMWIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjMGMxNDM0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MTUyOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0EiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzU4NjVmMiIgc3RvcC1vcGFjaXR5PSIwLjk3Ii8+PHN0b3Agb2Zmc2V0PSIwLjY4IiBzdG9wLWNvbG9yPSIjNTg2NWYyIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnQiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBiOGZmIiBzdG9wLW9wYWNpdHk9IjAuOTIiLz48c3RvcCBvZmZzZXQ9IjAuNjgiIHN0b3AtY29sb3I9IiMwMGI4ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdDIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGUyYmUiIHN0b3Atb3BhY2l0eT0iMC44MCIvPjxzdG9wIG9mZnNldD0iMC43MCIgc3RvcC1jb2xvcj0iIzAwZTJiZSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0QiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmNWNhMCIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+PHN0b3Agb2Zmc2V0PSIwLjcwIiBzdG9wLWNvbG9yPSIjZmY1Y2EwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnRSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhYTQ2IiBzdG9wLW9wYWNpdHk9IjAuNzgiLz48c3RvcCBvZmZzZXQ9IjAuNzAiIHN0b3AtY29sb3I9IiNmZmFhNDYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdGIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMC4xNiIvPjxzdG9wIG9mZnNldD0iMC43IiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ2aWciIGN4PSIwLjUiIGN5PSIwLjQ1IiByPSIwLjc1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjMDQwNzBmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDQwNzBmIiBzdG9wLW9wYWNpdHk9IjAuNDIiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEyMDAiIGZpbGw9InVybCgjYmFzZSkiLz4KICA8ZWxsaXBzZSBjeD0iMTI1MCIgY3k9IjIwMCIgcng9IjY1MCIgcnk9IjUyMCIgZmlsbD0idXJsKCNnQSkiLz4KICA8ZWxsaXBzZSBjeD0iMzUwIiBjeT0iMjYwIiByeD0iNjgwIiByeT0iNTAwIiBmaWxsPSJ1cmwoI2dCKSIvPgogIDxlbGxpcHNlIGN4PSIxMTgwIiBjeT0iOTgwIiByeD0iNjQwIiByeT0iNTIwIiBmaWxsPSJ1cmwoI2dDKSIvPgogIDxlbGxpcHNlIGN4PSI0NTAiIGN5PSIxMDEwIiByeD0iNjIwIiByeT0iNTAwIiBmaWxsPSJ1cmwoI2dEKSIvPgogIDxlbGxpcHNlIGN4PSI3NzAiIGN5PSI2MjAiIHJ4PSI1NjAiIHJ5PSI0NTAiIGZpbGw9InVybCgjZ0UpIi8+CiAgPGVsbGlwc2UgY3g9Ijk4MCIgY3k9IjQ3MCIgcng9IjQzMCIgcnk9IjM2MCIgZmlsbD0idXJsKCNnRikiLz4KICA8Zz4KICA8cGF0aCBkPSJNIC0xNDAgNDEwIEMgMjQwIDI4MCA1MjAgNTQwIDg4MCAzODAgUyAxMzQwIDIzMCAxNzAwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGZlZWZmIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMzQiLz4KICA8cGF0aCBkPSJNIC0xNDAgNDEwIEMgMjQwIDI4MCA1MjAgNTQwIDg4MCAzODAgUyAxMzQwIDIzMCAxNzAwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGZlZWZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41NSIvPgogIDxwYXRoIGQ9Ik0gLTExMCA3ODAgQyAyNjAgNjYwIDUwMCA5MTAgODYwIDczMCBTIDEzMzAgNjAwIDE3MDAgNzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhmYzgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4zMiIvPgogIDxwYXRoIGQ9Ik0gLTExMCA3ODAgQyAyNjAgNjYwIDUwMCA5MTAgODYwIDczMCBTIDEzMzAgNjAwIDE3MDAgNzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhmYzgiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNSIvPgogIDxwYXRoIGQ9Ik0gLTkwIDI1MCBDIDMwMCAxNTAgNjIwIDM3MCA5ODAgMjIwIFMgMTQwMCAxMDAgMTcwMCAxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPHBhdGggZD0iTSAtOTAgMjUwIEMgMzAwIDE1MCA2MjAgMzcwIDk4MCAyMjAgUyAxNDAwIDEwMCAxNzAwIDE5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPgogIDxwYXRoIGQ9Ik0gNDAgMTAwMCBDIDM4MCA4OTAgNjkwIDEwODAgMTAzMCA5MzAgUyAxNDMwIDgxMCAxNzAwIDkwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlOWZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMyIvPgogIDxwYXRoIGQ9Ik0gNDAgMTAwMCBDIDM4MCA4OTAgNjkwIDEwODAgMTAzMCA5MzAgUyAxNDMwIDgxMCAxNzAwIDkwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlOWZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjUiLz4KICA8cGF0aCBkPSJNIDM4MCAyMCBDIDU2MCAxOTAgNzYwIDUwIDk4MCAyMDAgUyAxMjgwIDQwMCAxNjgwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTVjIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4yOCIvPgogIDxwYXRoIGQ9Ik0gMzgwIDIwIEMgNTYwIDE5MCA3NjAgNTAgOTgwIDIwMCBTIDEyODAgNDAwIDE2ODAgMzIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmIwN2EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQ4Ii8+CiAgPHBhdGggZD0iTSAtNDAgNTYwIEMgMzAwIDQ3MCA2MjAgNjAwIDk4MCA0NzAgUyAxMzgwIDM1MCAxNjgwIDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+CiAgPHBhdGggZD0iTSAtNDAgNTYwIEMgMzAwIDQ3MCA2MjAgNjAwIDk4MCA0NzAgUyAxMzgwIDM1MCAxNjgwIDQ0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZiN2ZmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPC9nPgogIDxnPgogIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1MCIgcj0iOSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjMxMCIgY3k9IjI4MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9IjYxMCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI3NjAiIGN5PSIyNjAiIHI9IjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSI5MDAiIGN5PSIxNzAiIHI9IjEyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxMDgwIiBjeT0iMTIwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTI0MCIgY3k9IjI0MCIgcj0iMTYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDIiLz4KICA8Y2lyY2xlIGN4PSIxNDEwIiBjeT0iMTYwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIxNTEwIiBjeT0iMzMwIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iOTAiIGN5PSI0MzAiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI2MCIgY3k9IjUyMCIgcj0iMTIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz4KICA8Y2lyY2xlIGN4PSI0MzAiIGN5PSI2NDAiIHI9IjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjUiLz4KICA8Y2lyY2xlIGN4PSI1NjAiIGN5PSI0NDAiIHI9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSI3MTAiIGN5PSI1NjAiIHI9IjE0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQyIi8+CiAgPGNpcmNsZSBjeD0iODYwIiBjeT0iNDMwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIxMDEwIiBjeT0iNjAwIiByPSIxMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iMTE3MCIgY3k9IjQ4MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPgogIDxjaXJjbGUgY3g9IjEzMjAiIGN5PSI2MjAiIHI9IjEzIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ3MCIgY3k9IjUzMCIgcj0iOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9Ijc2MCIgcj0iMTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSI4NjAiIHI9IjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQ3MCIgY3k9Ijk2MCIgcj0iMTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNCIvPgogIDxjaXJjbGUgY3g9IjY2MCIgY3k9IjgyMCIgcj0iNyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjgyMCIgY3k9IjEwNDAiIHI9IjExIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iOTgwIiBjeT0iODgwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTE0MCIgY3k9IjEwMTAiIHI9IjE2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMzEwIiBjeT0iODQwIiByPSI4IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ4MCIgY3k9IjEwMDAiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjIzMCIgY3k9IjEwODAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjYxMCIgY3k9IjExMTAiIHI9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjE1MTAiIGN5PSI3NjAiIHI9IjEwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iODAiIGN5PSI5ODAiIHI9IjEyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMjYwIiBjeT0iMTEyMCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iODgwIiBjeT0iNzAwIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iMTQ0MCIgY3k9Ijg2MCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDwvZz4KICA8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSIxMjAwIiBmaWxsPSJ1cmwoI3ZpZykiLz4KPC9zdmc+Cg==");
+  --lg-wallpaper: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEyMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDEyMDAiPgogIDwhLS0gTGlxdWlkIEdsYXNzIOKAlCBidWlsdC1pbiBhdXJvcmEgd2FsbHBhcGVyLiBDb3B5cmlnaHQgKGMpIDIwMjYgUmVhbGltb3RlCiAgICAgICBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogTGljZW5zZVJlZi1NSVROQy0xLjAKICAgICAgIERlZXAgbmF2eSBiYXNlICsgaW5kaWdvL2N5YW4vdGVhbC9waW5rL2FtYmVyIGJsb2JzICsgbGlnaHQgcmliYm9ucyArIGJva2VoIHBhcnRpY2xlcy4KICAgICAgIFVzZWQgYm90aCBhcyB0aGUgcGFnZSBiYWNrZ3JvdW5kIGFuZCBhcyB0aGUgZml4ZWQgY29weSBpbnNpZGUgZ2xhc3MgbGVucyBzdXJmYWNlcy4gLS0+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhc2UiIHgxPSIwIiB5MT0iMCIgeDI9IjAuODUiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDYwYTFiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzBjMTQzNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNjE1MjkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdBIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ODY1ZjIiIHN0b3Atb3BhY2l0eT0iMC45NyIvPjxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iIzU4NjVmMiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0IiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwYjhmZiIgc3RvcC1vcGFjaXR5PSIwLjkyIi8+PHN0b3Agb2Zmc2V0PSIwLjY4IiBzdG9wLWNvbG9yPSIjMDBiOGZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnQyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBlMmJlIiBzdG9wLW9wYWNpdHk9IjAuODAiLz48c3RvcCBvZmZzZXQ9IjAuNzAiIHN0b3AtY29sb3I9IiMwMGUyYmUiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdEIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjVjYTAiIHN0b3Atb3BhY2l0eT0iMC45MiIvPjxzdG9wIG9mZnNldD0iMC43MCIgc3RvcC1jb2xvcj0iI2ZmNWNhMCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYWE0NiIgc3RvcC1vcGFjaXR5PSIwLjc4Ii8+PHN0b3Agb2Zmc2V0PSIwLjcwIiBzdG9wLWNvbG9yPSIjZmZhYTQ2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnRiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMTYiLz48c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0idmlnIiBjeD0iMC41IiBjeT0iMC40NSIgcj0iMC43NSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzA0MDcwZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA0MDcwZiIgc3RvcC1vcGFjaXR5PSIwLjQyIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSIxMjAwIiBmaWxsPSJ1cmwoI2Jhc2UpIi8+CiAgPGVsbGlwc2UgY3g9IjEyNTAiIGN5PSIyMDAiIHJ4PSI2NTAiIHJ5PSI1MjAiIGZpbGw9InVybCgjZ0EpIi8+CiAgPGVsbGlwc2UgY3g9IjM1MCIgY3k9IjI2MCIgcng9IjY4MCIgcnk9IjUwMCIgZmlsbD0idXJsKCNnQikiLz4KICA8ZWxsaXBzZSBjeD0iMTE4MCIgY3k9Ijk4MCIgcng9IjY0MCIgcnk9IjUyMCIgZmlsbD0idXJsKCNnQykiLz4KICA8ZWxsaXBzZSBjeD0iNDUwIiBjeT0iMTAxMCIgcng9IjYyMCIgcnk9IjUwMCIgZmlsbD0idXJsKCNnRCkiLz4KICA8ZWxsaXBzZSBjeD0iNzcwIiBjeT0iNjIwIiByeD0iNTYwIiByeT0iNDUwIiBmaWxsPSJ1cmwoI2dFKSIvPgogIDxlbGxpcHNlIGN4PSI5ODAiIGN5PSI0NzAiIHJ4PSI0MzAiIHJ5PSIzNjAiIGZpbGw9InVybCgjZ0YpIi8+CiAgPGc+CiAgPHBhdGggZD0iTSAtMTQwIDQxMCBDIDI0MCAyODAgNTIwIDU0MCA4ODAgMzgwIFMgMTM0MCAyMzAgMTcwMCAzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhmZWVmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjM0Ii8+CiAgPHBhdGggZD0iTSAtMTQwIDQxMCBDIDI0MCAyODAgNTIwIDU0MCA4ODAgMzgwIFMgMTM0MCAyMzAgMTcwMCAzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhmZWVmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz4KICA8cGF0aCBkPSJNIC0xMTAgNzgwIEMgMjYwIDY2MCA1MDAgOTEwIDg2MCA3MzAgUyAxMzMwIDYwMCAxNzAwIDcwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZmM4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMzIiLz4KICA8cGF0aCBkPSJNIC0xMTAgNzgwIEMgMjYwIDY2MCA1MDAgOTEwIDg2MCA3MzAgUyAxMzMwIDYwMCAxNzAwIDcwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZmM4IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjUiLz4KICA8cGF0aCBkPSJNIC05MCAyNTAgQyAzMDAgMTUwIDYyMCAzNzAgOTgwIDIyMCBTIDE0MDAgMTAwIDE3MDAgMTkwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YjhjZmYiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4yOCIvPgogIDxwYXRoIGQ9Ik0gLTkwIDI1MCBDIDMwMCAxNTAgNjIwIDM3MCA5ODAgMjIwIFMgMTQwMCAxMDAgMTcwMCAxOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz4KICA8cGF0aCBkPSJNIDQwIDEwMDAgQyAzODAgODkwIDY5MCAxMDgwIDEwMzAgOTMwIFMgMTQzMCA4MTAgMTcwMCA5MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdmZTlmZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjMiLz4KICA8cGF0aCBkPSJNIDQwIDEwMDAgQyAzODAgODkwIDY5MCAxMDgwIDEwMzAgOTMwIFMgMTQzMCA4MTAgMTcwMCA5MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdmZTlmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTSAzODAgMjAgQyA1NjAgMTkwIDc2MCA1MCA5ODAgMjAwIFMgMTI4MCA0MDAgMTY4MCAzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOGE1YyIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMjgiLz4KICA8cGF0aCBkPSJNIDM4MCAyMCBDIDU2MCAxOTAgNzYwIDUwIDk4MCAyMDAgUyAxMjgwIDQwMCAxNjgwIDMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMDdhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC40OCIvPgogIDxwYXRoIGQ9Ik0gLTQwIDU2MCBDIDMwMCA0NzAgNjIwIDYwMCA5ODAgNDcwIFMgMTM4MCAzNTAgMTY4MCA0NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuMiIvPgogIDxwYXRoIGQ9Ik0gLTQwIDU2MCBDIDMwMCA0NzAgNjIwIDYwMCA5ODAgNDcwIFMgMTM4MCAzNTAgMTY4MCA0NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2YjdmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4zNSIvPgogIDwvZz4KICA8Zz4KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxNTAiIHI9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSIzMTAiIGN5PSIyODAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNyIvPgogIDxjaXJjbGUgY3g9IjQ3MCIgY3k9IjE4MCIgcj0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz4KICA8Y2lyY2xlIGN4PSI2MTAiIGN5PSI5MCIgcj0iNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iNzYwIiBjeT0iMjYwIiByPSI4IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iOTAwIiBjeT0iMTcwIiByPSIxMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iMTA4MCIgY3k9IjEyMCIgcj0iNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPgogIDxjaXJjbGUgY3g9IjEyNDAiIGN5PSIyNDAiIHI9IjE2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQyIi8+CiAgPGNpcmNsZSBjeD0iMTQxMCIgY3k9IjE2MCIgcj0iNyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMTUxMCIgY3k9IjMzMCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iNDMwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIyNjAiIGN5PSI1MjAiIHI9IjEyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iNDMwIiBjeT0iNjQwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+CiAgPGNpcmNsZSBjeD0iNTYwIiBjeT0iNDQwIiByPSI5IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGNpcmNsZSBjeD0iNzEwIiBjeT0iNTYwIiByPSIxNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MiIvPgogIDxjaXJjbGUgY3g9Ijg2MCIgY3k9IjQzMCIgcj0iNyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMTAxMCIgY3k9IjYwMCIgcj0iMTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjExNzAiIGN5PSI0ODAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjUiLz4KICA8Y2lyY2xlIGN4PSIxMzIwIiBjeT0iNjIwIiByPSIxMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9IjE0NzAiIGN5PSI1MzAiIHI9IjgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSI3NjAiIHI9IjEwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iODYwIiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0NzAiIGN5PSI5NjAiIHI9IjE1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSI2NjAiIGN5PSI4MjAiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8Y2lyY2xlIGN4PSI4MjAiIGN5PSIxMDQwIiByPSIxMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9Ijk4MCIgY3k9Ijg4MCIgcj0iNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPgogIDxjaXJjbGUgY3g9IjExNDAiIGN5PSIxMDEwIiByPSIxNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40Ii8+CiAgPGNpcmNsZSBjeD0iMTMxMCIgY3k9Ijg0MCIgcj0iOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxjaXJjbGUgY3g9IjE0ODAiIGN5PSIxMDAwIiByPSI3IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSIxMDgwIiByPSI1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI2MTAiIGN5PSIxMTEwIiByPSI5IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSIxNTEwIiBjeT0iNzYwIiByPSIxMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NSIvPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iOTgwIiByPSIxMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40Ii8+CiAgPGNpcmNsZSBjeD0iMTI2MCIgY3k9IjExMjAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9Ijg4MCIgY3k9IjcwMCIgcj0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPgogIDxjaXJjbGUgY3g9IjE0NDAiIGN5PSI4NjAiIHI9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz4KICA8L2c+CiAgPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iMTIwMCIgZmlsbD0idXJsKCN2aWcpIi8+Cjwvc3ZnPgo=");
   /* @aurora:end */
   --lg-body-bg: #05070d;
   --lg-wp-blur: 0px; /* 壁纸模糊半径；保持 0 才能让卡片副本与背景对齐（>0 时副本不模糊，会不一致） */
@@ -57,13 +57,21 @@
   --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.035) 38%, rgba(255, 255, 255, 0) 68%);
   --lg-gloss: radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0) 64%);
   --lg-highlight: rgba(255, 255, 255, 0.58);
-  --lg-rim:
+  --lg-edge:
     inset 0 1px 0 var(--lg-highlight),
     inset 1px 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-    inset 0 -22px 36px -28px rgba(0, 0, 0, 0.48);
-  /* 1px 渐变高光描边：左上迎光最亮，右下收暗，带一点冷色色散 */
-  --lg-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.16) 26%, rgba(255, 255, 255, 0.04) 54%, rgba(180, 224, 255, 0.16) 82%, rgba(255, 214, 232, 0.5) 100%);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+  --lg-rim: var(--lg-edge), inset 0 -22px 36px -28px rgba(0, 0, 0, 0.48);
+  /* 左上主光和右下反光在两个圆角收束，长边中段让出背景色。 */
+  --lg-ring: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 3%,
+    rgba(210, 242, 255, 0.42) 14%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(174, 225, 255, 0.32) 86%,
+    rgba(255, 222, 240, 0.72) 97%
+  );
 
   --lg-border: rgba(255, 255, 255, 0.22);
   --lg-border-soft: rgba(255, 255, 255, 0.10);
@@ -192,7 +200,7 @@ body::before {
   transform: translateZ(0);
 }
 
-/* 2. 选中导航胶囊的高光缓慢流动（只动这一处渐变，开销极小；也让文件保留顶层 @keyframes） */
+/* 2. 导航交互时扫光一次。保留顶层 @keyframes，避免应用自动包裹 @scope。 */
 @keyframes lg-glint {
   0%,
   100% {
@@ -301,8 +309,7 @@ body::before {
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
-    box-shadow 0.2s ease,
-    backdrop-filter 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .the-menu .MuiListItemButton-root:hover {
@@ -311,7 +318,7 @@ body::before {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
-/* 选中项：主色液态胶囊 + 边缘折射 + 高光描边 + 悬浮光晕 */
+/* 选中项：主色液态胶囊 + 高光描边 + 悬浮光晕 */
 .the-menu .MuiListItemButton-root.Mui-selected,
 .the-menu .MuiListItemButton-root.Mui-selected:hover {
   border-color: var(--lg-accent-border) !important;
@@ -328,25 +335,48 @@ body::before {
   -webkit-backdrop-filter: var(--lg-blur-pill);
 }
 
-.the-menu .MuiListItemButton-root.Mui-selected::after {
+/* 共用描边。直接将渐变裁到 1px 边框，旧内核才需要合成两张遮罩。 */
+.the-menu .MuiListItemButton-root.Mui-selected::after,
+body .MuiButtonGroup-root::after,
+.base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::after,
+.base-content .MuiBox-root[aria-selected]::after,
+.base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::after,
+body .MuiDialog-paper.MuiPaper-root::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
   pointer-events: none;
   background: var(--lg-ring);
+  border: 1px solid transparent;
+  background-origin: border-box;
+  background-clip: border-area;
+}
+
+@supports not (background-clip: border-area) {
+  .the-menu .MuiListItemButton-root.Mui-selected::after,
+  body .MuiButtonGroup-root::after,
+  .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::after,
+  .base-content .MuiBox-root[aria-selected]::after,
+  .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::after,
+  body .MuiDialog-paper.MuiPaper-root::after {
+    border: 0;
+    padding: 1px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+.the-menu .MuiListItemButton-root.Mui-selected::after {
   background-size: 220% 220%;
   background-position: 0% 50%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .the-menu .MuiListItemButton-root.Mui-selected::after {
-    animation: lg-glint 9s ease-in-out infinite alternate;
+  .the-menu .MuiListItemButton-root.Mui-selected:is(:hover, :focus-visible)::after {
+    animation: lg-glint 0.85s ease-in-out;
   }
 }
 
@@ -403,20 +433,6 @@ body .MuiButtonGroup-root {
   backdrop-filter: var(--lg-blur-pill);
   -webkit-backdrop-filter: var(--lg-blur-pill);
   overflow: hidden;
-}
-
-body .MuiButtonGroup-root::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: var(--lg-ring);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 .base-page > header .MuiButtonGroup-root .MuiButton-root,
@@ -507,7 +523,6 @@ body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
   -webkit-backdrop-filter: var(--lg-blur-card);
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
     background-color 0.2s ease;
 }
 
@@ -515,24 +530,23 @@ body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
 .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::after,
 .base-content .MuiBox-root[aria-selected]::after,
 .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: var(--lg-ring);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
   opacity: 0.9;
 }
 
 /* 卡片标题栏分隔线（EnhancedCard 第一个子 Box） */
 .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child {
   border-bottom-color: var(--lg-border-soft) !important;
+}
+
+/* 密排订阅卡的间距很小。收窄投影，用渐变模拟底部内阴影，减少相邻卡片重复绘制。 */
+.base-content .MuiBox-root[aria-selected="false"]:where(:not(:hover)) {
+  background-image:
+    linear-gradient(to top, rgba(0, 0, 0, 0.18), transparent 32px),
+    var(--lg-veil),
+    var(--lg-gloss),
+    var(--lg-sheen) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.36), var(--lg-edge) !important;
 }
 
 /* 可点击卡片（订阅配置卡 / 代理分组头）的悬浮反馈 */
@@ -726,8 +740,7 @@ body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
   overflow: hidden;
   transition:
     background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
+    border-color 0.16s ease;
 }
 
 .base-content .MuiListItem-root > .MuiListItemButton-root {
@@ -795,7 +808,8 @@ body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
   box-shadow:
     inset 3px 0 0 0 var(--lg-accent),
     0 12px 28px -14px var(--lg-accent-glow),
-    inset 0 1px 0 var(--lg-highlight) !important;
+    inset 0 1px 0 var(--lg-highlight),
+    inset -1px -1px 0 rgba(185, 228, 255, 0.22) !important;
 }
 
 .base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected {
@@ -836,10 +850,11 @@ body .MuiButtonGroup-root .MuiButton-root.MuiButton-contained:hover {
   box-shadow:
     inset 3px 0 0 0 var(--lg-accent),
     0 12px 28px -14px var(--lg-accent-glow),
-    inset 0 1px 0 var(--lg-highlight) !important;
+    inset 0 1px 0 var(--lg-highlight),
+    inset -1px -1px 0 rgba(185, 228, 255, 0.22) !important;
 }
 
-/* 悬停 / 选中的节点行启用轻薄折射（仅作用于节点，避免整页几十行都跑滤镜） */
+/* 悬停 / 选中的节点行启用轻薄模糊（仅作用于节点，避免整页几十行都跑滤镜） */
 .base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root:hover,
 .base-content div:has(> .MuiListItemButton-root + .MuiListItemButton-root) > .MuiListItemButton-root.Mui-selected,
 .base-content .MuiListItem-root:has(> .MuiListItemButton-root > .MuiListItemIcon-root):hover,
@@ -1354,18 +1369,7 @@ body .MuiDialog-paper.MuiPaper-root {
 }
 
 body .MuiDialog-paper.MuiPaper-root::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: var(--lg-ring);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
   opacity: 0.92;
 }
 
@@ -1703,16 +1707,12 @@ body *::-webkit-scrollbar-corner {
      也填住 filter 模糊在卡片最外缘采样透明时的细边，并支持 --lg-lens-display: none。 */
   .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
   .base-content .MuiBox-root[aria-selected],
-  .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root,
-  .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root,
   .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root {
     --lg-lens-radius: var(--lg-radius);
   }
 
   .base-content .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before,
   .base-content .MuiBox-root[aria-selected]::before,
-  .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before,
-  .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root::before,
   .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::before {
     content: "";
     position: absolute;
@@ -1732,27 +1732,22 @@ body *::-webkit-scrollbar-corner {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: scroll, scroll, scroll, scroll, fixed, fixed;
-    box-shadow:
-      inset 0 1px 0 var(--lg-highlight),
-      inset 1px 0 0 rgba(255, 255, 255, 0.18),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-      inset 0 -22px 36px -28px rgba(0, 0, 0, 0.48);
+    /* 只提示合成折射副本，避免固定背景滚动时连带重绘卡片内容。
+       内阴影留在卡片本体，亮边由 ::after 绘制，避免阴影也参与三通道滤镜。 */
+    will-change: opacity;
     clip-path: inset(0 round var(--lg-lens-radius));
     filter: var(--lg-refract-card, none);
-    -webkit-filter: var(--lg-refract-card, none);
   }
 
   /* 全宽卡片：wide 图 */
   .base-content .MuiGrid-container > .MuiGrid-root:has(> .MuiBox-root .MuiGrid-container) > .MuiBox-root::before {
     filter: var(--lg-refract-wide, none);
-    -webkit-filter: var(--lg-refract-wide, none);
   }
 
   /* 订阅配置卡 / 合并脚本卡：profile 图 */
   .base-content .MuiBox-root[aria-selected]::before,
   .base-content > .MuiBox-root .MuiGrid-container > .MuiGrid-root > .MuiBox-root::before {
     filter: var(--lg-refract-profile, none);
-    -webkit-filter: var(--lg-refract-profile, none);
   }
 
   /* 代理分组头：bar 图与 20px 圆角 */
@@ -1762,7 +1757,6 @@ body *::-webkit-scrollbar-corner {
 
   .base-content div[style*="padding: 4px 8px"] > .MuiListItemButton-root::before {
     filter: var(--lg-refract-bar, none);
-    -webkit-filter: var(--lg-refract-bar, none);
   }
 }
 
@@ -1892,4 +1886,122 @@ body *::-webkit-scrollbar-corner {
 :root {
   --lg-lens-display: none;
 }
+*/
+
+/* 原创部分许可 / Original contributions
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 Realimote
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+*/
+
+/* 第三方代码许可 / Third-party code (see THIRD_PARTY_NOTICES.md)
+MIT License
+
+Copyright (c) 2025 Shu Ding
+Copyright (c) 2026 Archis Vaze
+Copyright (c) 2025 Nikita Stadnik
+Copyright (c) 2026 camy-x
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 */
